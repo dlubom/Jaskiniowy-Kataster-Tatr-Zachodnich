@@ -194,6 +194,18 @@
 .SURVEY	Slepy Zaulek 2 - zespol Michala Gradzinskiego
 .NAME	CZ_SZ2
 .STATUS	8
+.SURVEY	Czarna - ciagi z archiwum Compass
+.NAME	CZ_COMP
+.STATUS	8
+.SURVEY	Gabka - Korytarz Trzech Studni do Studni Latajacych Want
+.NAME	CZ_GABKA
+.STATUS	8
+.SURVEY	Mleczarnia na koncu Korytarza Zyrafowego
+.NAME	CZ_ML
+.STATUS	8
+.SURVEY	Slepy Zaulek - czesc poludniowa
+.NAME	CZ_SZS
+.STATUS	8
 .SURVEY	Historyczny ciag glowny - Wladyslaw Borowiec (odlaczony)
 .NAME	CZ_B_DAV
 .STATUS	10

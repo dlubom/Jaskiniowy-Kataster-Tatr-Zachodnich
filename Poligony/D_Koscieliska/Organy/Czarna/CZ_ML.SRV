@@ -1,0 +1,74 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_ML"
+SURVEY_NAME     "Mleczarnia na koncu Korytarza Zyrafowego"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Krzysztof Bisek, Michal Gradzinski, Radoslaw Urbanik"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1992-11-09"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Transkrypcja Compass/jaskinia_czarna_ok.DAT, zrodlo i dowiazania w _RAW/04/README.md."
+PROCESSING      "Zrownowazenie 27.7=ml_0 z wiersza 383 zapisano pod wspolna nazwa 27.7."
+#]
+
+; Zrodlo: _RAW/04/Compass.zip, Compass/jaskinia_czarna_ok.DAT.
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#date 1992-11-09
+
+; Compass DAT: ML (od wiersza 384).
+27.7	ml_1	16.08	74.00	8.00	; DAT 384, ml_0 -> ml_1
+ml_1	ml_2	23.62	89.00	11.00	; DAT 385
+ml_2	ml_3	5.91	282.00	1.00	; DAT 386
+ml_3	ml_4	13.45	150.00	55.00	; DAT 387
+ml_4	ml_5	20.01	68.00	22.00	; DAT 388
+ml_5	ml_6	15.75	59.00	-16.00	; DAT 389
+ml_6	ml_7	11.81	16.00	-8.00	; DAT 390
+ml_7	ml_8	8.53	7.00	-25.00	; DAT 391
+ml_8	ml_9	6.23	337.00	-3.00	; DAT 392
+ml_9	ml_10	11.81	245.00	-22.00	; DAT 393
+ml_10	ml_11	9.19	270.00	17.00	; DAT 394
+ml_11	ml_12	9.51	232.00	-56.00	; DAT 395
+ml_12	ml_13	9.51	256.00	4.00	; DAT 396
+ml_13	ml_14	14.76	240.00	-23.00	; DAT 397
+ml_14	ml_15	12.14	227.00	-30.00	; DAT 398
+ml_15	27.7	23.62	220.00	7.00	; DAT 399, ml_15 -> ml_0, do 27.7
+ml_12	ml_12.1	7.22	6.00	4.00	; DAT 400
+ml_2	ml_2.1	14.11	67.00	-8.00	; DAT 401
+ml_4	ml_4.1	11.48	242.00	-5.00	; DAT 402
+ml_4.1	ml_4.2	5.25	210.00	17.00	; DAT 403
+ml_4.2	ml_4.3	9.84	251.00	-15.00	; DAT 404
+ml_4.3	ml_4.4	5.91	156.00	-30.00	; DAT 405
+ml_4.4	ml_4.5	6.56	237.00	-1.00	; DAT 406
+ml_4.5	ml_4.6	11.48	257.00	-2.00	; DAT 407
+ml_4.6	ml_4.7	10.17	201.00	-21.00	; DAT 408
+ml_4.7	ml_4.8	13.12	239.00	-4.00	; DAT 409
+ml_4.4	ml_4.4.1	5.58	228.00	15.00	; DAT 410
+ml_4.4.1	ml_4.4.2	7.87	186.00	27.00	; DAT 411
+ml_4.4.2	ml_4.4.3	1.64	254.00	-28.00	; DAT 412
+ml_4.4.3	ml_4.4.4	7.22	250.00	-20.00	; DAT 413
+ml_4.4.4	ml_4.7	10.83	245.00	-30.00	; DAT 414, do 27.7.4.7
+ml_4.4.2	m4.4.2.1	5.58	48.00	15.00	; DAT 415, ml_4.4.2 -> ml_4.4.2.1
+ml_4	ml_4.01	8.86	23.00	18.00	; DAT 416
+ml_9	ml_9.1	6.56	75.00	28.00	; DAT 417
+ml_10	ml_10.1	9.84	18.00	-12.00	; DAT 418
+ml_10.1	ml_10.2	14.76	295.00	32.00	; DAT 419
+ml_10.2	ml_10.3	11.48	38.00	16.00	; DAT 420
+ml_10.2	m10.2.1	9.19	196.00	16.00	; DAT 421, ml_10.2 -> ml_10.2.1
+m10.2.1	m10.2.2	8.86	254.00	-2.00	; DAT 422, ml_10.2.1 -> ml_10.2.2
+m10.2.2	m10.2.3	5.91	234.00	-9.00	; DAT 423, ml_10.2.2 -> ml_10.2.3
+m10.2.3	m10.2.4	3.94	164.00	12.00	; DAT 424, ml_10.2.3 -> ml_10.2.4
+m10.2.4	m10.2.5	3.61	245.00	2.00	; DAT 425, ml_10.2.4 -> ml_10.2.5
+m10.2.5	ml_13	11.81	0.00	-90.00	; DAT 426, ml_10.2.5 -> ml_13, do 27.7.13
+ml_10	ml_10.01	3.64	268.00	-57.00	; DAT 427
+ml_10.01	ml_10.02	22.97	197.00	-23.00	; DAT 428
