@@ -1,0 +1,48 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_SZ2"
+SURVEY_NAME     "Slepy Zaulek 2"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Artur Amirowicz, Michal Gradzinski, Slawomir Zagorski"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1991"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "18 odcinkow z bloku Slepy_Zaulek_2 w Compass/jaskinia_czarna_ok.DAT; odczyty w stopach i stopniach dziesietnych."
+PROCESSING      "Stacja 70B = Borowiec 70 = KujatGlowny:74; podstawa i data robocza dla deklinacji w _RAW/04/README.md."
+#]
+
+; Compass: jaskinia_czarna_ok.DAT, blok Slepy_Zaulek_2.
+; 70B = Borowiec 70 w bloku Sala_Bernarda; w JKTZ jest to KujatGlowny:74.
+#prefix2 Czarna
+#prefix SlepyZaulek2
+#units feet order=DAV
+#units A=D V=D
+; W DAT zapisano 1991-01-01. PIG potwierdza rok; dzien jest roboczy dla IGRF.
+#date 1991-01-01
+
+sz0	sz1	15.09	62.00	16.00
+sz1	sz2	17.06	222.00	-28.00
+sz2	sz3	13.12	76.00	-54.00
+sz3	sz4	13.12	52.00	0.00
+sz4	sz5	20.34	104.00	-62.00
+sz5	sz6	46.92	82.00	-16.00
+sz6	sz7	21.00	42.00	0.00
+sz7	sz8	17.06	108.00	34.00
+sz8	sz9	18.37	52.00	-8.00
+sz9	sz10	25.26	50.00	20.00
+sz10	sz11	16.08	90.00	-64.00
+sz11	KujatGlowny:74	13.12	204.00	8.00
+sz6	sz6.1	53.31	74.00	-8.00
+sz6.1	sz6.2	14.44	42.00	46.00
+sz6.2	16+	4.59	42.00	-2.00
+sz7	sz7.1	12.47	66.00	-6.00
+sz9	sz9.1	9.19	72.00	10.00
+sz9.1	sz9.2	16.40	0.00	-90.00

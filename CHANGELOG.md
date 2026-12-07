@@ -6,6 +6,11 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+### Dodane
+
+- Jaskinia Czarna: 18 odcinków Ślepego Zaułka z pomiarów z 1991 r.,
+  dowiązanych do punktu 70 Borowca (74 Kujata). Zachowano oryginalny ZIP Compass.
+
 ## [v2.0.9] - 2026-12-07
 
 ### Dodane
