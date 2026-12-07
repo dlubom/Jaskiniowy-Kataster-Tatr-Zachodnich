@@ -6,6 +6,10 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+### Dodane
+
+- Dodano częściowe pomiary Jaskini pod Wantą (T.E-12.03) z Doliny Litworowej oraz pełne archiwum przekazane przez TP.
+
 ## [v2.0.8] - 2026-11-20
 
 ### Zmienione
