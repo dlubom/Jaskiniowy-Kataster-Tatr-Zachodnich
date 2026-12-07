@@ -1,0 +1,35 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_SZQB"
+SURVEY_NAME     "Slepy Zaulek (?) - galaz przy 70B"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Amirowicz, Gradzinski, Ptaszynski"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1991"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/jaskinia_czarna_ok.DAT 738-744."
+PROCESSING      "Wszystkie odczyty X. PIG potwierdza kartowanie Slepego Zaulka przez zespol M. Gradzinskiego w 1991; przypisanie sesji jest przyblizone. 1 lipca to srodek roku dla IGRF. Data DAT dotyczy opracowania."
+#]
+
+; _RAW/04/Compass.zip: Compass/jaskinia_czarna_ok.DAT, wiersze 738-744.
+#prefix2 Czarna
+#prefix CompassSlepyQ
+#units feet order=DAV
+#units A=D V=D CASE=M
+#date 1991-07-01
+
+KujatGlowny:74	s01	14.76	58.00	14.00	; jaskinia_czarna_ok.DAT 738, 70B -> s01
+s01	s02	9.19	106.00	-40.00	; jaskinia_czarna_ok.DAT 739
+s02	s03	21.65	38.00	-20.00	; jaskinia_czarna_ok.DAT 740
+s03	s04	5.91	80.00	-4.00	; jaskinia_czarna_ok.DAT 741
+s04	s05	8.20	34.00	10.00	; jaskinia_czarna_ok.DAT 742
+s05	s06	5.91	250.00	-36.00	; jaskinia_czarna_ok.DAT 743
+s06	s07	14.44	0.00	-90.00	; jaskinia_czarna_ok.DAT 744

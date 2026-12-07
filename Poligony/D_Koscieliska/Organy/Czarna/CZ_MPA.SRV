@@ -1,0 +1,62 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_MPA"
+SURVEY_NAME     "Maly po Agacie"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "nieznane"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/jaskinia_czarna_ok.DAT 276-309."
+PROCESSING      "Brak terenowego dowiazania. Wiersz 303 jest jawnym wektorem zerowym E-F. Male d i duze D to rozne stacje."
+#]
+
+; _RAW/04/Compass.zip: Compass/jaskinia_czarna_ok.DAT, wiersze 276-309.
+#prefix2 Czarna
+#prefix CompassMalyPoAgacie
+#units feet order=DAV
+#units A=D V=D CASE=M
+#units DECL=0.00
+
+d	d1	9.51	210.00	-58.00	; jaskinia_czarna_ok.DAT 276
+d1	d2	6.23	132.00	-8.00	; jaskinia_czarna_ok.DAT 277
+d2	d3	5.91	66.00	4.00	; jaskinia_czarna_ok.DAT 278
+d3	d4	12.80	98.00	-18.00	; jaskinia_czarna_ok.DAT 279
+d4	d5	9.51	74.00	-14.00	; jaskinia_czarna_ok.DAT 280
+d5	d6	22.31	22.00	-8.00	; jaskinia_czarna_ok.DAT 281
+d6	d7	12.14	38.00	-8.00	; jaskinia_czarna_ok.DAT 282
+d7	d8	4.59	78.00	-2.00	; jaskinia_czarna_ok.DAT 283
+d8	d9	12.14	2.00	26.00	; jaskinia_czarna_ok.DAT 284
+d9	d10	11.81	38.00	24.00	; jaskinia_czarna_ok.DAT 285
+d13	d14	8.53	282.00	16.00	; jaskinia_czarna_ok.DAT 286
+d14	d15	11.48	14.00	40.00	; jaskinia_czarna_ok.DAT 287
+d15	d16	17.39	232.00	-6.00	; jaskinia_czarna_ok.DAT 288
+d16	d17	13.12	306.00	34.00	; jaskinia_czarna_ok.DAT 289
+d17	d18	21.00	220.00	-8.00	; jaskinia_czarna_ok.DAT 290
+d18	d19	4.27	152.00	24.00	; jaskinia_czarna_ok.DAT 291
+d19	d20	15.75	224.00	0.00	; jaskinia_czarna_ok.DAT 292
+d20	d21	8.53	202.00	-8.00	; jaskinia_czarna_ok.DAT 293
+d21	d22	5.58	276.00	-44.00	; jaskinia_czarna_ok.DAT 294
+d22	d23	12.14	208.00	-8.00	; jaskinia_czarna_ok.DAT 295
+d23	d24	9.19	238.00	-26.00	; jaskinia_czarna_ok.DAT 296
+d24	d	17.72	224.00	-16.00	; jaskinia_czarna_ok.DAT 297
+d	A	21.98	252.00	8.00	; jaskinia_czarna_ok.DAT 298
+A	B	13.12	238.00	-8.00	; jaskinia_czarna_ok.DAT 299
+B	C	21.98	242.00	-12.00	; jaskinia_czarna_ok.DAT 300
+C	D	19.36	236.00	-32.00	; jaskinia_czarna_ok.DAT 301
+D	E	30.51	218.00	-4.00	; jaskinia_czarna_ok.DAT 302
+E	F	0.00	0.00	0.00	; jaskinia_czarna_ok.DAT 303
+d13	d13.1	8.53	24.00	8.00	; jaskinia_czarna_ok.DAT 304
+d13.1	d13.2	6.56	0.00	90.00	; jaskinia_czarna_ok.DAT 305
+d13.2	d13.3	10.83	28.00	12.00	; jaskinia_czarna_ok.DAT 306
+d13.3	d13.4	10.17	22.00	-72.00	; jaskinia_czarna_ok.DAT 307
+d13.2	d13.2.1	19.03	346.00	42.00	; jaskinia_czarna_ok.DAT 308
+d5	d5.1	9.84	32.00	24.00	; jaskinia_czarna_ok.DAT 309

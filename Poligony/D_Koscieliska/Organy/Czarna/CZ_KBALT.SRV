@@ -1,0 +1,38 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_KBALT"
+SURVEY_NAME     "Dwie galezie od KB_10"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1991"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/czarna.DAT 496-505."
+PROCESSING      "Blok Slepy_Zaulek_S dzieli pomiary i punkt KB_10=X z lepy_zauek_S.BAK (sierpien 1991). Dziesieciu odczytow X brak w BAK. Rok jest przyblizony; 1 lipca to srodek roku dla IGRF."
+#]
+
+; _RAW/04/Compass.zip: Compass/czarna.DAT, wiersze 496-505.
+#prefix2 Czarna
+#prefix CompassKBAlt
+#units feet order=DAV
+#units A=D V=D CASE=M
+#date 1991-07-01
+
+Compass:KB_10	"1	11.98	338.00	48.00	; czarna.DAT 496, KB_10 -> "1
+"1	"2	12.47	201.00	41.00	; czarna.DAT 497
+"2	"3	8.69	230.00	7.00	; czarna.DAT 498
+"3	"4	8.69	178.00	-45.00	; czarna.DAT 499
+Compass:KB_10	|1	11.98	210.00	27.00	; czarna.DAT 500, KB_10 -> |1
+|1	|2	12.14	42.00	25.00	; czarna.DAT 501
+|2	|3	19.03	53.00	35.00	; czarna.DAT 502
+|3	|4	19.52	175.00	-55.00	; czarna.DAT 503
+|4	|5	17.06	208.00	-35.00	; czarna.DAT 504
+|5	|6	4.43	127.00	-40.00	; czarna.DAT 505

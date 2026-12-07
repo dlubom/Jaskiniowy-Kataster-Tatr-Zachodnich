@@ -1,0 +1,44 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_GBF"
+SURVEY_NAME     "Gabka - wariant f"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Michal Gradzinski, Radoslaw Urbanik, Slawomir Zagorski (naglowek bloku Gabka)"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1992-10-23"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/jaskinia_czarna_ok.DAT 65-80."
+PROCESSING      "Wszystkie odczyty X. Starszy czarna.DAT 65-80 ma konce 12 i 0; pozniejszy zapis ma 12* i 0'. Pominieto robocze przesuniecie z w. 81."
+#]
+
+; _RAW/04/Compass.zip: Compass/jaskinia_czarna_ok.DAT, wiersze 65-80.
+#prefix2 Czarna
+#prefix CompassGabkaF
+#units feet order=DAV
+#units A=D V=D CASE=M
+#date 1992-10-23
+
+12*	f1	3.61	350.00	18.00	; jaskinia_czarna_ok.DAT 65, data i zespol z naglowka Gabki; anonimowa kopia ciagu w zurko.DAT 143-158
+f1	f2	41.67	50.00	56.00	; jaskinia_czarna_ok.DAT 66
+f2	f3	12.80	352.00	28.00	; jaskinia_czarna_ok.DAT 67
+f3	f4	23.29	80.00	75.00	; jaskinia_czarna_ok.DAT 68
+f4	f5	23.62	74.00	58.00	; jaskinia_czarna_ok.DAT 69
+f5	f6	22.64	22.00	44.00	; jaskinia_czarna_ok.DAT 70
+f6	f7	16.40	72.00	44.00	; jaskinia_czarna_ok.DAT 71
+f7	f8	18.04	0.00	-5.00	; jaskinia_czarna_ok.DAT 72
+f8	f9	25.26	24.00	40.00	; jaskinia_czarna_ok.DAT 73
+f9	f10	22.97	350.00	-14.00	; jaskinia_czarna_ok.DAT 74
+f10	f11	30.84	25.00	15.00	; jaskinia_czarna_ok.DAT 75
+f11	0'	11.48	4.00	2.00	; jaskinia_czarna_ok.DAT 76
+f3	f3.1	40.68	30.00	37.00	; jaskinia_czarna_ok.DAT 77
+f8	f8.1	24.93	220.00	-48.00	; jaskinia_czarna_ok.DAT 78
+f10	f10.1	10.50	220.00	60.00	; jaskinia_czarna_ok.DAT 79
+f10.1	f10.2	6.23	0.00	90.00	; jaskinia_czarna_ok.DAT 80

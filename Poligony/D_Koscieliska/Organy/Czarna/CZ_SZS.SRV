@@ -17,8 +17,9 @@ SURVEY_DATE     "1991-08-10/1991-08-12"
 SURVEY_GRADE    "nieznane"
 PROCESSING      "Transkrypcja Compass/jaskinia_czarna_ok.DAT, zrodlo i dowiazania w _RAW/04/README.md."
 PROCESSING      "Daty notatki Compass/lepy_zauek_S.BAK 10 i 11/12.08.1991; naglowek DAT podaje 1992-08-10. Do IGRF przyjeto 1991-08-11."
-PROCESSING      "W DAT wiersz 558: X=KB_10. Wiersz 580 odlozono z powodu nierozstrzygnietego azymutu 108 lub 288 stopni."
+PROCESSING      "DAT 558: X=KB_10. Wiersz 580 odlozono: brak rozstrzygniecia miedzy azymutami 108, 288 i 190 stopni."
 PROCESSING      "Kat pionowy w. 576 i wektory w. 583-585 odczytano z wczesniejszego materialu lepy_zauek_S.BAK, patrz komentarze."
+PROCESSING      "DAT 476-477 zapisano rowniez w lepy_zauek_S.BAK (48-49) w sesji 10 i 11/12.08.1991. Dowiazania mogly byc przepisane ze starszego pomiaru."
 #]
 
 ; Zrodlo: _RAW/04/Compass.zip, Compass/jaskinia_czarna_ok.DAT.
@@ -50,6 +51,7 @@ szS_17	szS_18	6.56	208.00	-40.00	; DAT 576, szS_17 -> szS_18, -40.00 z lepy_zaue
 szS_16	szS_16.1	8.20	66.00	21.00	; DAT 577, szS_16 -> szS_16.1
 szS_16.1	szS_16.2	2.95	200.00	28.00	; DAT 578, szS_16.1 -> szS_16.2
 szS_16.2	szS_16.3	2.62	184.00	63.00	; DAT 579, szS_16.2 -> szS_16.3
+; DAT 580: szS_16.3 -> szS_16.4, 9.19 ft, -30 deg. Azymut: 108 lub 288 w lepy_zauek_S.BAK:57, 288 w zbiorczym DAT:580, 190 w czarna.DAT:473.
 szS_16.4	szS_16.5	6.89	163.00	-55.00	; DAT 581, szS_16.4 -> szS_16.5
 szS_16.6	szS_16.5	8.53	250.00	4.00	; DAT 582, szS_16.6 -> szS_16.5
 szS_16.6	szS_16.7	9.19	25.00	5.00	; DAT 583, szS_16.6 -> szS_16.7, kierunek z lepy_zauek_S.BAK w. 60 i lepy_zauek_S.DAT; pozniejszy DAT ma wektor odwrocony
@@ -82,3 +84,7 @@ szS_0	szS_0.1	12.14	8.00	48.00	; DAT 609, szS_0 -> szS_0.1
 szS_0.1	szS_0.2	10.50	325.00	25.00	; DAT 610, szS_0.1 -> szS_0.2
 szS_0.2	szS_0.3	9.84	223.00	22.00	; DAT 611, szS_0.2 -> szS_0.3
 szS_0.3	KB_10	12.14	174.00	-40.00	; DAT 612, szS_0.3 -> X
+
+; Dowiazania sesji do Korytarza Triumfalnego. W BAK:31 X=KB_10, a w BAK:48-49 zachowano obydwa odczyty.
+KB_9	KB_10	46.26	278.00	12.00	; DAT 476, Slepy Zaulek 2, BAK:48 od X do X0 w przeciwnym kierunku
+KB_10	KB_11	20.01	294.00	16.00	; DAT 477, Hula - Hula, BAK:49 od X do X1

@@ -8,10 +8,11 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ### Dodane
 
-- Jaskinia Czarna: 412 odcinków z archiwum Compass dowiązanych do punktu 70
-  Borowca (74 Kujata), w tym Ślepy Zaułek, Gąbka, Mleczarnia i KTS–Obejście
-  Strażackiego. Łącznie 1 713,11 m poligonu po wyłączeniu pomiarów równoległych
-  ze statystyk. Zachowano oryginalny ZIP Compass.
+- Włączono 376 odcinków Jaskini Czarnej z archiwum Compass. Dla 205 odcinków
+  ustalono datę lub przybliżony okres pomiaru. Zachowano odnogi powtórnie
+  mierzonych korytarzy. Długość poligonu wzrosła o 1 388,42 m. Dalsze 178
+  odcinków (852,34 m) jest dostępnych w dziesięciu osobno kompilowanych
+  ciągach poza długością katastru.
 
 ## [v2.0.9] - 2026-12-07
 

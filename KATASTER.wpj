@@ -206,6 +206,42 @@
 .SURVEY	Slepy Zaulek - czesc poludniowa
 .NAME	CZ_SZS
 .STATUS	8
+.SURVEY	Obejscie Strazackiego przez Mleczny Kominek
+.NAME	CZ_MK
+.STATUS	8
+.SURVEY	Hula-Hula do glownego ciagu przy Trawersie Trwogi
+.NAME	CZ_HULA
+.STATUS	8
+.SURVEY	Maly po Agacie (odlaczony)
+.NAME	CZ_MPA
+.STATUS	10
+.SURVEY	Gabka - wariant f (odlaczony)
+.NAME	CZ_GBF
+.STATUS	10
+.SURVEY	Dwie galezie od KB_10 (odlaczony)
+.NAME	CZ_KBALT
+.STATUS	10
+.SURVEY	Slepy Zaulek (?) - galaz przy sz6.1 (odlaczony)
+.NAME	CZ_SZQA
+.STATUS	10
+.SURVEY	Slepy Zaulek (?) - galaz przy 70B (odlaczony)
+.NAME	CZ_SZQB
+.STATUS	10
+.SURVEY	Maly1 - wariant miedzy KB_8.4 i Zurkiem (odlaczony)
+.NAME	CZ_MAL1
+.STATUS	10
+.SURVEY	Nieznane1 - galaz B (odlaczony)
+.NAME	CZ_NZN1
+.STATUS	10
+.SURVEY	Korytarz Trzech Studni - fragment o nieustalonym dowiazaniu (odlaczony)
+.NAME	CZ_KTSW
+.STATUS	10
+.SURVEY	Zurko (?) - ciag lokalny (odlaczony)
+.NAME	CZ_ZURQ
+.STATUS	10
+.SURVEY	Mamutowy maly - ciag lokalny (odlaczony)
+.NAME	CZ_MAMM
+.STATUS	10
 .SURVEY	Historyczny ciag glowny - Wladyslaw Borowiec (odlaczony)
 .NAME	CZ_B_DAV
 .STATUS	10

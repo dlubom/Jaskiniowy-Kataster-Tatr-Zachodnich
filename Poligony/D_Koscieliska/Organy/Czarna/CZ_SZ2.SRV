@@ -17,6 +17,7 @@ SURVEY_DATE     "1991"
 SURVEY_GRADE    "nieznane"
 PROCESSING      "18 odcinkow z bloku Slepy_Zaulek_2 w Compass/jaskinia_czarna_ok.DAT; odczyty w stopach i stopniach dziesietnych."
 PROCESSING      "Stacja 70B = Borowiec 70 = KujatGlowny:74; podstawa i data robocza dla deklinacji w _RAW/04/README.md."
+PROCESSING      "Odwrotny zapis tego samego odczytu (DAT 450 i 771, wspolny punkt 70B) ma roboczo te sama date. Zrodlo rozroznia konce sz11 i !1."
 #]
 
 ; Compass: jaskinia_czarna_ok.DAT, blok Slepy_Zaulek_2.
@@ -46,3 +47,5 @@ sz6.2	16+	4.59	42.00	-2.00
 sz7	sz7.1	12.47	66.00	-6.00
 sz9	sz9.1	9.19	72.00	10.00
 sz9.1	sz9.2	16.40	0.00	-90.00
+
+KujatGlowny:74	Compass:!1	13.12	24.00	-8.00	#S L	; DAT 771, odczyt odwrotny do 450; brak zrodlowego zrownania !1 z sz11
