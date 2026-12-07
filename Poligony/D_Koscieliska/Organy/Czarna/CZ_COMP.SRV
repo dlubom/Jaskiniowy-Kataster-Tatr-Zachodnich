@@ -241,7 +241,8 @@ O2.1	O2.2	9.19	346.00	42.00	; DAT 698
 O2.2	O2.3	11.81	230.00	10.00	; DAT 699
 O2.3	O2.4	9.51	236.00	-44.00	; DAT 700
 O2.4	O2.5	3.61	266.00	30.00	; DAT 701
-61B	KB_6	9.84	82.00	-24.00	#S L	; DAT 702, punkt 62 Borowiec, historyczny pomiar 61B-62B poza statystyka, osobne pozycje Compass
+; Pomiar geodezyjny 61-62 Borowca jest czynny. Dowiazanie 696 utrzymuje odnogi Compass po wylaczeniu DAT 702.
+; 61B	KB_6	9.84	82.00	-24.00	#S L	; DAT 702, punkt 62 Borowiec, historyczny pomiar 61B-62B poza statystyka, osobne pozycje Compass
 O2.1	O2.1.1	13.12	220.00	-34.00	; DAT 703
 O2.1.1	O2.1.2	6.89	16.00	-38.00	; DAT 704
 O2.1.2	O2.1.3	8.20	256.00	12.00	; DAT 705

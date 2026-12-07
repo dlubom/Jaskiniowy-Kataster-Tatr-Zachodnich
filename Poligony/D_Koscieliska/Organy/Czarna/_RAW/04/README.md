@@ -31,7 +31,7 @@ Wszystkie pola LRUD w bloku mają wartość 0.
 
 ## Pomiary w modelu
 
-Z pliku `Compass/jaskinia_czarna_ok.DAT` włączono 376 odcinków. Łączna długość ich odczytów wynosi 1 724,85 m, z czego 1 632,80 m wchodzi do długości poligonu Survexa. Dwanaście odcinków z `#S L` zachowuje dojścia do odnóg lub zapis drugiego dowiązania. W dwóch miejscach źródłowy wektor zerowy ustanawia wspólną stację (`27.7=ml_0` i `KB_10=X`). Zachowano 16 niezerowych przekrojów LRUD przy stacji FROM zgodnie z PLT, a źródłowe `C` zapisano jako wariancję `(0)`.
+Z pliku `Compass/jaskinia_czarna_ok.DAT` włączono 375 odcinków. Łączna długość ich odczytów wynosi 1 721,85 m, z czego 1 632,80 m wchodzi do długości poligonu Survexa. Jedenaście odcinków z `#S L` zachowuje dojścia do odnóg lub zapis drugiego dowiązania. W dwóch miejscach źródłowy wektor zerowy ustanawia wspólną stację (`27.7=ml_0` i `KB_10=X`). Zachowano 16 niezerowych przekrojów LRUD przy stacji FROM zgodnie z PLT, a źródłowe `C` zapisano jako wariancję `(0)`.
 
 | SRV | Odcinki | Data i podstawa |
 | --- | ---: | --- |
@@ -41,7 +41,7 @@ Z pliku `Compass/jaskinia_czarna_ok.DAT` włączono 376 odcinków. Łączna dłu
 | `CZ_HULA` | 9 | Połączenie Hula-Hula z głównym ciągiem w rejonie Mostu Trwogi. Identyfikację wspierają nazwy w DAT 477–478 i punkt 54B w wierszu 486. Na podstawie okresu kartowania tego połączenia w PIG przyjęto roboczo 1 marca 1991. |
 | `CZ_GABKA` | 32 | Gąbka, 23 października 1992. Michał Gradziński, Radosław Urbanik, Sławomir Zagórski. |
 | `CZ_ML` | 45 | Mleczarnia, 9 listopada 1992. Krzysztof Bisek, Michał Gradziński, Radosław Urbanik. |
-| `CZ_COMP` | 171 | Pozostałe odnogi i ciągi. Zachowano źródłowe `DECL=0.00`. Dotyczy to również dojścia KTS i odnogi od granicznego punktu `!12` (DAT 828–835). |
+| `CZ_COMP` | 170 | Pozostałe odnogi i ciągi. Zachowano źródłowe `DECL=0.00`. Dotyczy to również dojścia KTS i odnogi od granicznego punktu `!12` (DAT 828–835). |
 
 Datę lub przybliżony okres można przypisać do 205 czynnych odcinków. Daty robocze w `#date` służą wyliczeniu deklinacji. Datowanie kilkudziesięciu różnych odcinków wspólnym dniem z roku opracowania DAT dawałoby fałszywą chronologię. Na przykład dwie kopie Colorado mają te same odczyty i różne daty w grudniu 2008 r. [Historia dokumentacji Jaskini Czarnej w PIG, T.E-09.12](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445)
 
@@ -51,7 +51,7 @@ Datę lub przybliżony okres można przypisać do 205 czynnych odcinków. Daty r
 - **Otwór III i Sala Bernarda.** Zachowano główny ciąg Kujata od otworu odniesionego do GPS. Z Compass pozostały dwa dojścia do stacji 10 i 14, każde po dwa odcinki z `L`, oraz pomiary boczne 10–10.1 i 14–14.0.1. Funkcja odcinka 10–10.1 pozostaje nieustalona. DAT 128–129 powtarzają odwrócone odczyty wcześniejszej osi w `Notwr-SalaBerna.DAT` (24–25).
 - **Colorado.** Oś Kujata dochodzi do końca korytarza. Cztery odcinki z DAT 140–143 (33,20 m) zachowano w komentarzu. Nie mają przyłączonych odnóg ani ustalonej daty terenowej, która uzasadniałaby zastąpienie pomiaru Kujata.
 - **Mamutowy i Studnia Imieninowa.** Wybrano pomiar główny Kujata. Dwa odcinki Compass z DAT 167–168 podtrzymują odnogi od 30 i 31. Pomiary 674–676 zachowują dojście do Żyrafowego. W drugim pomiarze Kujata odcinki 74–21 (8 odcinków, 135,61 m) są potrzebne dla ciągu do zawaliska i odnogi od 25. Przypisano je do segmentu `L`.
-- **Punkty Borowca.** Jedynym dowiązaniem Compass do poprzedniego modelu pozostaje punkt 70 Borowca (74 Kujata). Na odcinku 61–62 wybrano datowany pomiar geodezyjny. Pomiar Compass 61B–KB_6 podpiera odnogi i ma `L`. W otworze III stacją z odniesieniem KSW-0240 jest `Czarna:Kujat:0`. Punkty Compass 61B, KB_6, 29.3 i 8W zachowały własne adresy.
+- **Punkty Borowca.** Jedynym dowiązaniem Compass do poprzedniego modelu pozostaje punkt 70 Borowca (74 Kujata). Na odcinku 61–62 wybrano datowany pomiar geodezyjny. Odcinek Compass 61B–KB_6 (DAT 702) pozostał w komentarzu. Odtworzone dowiązanie O2–KB_9 (DAT 696) zachowuje łączność wszystkich jego odnóg. W otworze III stacją z odniesieniem KSW-0240 jest `Czarna:Kujat:0`. Punkty Compass 61B, KB_6, 29.3 i 8W zachowały własne adresy.
 - **Okulary i początek KTS.** Wiersz 696 prowadzi od `O2` do `KB_9`, a 771 od `70B` do `!1`. Są to odpowiedniki odczytów 475 i 450 z innymi końcami. Oba zachowano z `L`. W źródle brak zrównania `O2=KB_8` lub `!1=sz11`.
 - **Ślepy Zaułek S.** Dla DAT 576 przyjęto upad −40° z wcześniejszych kopii. Dla 583–585 przyjęto kierunki z `lepy_zauek_S.BAK` (60–62). DAT 580 pozostaje wyłączony. Notatka terenowa podaje warianty 108° lub 288°, a wcześniejszy `czarna.DAT` (473) podaje 190°.
 

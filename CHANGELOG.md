@@ -8,7 +8,7 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ### Dodane
 
-- Włączono 376 odcinków Jaskini Czarnej z archiwum Compass. Dla 205 odcinków
+- Włączono 375 odcinków Jaskini Czarnej z archiwum Compass. Dla 205 odcinków
   ustalono datę lub przybliżony okres pomiaru. Zachowano odnogi powtórnie
   mierzonych korytarzy. Długość poligonu wzrosła o 1 388,42 m. Dalsze 178
   odcinków (852,34 m) jest dostępnych w dziesięciu osobno kompilowanych
