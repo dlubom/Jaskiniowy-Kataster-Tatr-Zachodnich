@@ -6,6 +6,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+## [v2.0.9] - 2026-12-07
+
+### Dodane
+
+- Dodano częściowe pomiary Jaskini pod Wantą (T.E-12.03) z Doliny Litworowej. Poligon zawiera 74 odcinki i 200 splajów. Deklinację wyliczono osobno dla każdej sesji na podstawie niepotwierdzonych dat zapisanych w PocketTopo. Pełne archiwum przekazane przez TP jest dostępne w repozytorium.
+
 ## [v2.0.8] - 2026-11-20
 
 ### Zmienione

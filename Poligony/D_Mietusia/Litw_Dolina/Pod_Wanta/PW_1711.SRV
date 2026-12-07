@@ -1,0 +1,55 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0711"
+CAVE_NAME       "Jaskinia pod Wanta"
+SURVEY_ID       "PW_1711"
+SURVEY_NAME     "Pod Wanta - sesja 2017-11-04"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "nieznane"
+COORDINATOR_EMAIL "nieznane"
+SOURCE_REF      "_RAW/01"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "2017-11-04"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "PocketTopo Exporter 1.0.1. Zachowano nazwy stacji i wartosci wyeksportowanych pomiarow."
+PROCESSING      "Data PocketTopo niepotwierdzona terenowo. Deklinacja z #date i referencji projektu."
+#]
+
+
+
+#prefix PodWanta
+#units meters order=DAV
+#units A=D V=D
+; Data sesji z PocketTopo jest niepotwierdzona.
+; Oddzielny plik pozwala Survex 1.4.24 wyliczyc deklinacje dla tej sesji.
+#date 2017-11-04
+21.6	-	7.206	343.130493	0.620728
+21.6	-	7.793	330.254517	21.121216
+1.23	50.1	10.511	101.489460	56.779875
+50.1	-	0.406	174.149780	-2.872925
+50.1	-	1.240	346.755981	-83.029175
+50.1	50.2	2.820	86.459041	26.384911
+50.2	50.3	1.684	91.194910	-4.869952
+50.3	-	5.911	290.396118	-73.174438
+50.3	-	5.941	291.549683	-72.361450
+50.3	-	0.647	51.234741	-1.631470
+50.3	50.4	2.706	51.092103	-1.799756
+50.4	-	1.102	272.114868	-13.397827
+50.4	-	0.961	187.267456	5.344849
+50.4	-	4.083	113.856812	-34.788208
+50.4	50.5	6.475	139.585707	-59.461960
+50.5	-	1.943	346.415405	4.257202
+50.5	-	1.995	330.199585	1.290894
+50.5	-	3.947	313.060913	6.707153
+50.5	-	2.865	320.223999	2.971802
+50.5	-	2.758	298.646851	3.861694
+50.5	-	2.435	282.672729	5.355835
+50.5	-	0.991	268.225708	8.388062
+50.5	50.6	1.194	179.150193	-47.339010
+50.6	-	17.477	63.407593	-76.459351
+50.6	-	17.317	64.462280	-77.788696
+50.6	-	17.386	62.056274	-77.008667

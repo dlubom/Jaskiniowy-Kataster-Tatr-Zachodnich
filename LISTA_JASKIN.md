@@ -32,6 +32,7 @@
 - Jaskinia Obcasna Vyvieracka
 - Jaskinia Obłazkowa
 - Jaskinia pod Progiem
+- Jaskinia pod Wantą (fragment)
 - Jaskinia pod Zamkiem (fragment)
 - Jaskinia Poszukiwaczy Skarbów (fragment)
 - Jaskinia Psia

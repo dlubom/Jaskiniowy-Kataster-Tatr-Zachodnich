@@ -253,6 +253,11 @@
 #flag	PodProgiem:0	/ENTRANCE
 #note	PodProgiem:0	/Jaskinia pod Progiem
 
+#fix	PodWanta:1.0	E19.9114219384	N49.2415825272	1790.88666667m
+#flag	PodWanta:1.0	/Jaskinia pod Wanta
+#flag	PodWanta:1.0	/ENTRANCE
+#note	PodWanta:1.0	/Jaskinia pod Wanta
+
 #fix	PodZamkiem:0	E19.8647299874	N49.2376579126	1194.025597m
 #flag	PodZamkiem:0	/Jaskinia Pod Zamkiem
 #flag	PodZamkiem:0	/ENTRANCE
