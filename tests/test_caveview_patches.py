@@ -455,3 +455,34 @@ def test_cluster_badge_match_is_scoped_and_unambiguous(tmp_path, patches, double
     with pytest.raises(ValueError, match="cluster badge size"):
         patches.patch_entrance_clusters(path)
     assert path.read_text() == original
+
+
+def test_hidden_repeats_keep_measured_branches_connected(tmp_path):
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("JavaScript runtime unavailable")
+    source = Path(__file__).parents[1] / "web" / "survey-links.js"
+    script = tmp_path / "links.js"
+    script.write_text(
+        source.read_text(encoding="utf-8")
+        + """
+const assert = require('node:assert/strict');
+const mask = (legs, repeats) => Array.from(surveyLinkMask(legs, repeats));
+
+// Studnia Imieninowa. Trzy odcinki L do osi Korytarza Żyrafowego.
+const legs = ['29.3', '29.2', '27', '27.1'];
+const chain = ['27', '27.01', '27.01', '27.02', '27.02', '29.2'];
+assert.deepEqual(mask(legs, chain), [0, 0, 0]);
+assert.deepEqual(mask(legs, chain.concat(['27.02', 'tail'])), [0, 0, 0, 1]);
+
+// Przeciwny wektor pokrywający się z czynnym, ślepa odnoga i osobny pomiar.
+assert.deepEqual(mask(legs, ['27.1', '27', '27', 'x', 'a', 'b']), [1, 1, 1]);
+assert.deepEqual(mask(legs, []), []);
+
+// Gdy istnieją dwie drogi, musi zostać dokładnie jedna z nich, w całości.
+const alternate = mask(legs, chain.concat(['29.3', '27.1']));
+assert.ok(['0001', '1110'].includes(alternate.join('')));
+""",
+        encoding="utf-8",
+    )
+    subprocess.run([node, script], check=True)

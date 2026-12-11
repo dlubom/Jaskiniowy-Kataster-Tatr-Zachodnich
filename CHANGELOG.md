@@ -15,6 +15,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
   dostępnych w dziesięciu osobno kompilowanych ciągach poza długością
   katastru.
 
+### Zmienione
+
+- W widoku 3D ukrycie powtórnych pomiarów zachowuje dojścia do bocznych
+  ciągów, m.in. Korytarza Żyrafowego i Mleczarni w Czarnej. Dowiązania
+  są rysowane linią ciągłą i pozostają poza długością poligonu.
+
 ## [v2.0.9] - 2026-12-07
 
 ### Dodane
