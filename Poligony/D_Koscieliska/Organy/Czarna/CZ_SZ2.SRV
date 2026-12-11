@@ -4,20 +4,20 @@ CAVE_ID         "C-0699"
 CAVE_NAME       "Jaskinia Czarna"
 SURVEY_ID       "CZ_SZ2"
 SURVEY_NAME     "Slepy Zaulek 2"
-UPDATE_DATE     "2026-12-07"
+UPDATE_DATE     "2026-12-11"
 PROJECT_NAME    "Kataster jaskin tatrzanskich"
 COORDINATOR     "Dariusz Lubomski"
 COORDINATOR_EMAIL "darek.lubomski@gmail.com"
 SOURCE_REF      "_RAW/04"
 LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
 
-TEAM            "Artur Amirowicz, Michal Gradzinski, Slawomir Zagorski"
+TEAM            "Artur Amirowicz, Michal Gradzinski, Slawomir Zagorski (DAT 439-456). Zespol KTS-OS (DAT 771) nieznany."
 INSTRUMENT      "nieznane"
 SURVEY_DATE     "1991"
 SURVEY_GRADE    "nieznane"
 PROCESSING      "18 odcinkow z bloku Slepy_Zaulek_2 w Compass/jaskinia_czarna_ok.DAT; odczyty w stopach i stopniach dziesietnych."
 PROCESSING      "Stacja 70B = Borowiec 70 = KujatGlowny:74; podstawa i data robocza dla deklinacji w _RAW/04/README.md."
-PROCESSING      "Odwrotny zapis tego samego odczytu (DAT 450 i 771, wspolny punkt 70B) ma roboczo te sama date. Zrodlo rozroznia konce sz11 i !1."
+PROCESSING      "SURVEY_DATE dotyczy DAT 439-456. DAT 771 pochodzi z KTS-OS (DECL=0.00), bez daty terenowej. Do IGRF przyjeto date jak dla DAT 450 (wspolny punkt 70B, zgodna dlugosc i przeciwny kierunek). Brak zrownania !1 z sz11."
 #]
 
 ; Compass: jaskinia_czarna_ok.DAT, blok Slepy_Zaulek_2.
@@ -29,23 +29,24 @@ PROCESSING      "Odwrotny zapis tego samego odczytu (DAT 450 i 771, wspolny punk
 ; W DAT zapisano 1991-01-01. PIG potwierdza rok; dzien jest roboczy dla IGRF.
 #date 1991-01-01
 
-sz0	sz1	15.09	62.00	16.00
-sz1	sz2	17.06	222.00	-28.00
-sz2	sz3	13.12	76.00	-54.00
-sz3	sz4	13.12	52.00	0.00
-sz4	sz5	20.34	104.00	-62.00
-sz5	sz6	46.92	82.00	-16.00
-sz6	sz7	21.00	42.00	0.00
-sz7	sz8	17.06	108.00	34.00
-sz8	sz9	18.37	52.00	-8.00
-sz9	sz10	25.26	50.00	20.00
-sz10	sz11	16.08	90.00	-64.00
-sz11	KujatGlowny:74	13.12	204.00	8.00
-sz6	sz6.1	53.31	74.00	-8.00
-sz6.1	sz6.2	14.44	42.00	46.00
-sz6.2	16+	4.59	42.00	-2.00
-sz7	sz7.1	12.47	66.00	-6.00
-sz9	sz9.1	9.19	72.00	10.00
-sz9.1	sz9.2	16.40	0.00	-90.00
+sz0	sz1	15.09	62.00	16.00	; DAT 439
+sz1	sz2	17.06	222.00	-28.00	; DAT 440
+sz2	sz3	13.12	76.00	-54.00	; DAT 441
+sz3	sz4	13.12	52.00	0.00	; DAT 442
+sz4	sz5	20.34	104.00	-62.00	; DAT 443
+sz5	sz6	46.92	82.00	-16.00	; DAT 444
+sz6	sz7	21.00	42.00	0.00	; DAT 445
+sz7	sz8	17.06	108.00	34.00	; DAT 446
+sz8	sz9	18.37	52.00	-8.00	; DAT 447
+sz9	sz10	25.26	50.00	20.00	; DAT 448
+sz10	sz11	16.08	90.00	-64.00	; DAT 449
+sz11	KujatGlowny:74	13.12	204.00	8.00	; DAT 450
+sz6	sz6.1	53.31	74.00	-8.00	; DAT 451
+sz6.1	sz6.2	14.44	42.00	46.00	; DAT 452
+sz6.2	16+	4.59	42.00	-2.00	; DAT 453
+sz7	sz7.1	12.47	66.00	-6.00	; DAT 454
+sz9	sz9.1	9.19	72.00	10.00	; DAT 455
+sz9.1	sz9.2	16.40	0.00	-90.00	; DAT 456
 
+; KTS-OS: ten sam punkt 70B i przeciwne wskazania nie przesadzaja o wspolnej sesji.
 KujatGlowny:74	Compass:!1	13.12	24.00	-8.00	#S L	; DAT 771, odczyt odwrotny do 450; brak zrodlowego zrownania !1 z sz11

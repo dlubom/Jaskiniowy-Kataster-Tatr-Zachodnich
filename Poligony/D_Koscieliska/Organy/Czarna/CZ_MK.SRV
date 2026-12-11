@@ -4,7 +4,7 @@ CAVE_ID         "C-0699"
 CAVE_NAME       "Jaskinia Czarna"
 SURVEY_ID       "CZ_MK"
 SURVEY_NAME     "Obejscie Strazackiego przez Mleczny Kominek"
-UPDATE_DATE     "2026-12-07"
+UPDATE_DATE     "2026-12-11"
 PROJECT_NAME    "Kataster jaskin tatrzanskich"
 COORDINATOR     "Dariusz Lubomski"
 COORDINATOR_EMAIL "darek.lubomski@gmail.com"
@@ -50,7 +50,7 @@ PROCESSING      "Date kampanii zastosowano roboczo takze do odnog wychodzacych z
 !31	!32	3.94	288.00	-62.00	; DAT 802
 !32	!33	13.78	48.00	-22.00	; DAT 803
 !33	!34	21.98	30.00	-24.00	; DAT 804
-!34	!35	4.59	342.00	-22.00	; DAT 805
+!34	!35	4.59	342.00	-22.00	; DAT 805, przyjeto 4.59 ft z KTS-OS. Wariant DAT 208 z flaga X: 37.40 ft.
 !35	!36	15.75	266.00	28.00	; DAT 806
 !36	!37	23.62	8.00	38.00	; DAT 807
 !37	!38	10.83	338.00	44.00	; DAT 808

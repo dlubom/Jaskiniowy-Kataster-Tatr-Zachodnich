@@ -20,7 +20,7 @@ Blok `Ślepy_Zaułek_2` zawiera identyczne 18 odczytów, skład zespołu i wpis
 [Inwentarz PIG](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445)
 potwierdza pomiary zespołu Michała Gradzińskiego w Ślepym Zaułku w 1991 r.
 W `SURVEY_DATE` zapisano rok. Dzień z nagłówka DAT przyjęto roboczo w `#date`
-do wyliczenia deklinacji. Nowszy wariant DAT podaje osobną poprawkę 2,68°.
+do wyliczenia deklinacji. W zbiorczym DAT wpisano deklinację 2,68°.
 W SRV zachowano odczytane azymuty i użyto deklinacji wyliczanej z daty.
 
 Blok `Sala_Bernarda` identyfikuje stację `70B` jako punkt 70 Borowca.
@@ -35,7 +35,7 @@ Z pliku `Compass/jaskinia_czarna_ok.DAT` włączono 375 odcinków. Łączna dłu
 
 | SRV | Odcinki | Data i podstawa |
 | --- | ---: | --- |
-| `CZ_SZ2` | 19 | Ślepy Zaułek 2, rok 1991. Artur Amirowicz, Michał Gradziński, Sławomir Zagórski. Datę z nagłówka przyjęto też dla odwrotnej kopii odczytu 450 w wierszu 771. |
+| `CZ_SZ2` | 19 | Ślepy Zaułek 2 (439–456), rok 1991. Artur Amirowicz, Michał Gradziński, Sławomir Zagórski. Dodatkowe dowiązanie 771 pochodzi z anonimowego bloku KTS-OS. Jego datę przyjęto roboczo jak dla 450. |
 | `CZ_SZS` | 55 | Ślepy Zaułek S. Krzysztof Bisek, Michał Gradziński, Piotr Ginter. Notatka w `lepy_zauek_S.BAK` wskazuje 10 i 11/12 sierpnia 1991, zbiorczy DAT podaje 10 sierpnia 1992. Do deklinacji przyjęto 11 sierpnia 1991. Wiersze 48–49 BAK potwierdzają również dwa odczyty Ku Błocku (DAT 476–477), które mogły zostać przepisane ze starszego pomiaru. |
 | `CZ_MK` | 45 | Obejście Strażackiego przez Mleczny Kominek. PIG datuje kartowanie tych partii przez zespół Michała Gradzińskiego na maj 1990 – grudzień 1991. DAT 783–810 to nazwana oś, a 811–827 to odnogi w tym samym bloku. Dla całej grupy przyjęto roboczo 1 marca 1991. |
 | `CZ_HULA` | 9 | Połączenie Hula-Hula z głównym ciągiem w rejonie Mostu Trwogi. Identyfikację wspierają nazwy w DAT 477–478 i punkt 54B w wierszu 486. Na podstawie okresu kartowania tego połączenia w PIG przyjęto roboczo 1 marca 1991. |
@@ -43,7 +43,7 @@ Z pliku `Compass/jaskinia_czarna_ok.DAT` włączono 375 odcinków. Łączna dłu
 | `CZ_ML` | 45 | Mleczarnia, 9 listopada 1992. Krzysztof Bisek, Michał Gradziński, Radosław Urbanik. |
 | `CZ_COMP` | 170 | Pozostałe odnogi i ciągi. Zachowano źródłowe `DECL=0.00`. Dotyczy to również dojścia KTS i odnogi od granicznego punktu `!12` (DAT 828–835). |
 
-Datę lub przybliżony okres można przypisać do 205 czynnych odcinków. Daty robocze w `#date` służą wyliczeniu deklinacji. Datowanie kilkudziesięciu różnych odcinków wspólnym dniem z roku opracowania DAT dawałoby fałszywą chronologię. Na przykład dwie kopie Colorado mają te same odczyty i różne daty w grudniu 2008 r. [Historia dokumentacji Jaskini Czarnej w PIG, T.E-09.12](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445)
+W modelu 205 odcinków ma `#date`. Dla 77 z nich podano dzień pomiaru w nagłówkach Gąbki i Mleczarni. Dla pozostałych 128 wybrano datę roboczą do obliczenia deklinacji. Taki dzień jest widoczny również w modelu 3D i przy kolorowaniu według daty. Dokładność datowania i jego podstawę opisują `SURVEY_DATE` i `PROCESSING` w SRV. Grudniowe daty z 2008 r. pominięto, bo np. dwie kopie Colorado mają te same odczyty i różne daty opracowania. [Historia dokumentacji Jaskini Czarnej w PIG, T.E-09.12](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445)
 
 ## Powtórne pomiary i boczne odnogi
 
@@ -51,8 +51,8 @@ Datę lub przybliżony okres można przypisać do 205 czynnych odcinków. Daty r
 - **Otwór III i Sala Bernarda.** Zachowano główny ciąg Kujata od otworu odniesionego do GPS. Z Compass pozostały dwa dojścia do stacji 10 i 14, każde po dwa odcinki z `L`, oraz pomiary boczne 10–10.1 i 14–14.0.1. Funkcja odcinka 10–10.1 pozostaje nieustalona. DAT 128–129 powtarzają odwrócone odczyty wcześniejszej osi w `Notwr-SalaBerna.DAT` (24–25).
 - **Colorado.** Oś Kujata dochodzi do końca korytarza. Cztery odcinki z DAT 140–143 (33,20 m) zachowano w komentarzu. Nie mają przyłączonych odnóg ani ustalonej daty terenowej, która uzasadniałaby zastąpienie pomiaru Kujata.
 - **Mamutowy i Studnia Imieninowa.** Wybrano pomiar główny Kujata. Dwa odcinki Compass z DAT 167–168 podtrzymują odnogi od 30 i 31. Pomiary 674–676 zachowują dojście do Żyrafowego. W drugim pomiarze Kujata odcinki 74–21 (8 odcinków, 135,61 m) są potrzebne dla ciągu do zawaliska i odnogi od 25. Przypisano je do segmentu `L`.
-- **Punkty Borowca.** Jedynym dowiązaniem Compass do poprzedniego modelu pozostaje punkt 70 Borowca (74 Kujata). Na odcinku 61–62 wybrano datowany pomiar geodezyjny. Odcinek Compass 61B–KB_6 (DAT 702) pozostał w komentarzu. Odtworzone dowiązanie O2–KB_9 (DAT 696) zachowuje łączność wszystkich jego odnóg. W otworze III stacją z odniesieniem KSW-0240 jest `Czarna:Kujat:0`. Punkty Compass 61B, KB_6, 29.3 i 8W zachowały własne adresy.
-- **Okulary i początek KTS.** Wiersz 696 prowadzi od `O2` do `KB_9`, a 771 od `70B` do `!1`. Są to odpowiedniki odczytów 475 i 450 z innymi końcami. Oba zachowano z `L`. W źródle brak zrównania `O2=KB_8` lub `!1=sz11`.
+- **Punkty Borowca.** Jedynym dowiązaniem Compass do poprzedniego modelu pozostaje punkt 70 Borowca (74 Kujata). Na odcinku 61–62 wybrano datowany pomiar geodezyjny. Odcinek Compass 61B–KB_6 (DAT 702) pozostał w komentarzu. Odtworzone dowiązanie O2–KB_9 (DAT 696) zachowuje łączność wszystkich jego odnóg. Otwór III występuje w `CZ_COMP` tylko w komentarzu. Jego `OBJECT_REF` (KSW-0240) pozostaje przy czynnej stacji `Czarna:Kujat:0` w `CZ_K_S`. Punkty Compass 61B, KB_6, 29.3 i 8W zachowały własne adresy.
+- **Okulary i początek KTS.** Wiersz 696 prowadzi od `O2` do `KB_9`, a 771 od `70B` do `!1`. W 696 odległość, azymut i upad są takie same jak w 475. Wiersz 771 ma wspólny punkt `70B` z 450 oraz tę samą długość, przeciwny azymut i upad o przeciwnym znaku. Wspólna sesja 450 i 771 pozostaje hipotezą. Nagłówek KTS-OS podaje deklinację 0,00° i nie wskazuje autorów ani daty terenowej. Oba dowiązania (696 i 771) zachowano z `L`. W źródle brak zrównania `O2=KB_8` lub `!1=sz11`.
 - **Ślepy Zaułek S.** Dla DAT 576 przyjęto upad −40° z wcześniejszych kopii. Dla 583–585 przyjęto kierunki z `lepy_zauek_S.BAK` (60–62). DAT 580 pozostaje wyłączony. Notatka terenowa podaje warianty 108° lub 288°, a wcześniejszy `czarna.DAT` (473) podaje 190°.
 
 Po tych wyborach przyrost długości poligonu względem wersji sprzed importu Compass wynosi **1 388,42 m**. Obejmuje także wyłączenie starszych odcinków Kujata z długości. Survex pomija `#S L` w statystyce automatycznie. W Walls równoważne zestawienie wymaga odłączenia segmentów `L` na karcie **Segments**. Pomiary te nadal uczestniczą w wyrównaniu.
@@ -66,11 +66,37 @@ W drzewie projektu 10 odłączonych plików SRV udostępnia 178 odcinków o doda
 | `CZ_MPA` | `jaskinia_czarna_ok.DAT` 276–309 | 33 + 1 zero | Mały po Agacie, 129,10 m. Zachowano różne stacje `d` i `D` oraz zerowy `E→F`. Kopia w `zurko.DAT` 83–116 jest osadzona na pomocniczej bazie, bez pomiarowego nawiązania do wspólnego modelu. |
 | `CZ_GBF` | `jaskinia_czarna_ok.DAT` 65–80 | 16 | Wariant Gąbki od `12*` do `0'` o długości 102,10 m, w tym cztery boczne odcinki o łącznej długości 25,10 m. W `czarna.DAT` 65–80 ten sam ciąg biegł od `12` do `0`; w nowszym DAT wszystkie odczyty mają `X`. Data 23.10.1992 i zespół pochodzą ze wspólnego nagłówka Gąbki. Osobna kopia tych odczytów w `zurko.DAT` 143–158 ma anonimowy nagłówek. |
 | `CZ_KBALT` | `czarna.DAT` 496–505 | 10 | Dwie gałęzie od `KB_10`, po 4 i 6 odcinków. Zachowano stacje zaczynające się od cudzysłowu i pionowej kreski. Wszystkie odczyty mają `X`. Blok nosi nazwę Ślepy Zaułek S, a część jego odczytów i oznaczenie stacji `KB_10=X` łączą go z pomiarami z sierpnia 1991 r. w `lepy_zauek_S.BAK`. Tych dziesięciu odcinków w BAK brak. Przyjęto rok orientacyjny 1991 i 1 lipca do IGRF. Autorzy obu gałęzi pozostają nieznani. |
-| `CZ_SZQA`, `CZ_SZQB` | `jaskinia_czarna_ok.DAT` 717–737, 738–744 | 21 + 7 | Ślepy Zaułek ze znakiem zapytania w nagłówku. Jeden ciąg dochodzi do `sz6.1`, drugi zaczyna się w `70B`. Oba mają flagę `X` i zespół Amirowicz, Gradziński, Ptaszyński. Na podstawie nazwy partii, nazwisk i odnotowanego przez PIG kartowania Ślepego Zaułka w 1991 r. przyjęto rok orientacyjny. Dzień 1.07.1991 służy wyłącznie do wyliczenia deklinacji. [Inwentarz PIG](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445) |
+| `CZ_SZQA`, `CZ_SZQB` | `jaskinia_czarna_ok.DAT` 717–737, 738–744 | 21 + 7 | Ślepy Zaułek ze znakiem zapytania w nagłówku. Jeden ciąg dochodzi do `sz6.1`, drugi zaczyna się w `70B`. Oba mają flagę `X` i zespół Amirowicz, Gradziński, Ptaszyński. Na podstawie nazwy partii, nazwisk i odnotowanego przez PIG kartowania Ślepego Zaułka w 1991 r. przyjęto rok orientacyjny. Dzień 1.07.1991 w modelu jest umowny. [Inwentarz PIG](https://jaskiniepolski.pgi.gov.pl/Details/Information/1445) |
 | `CZ_MAL1` | `jaskinia_czarna_ok.DAT` 348–372 | 25 | Wariant `mały1` ma źródłowe końce `KB_8.4` i `Ż7` oraz flagę `X`. Starszy układ z `zurko.DAT` 223–247 zawiera inne końce i kierunki części wektorów. |
 | `CZ_NZN1` | `jaskinia_czarna_ok.DAT` 861–888 | 28 | `nieznane1`, dwie wartości wariantowe podane przy odcinkach. Odpowiada gałęzi `g` w `zurko.DAT` 159–186. Najnowszy DAT oznacza odczyty jako `X`. Nazwa `B` występuje także w Małym po Agacie; starsza kopia umieszcza obie grupy w różnych miejscach roboczej bazy. |
 | `CZ_KTSW` | `jaskinia_czarna_ok.DAT` 836–849 | 14 | Niepewny fragment Korytarza Trzech Studni od `!12.8*`. Zachowano `X` przez odłączenie i notatkę o konieczności sprawdzenia punktu na planie. Wersja `3studnie.DAT` 29018–29031 (także `3studnie.BAK` 10–23) powtarza pierwsze 10 wektorów; w ostatnich czterech ma te same długości i nachylenia, lecz azymuty inne o 180°. Cztery odczyty alternatywne podano w komentarzach. |
 | `CZ_ZURQ` | `zurko.DAT` 10–27 | 18 | `Żurko?`, ciąg z odgałęzieniem, od lokalnego `a`. W zbiorczym DAT blok `Ż` ma inne odczyty i inne stacje. |
 | `CZ_MAMM` | `zurko.DAT` 127–132 | 6 | `mamutowy_mały`, od lokalnego `e`, z bocznym odcinkiem od `e1`. |
 
-Z 162 rekordów z flagą `X` w `jaskinia_czarna_ok.DAT` przepisano 111 do powyższych plików. Z pozostałych 51 rekordów 20 opisuje drugi zapis Korytarza Trzech Studni (92–98 i 100–112), a 28 drugi zapis Obejścia przez Mleczny Kominek (186–213), z różnicami m.in. długości 37,40 lub 4,59 ft w wierszach 208 i 805. Oba przebiegi są już reprezentowane w aktywnym bloku KTS–OS. Pozostałe trzy to odłożone przesunięcia robocze z wierszy 81, 850 i 889 (10, 20 i 100 m). W `zurko.DAT` nie włączono siedmiu przęseł `base` po 50 m. Bloki `?` i `dp1` tego pliku oraz wczesne wersje w `Notwr-SalaBerna.DAT` przedstawiają przebiegi znane z aktywnych pomiarów. W `dp1` wiersz 207 ma azymut 140° wobec 185° w wierszu 635 zbiorczego DAT. Dane powierzchniowe, eksporty PLT/PLF i amerykański przykład Fulford pozostają w archiwum.
+## Bilans importu
+
+Numery wierszy DAT w komentarzach SRV liczone są od 1, z nagłówkami i pustymi wierszami. W `jaskinia_czarna_ok.DAT` jest **640 rekordów**.
+
+| Liczba | Wykorzystanie | Wiersze lub odsyłacz |
+| ---: | --- | --- |
+| 375 | Odcinki w modelu, w tym 11 z `L` | Siedem plików w tabeli „Pomiary w modelu” |
+| 145 | Ciągi odłączone, w tym jeden wektor zerowy | 65–80, 276–309, 348–372, 717–744, 836–849, 861–888 |
+| 2 | Wspólne stacje | 383 i 558 |
+| 39 | Odcinki pozostawione w komentarzach `CZ_COMP` | 10–19, 125–126, 128–129, 140–143, 154–166, 169–175, 702 |
+| 27 | Inne zapisy tych samych przebiegów, bez flagi `X` | 99, 224–231, 320–337 |
+| 51 | Wyłączone przez `X`, bez osobnego SRV | 81, 92–98, 100–112, 186–213, 850, 889 |
+| 1 | Nierozstrzygnięty azymut w Ślepym Zaułku S | 580 |
+
+Do 144 odłączonych odcinków z głównego DAT dochodzi 10 z `czarna.DAT` i 24 z `zurko.DAT`. Stąd 178 odcinków o dodatniej długości. Spośród 162 rekordów z `X` w głównym DAT 111 zachowano w odłączonych plikach.
+
+### Warianty bez flagi `X`
+
+- **99** ma tę samą długość co 126 z Sali Bernarda, a kierunek przeciwny. W bloku KTS sąsiaduje z odcinkami wyłączonymi przez `X` i nie łączy się z czynnym poligonem. Oba zapisy pozostają poza modelem. Nie utożsamiano stacji na podstawie tych odczytów.
+- **224–231** z flagami `PLC` w Korytarzu Triumfalnym powtarzają D/A/V z 473–474 i 492–497. Wybrano ciąg Ku Błocku z przyłączonymi odnogami i przekrojami LRUD.
+- **320–337** z anonimowego bloku `?` to wariant 559–576. W 322 wpisano 21,00 ft, w 561, `lepy_zauek_S.BAK` 12 i `czarna.DAT` 454 jest 20,01 ft. Przyjęto 20,01 ft. Wiersz 337 zawiera upad −40°, zgodny z BAK 27 i `czarna.DAT` 469. Pozostałe 16 odczytów D/A/V w obu blokach jest zgodnych.
+
+### Warianty z flagą `X` i pozostałe pliki
+
+Dwadzieścia rekordów (92–98 i 100–112) opisuje drugi zapis Korytarza Trzech Studni, a 28 (186–213) drugi zapis Obejścia przez Mleczny Kominek. Wybrano czynny blok KTS-OS. W 805 przyjęto z niego 4,59 ft, podczas gdy wyłączony wiersz 208 zawiera 37,40 ft. Trzy przesunięcia robocze (81, 850 i 889) wynoszą 10, 20 i 100 m.
+
+W `zurko.DAT` nie włączono siedmiu przęseł `base` po 50 m. Bloki `?` i `dp1` tego pliku oraz wczesne wersje w `Notwr-SalaBerna.DAT` przedstawiają przebiegi znane z aktywnych pomiarów. W `dp1` wiersz 207 ma azymut 140° wobec 185° w wierszu 635 zbiorczego DAT. Dane powierzchniowe, eksporty PLT/PLF i amerykański przykład Fulford pozostają w archiwum.

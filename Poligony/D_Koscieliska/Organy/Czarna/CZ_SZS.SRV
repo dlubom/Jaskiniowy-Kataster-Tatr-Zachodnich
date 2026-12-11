@@ -4,7 +4,7 @@ CAVE_ID         "C-0699"
 CAVE_NAME       "Jaskinia Czarna"
 SURVEY_ID       "CZ_SZS"
 SURVEY_NAME     "Slepy Zaulek - czesc poludniowa"
-UPDATE_DATE     "2026-12-07"
+UPDATE_DATE     "2026-12-11"
 PROJECT_NAME    "Kataster jaskin tatrzanskich"
 COORDINATOR     "Dariusz Lubomski"
 COORDINATOR_EMAIL "darek.lubomski@gmail.com"
@@ -32,7 +32,7 @@ PROCESSING      "DAT 476-477 zapisano rowniez w lepy_zauek_S.BAK (48-49) w sesji
 ; Compass DAT: SZ_S (od wiersza 559).
 szS_0	szS_1	21.33	80.00	-6.00	; DAT 559, szS_0 -> szS_1
 szS_1	szS_2	17.39	89.00	-22.00	; DAT 560, szS_1 -> szS_2
-szS_2	szS_3	20.01	212.00	-51.00	; DAT 561, szS_2 -> szS_3
+szS_2	szS_3	20.01	212.00	-51.00	; DAT 561, 20.01 ft takze w lepy_zauek_S.BAK w. 12 i czarna.DAT w. 454. Wariant DAT 322: 21.00 ft.
 szS_3	szS_4	16.40	261.00	-38.00	; DAT 562, szS_3 -> szS_4
 szS_4	szS_5	15.42	220.00	-25.00	; DAT 563, szS_4 -> szS_5
 szS_5	szS_6	8.53	248.00	9.00	; DAT 564, szS_5 -> szS_6
@@ -78,7 +78,7 @@ szS_9.4	s9.4.1	10.17	222.00	0.00	; DAT 603, szS_9.4 -> szS_9.4.1
 s9.4.1	s9.4.2	8.20	225.00	-4.00	; DAT 604, szS_9.4.1 -> szS_9.4.2
 s9.4.2	s9.4.3	6.56	234.00	-60.00	; DAT 605, szS_9.4.2 -> szS_9.4.3
 s9.4.3	szS_9.1	8.20	142.00	-45.00	; DAT 606, szS_9.4.3 -> szS_9.1
-szS_9.7	szS_A	10.83	201.00	49.00	; DAT 607, szS_9.7 -> szS_A
+szS_9.7	szS_A	10.83	201.00	49.00	; DAT 607, 201 deg takze w lepy_zauek_S.BAK w. 40. Wariant czarna.DAT w. 450: 29 deg w strone przeciwna (po odwroceniu 209 deg).
 szS_A	KB_10	10.83	240.00	24.00	; DAT 608, szS_A -> X
 szS_0	szS_0.1	12.14	8.00	48.00	; DAT 609, szS_0 -> szS_0.1
 szS_0.1	szS_0.2	10.50	325.00	25.00	; DAT 610, szS_0.1 -> szS_0.2

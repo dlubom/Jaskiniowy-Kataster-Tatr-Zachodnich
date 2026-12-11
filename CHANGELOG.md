@@ -8,11 +8,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ### Dodane
 
-- Włączono 375 odcinków Jaskini Czarnej z archiwum Compass. Dla 205 odcinków
-  ustalono datę lub przybliżony okres pomiaru. Zachowano odnogi powtórnie
-  mierzonych korytarzy. Długość poligonu wzrosła o 1 388,42 m. Dalsze 178
-  odcinków (852,34 m) jest dostępnych w dziesięciu osobno kompilowanych
-  ciągach poza długością katastru.
+- Włączono 375 odcinków Jaskini Czarnej z archiwum Compass. Dla 77 odcinków
+  przyjęto daty z nagłówków sesji, a dla 128 daty robocze do obliczenia
+  deklinacji. Zachowano odnogi powtórnie mierzonych korytarzy. Długość
+  poligonu wzrosła o 1 388,42 m. Dalsze 178 odcinków (852,34 m) jest
+  dostępnych w dziesięciu osobno kompilowanych ciągach poza długością
+  katastru.
 
 ## [v2.0.9] - 2026-12-07
 
