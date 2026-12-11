@@ -1,0 +1,90 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_SZS"
+SURVEY_NAME     "Slepy Zaulek - czesc poludniowa"
+UPDATE_DATE     "2026-12-11"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Krzysztof Bisek, Michal Gradzinski, Piotr Ginter"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1991-08-10/1991-08-12"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Transkrypcja Compass/jaskinia_czarna_ok.DAT, zrodlo i dowiazania w _RAW/04/README.md."
+PROCESSING      "Daty notatki Compass/lepy_zauek_S.BAK 10 i 11/12.08.1991; naglowek DAT podaje 1992-08-10. Do IGRF przyjeto 1991-08-11."
+PROCESSING      "DAT 558: X=KB_10. Wiersz 580 odlozono: brak rozstrzygniecia miedzy azymutami 108, 288 i 190 stopni."
+PROCESSING      "Kat pionowy w. 576 i wektory w. 583-585 odczytano z wczesniejszego materialu lepy_zauek_S.BAK, patrz komentarze."
+PROCESSING      "DAT 476-477 zapisano rowniez w lepy_zauek_S.BAK (48-49) w sesji 10 i 11/12.08.1991. Dowiazania mogly byc przepisane ze starszego pomiaru."
+#]
+
+; Zrodlo: _RAW/04/Compass.zip, Compass/jaskinia_czarna_ok.DAT.
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#date 1991-08-11
+
+; Compass DAT: SZ_S (od wiersza 559).
+szS_0	szS_1	21.33	80.00	-6.00	; DAT 559, szS_0 -> szS_1
+szS_1	szS_2	17.39	89.00	-22.00	; DAT 560, szS_1 -> szS_2
+szS_2	szS_3	20.01	212.00	-51.00	; DAT 561, 20.01 ft takze w lepy_zauek_S.BAK w. 12 i czarna.DAT w. 454. Wariant DAT 322: 21.00 ft.
+szS_3	szS_4	16.40	261.00	-38.00	; DAT 562, szS_3 -> szS_4
+szS_4	szS_5	15.42	220.00	-25.00	; DAT 563, szS_4 -> szS_5
+szS_5	szS_6	8.53	248.00	9.00	; DAT 564, szS_5 -> szS_6
+szS_6	szS_7	8.86	204.00	-11.00	; DAT 565, szS_6 -> szS_7
+szS_7	szS_8	7.55	229.00	7.00	; DAT 566, szS_7 -> szS_8
+szS_8	szS_9	11.48	260.00	20.00	; DAT 567, szS_8 -> szS_9
+szS_9	szS_10	10.50	235.00	-21.00	; DAT 568, szS_9 -> szS_10
+szS_10	szS_11	5.91	136.00	6.00	; DAT 569, szS_10 -> szS_11
+szS_11	szS_12	31.50	210.00	30.00	; DAT 570, szS_11 -> szS_12
+szS_12	szS_13	17.72	240.00	72.00	; DAT 571, szS_12 -> szS_13
+szS_13	szS_14	16.08	220.00	7.00	; DAT 572, szS_13 -> szS_14
+szS_14	szS_15	5.58	205.00	18.00	; DAT 573, szS_14 -> szS_15
+szS_15	szS_16	14.44	217.00	-10.00	; DAT 574, szS_15 -> szS_16
+szS_16	szS_17	10.17	207.00	22.00	; DAT 575, szS_16 -> szS_17
+szS_17	szS_18	6.56	208.00	-40.00	; DAT 576, szS_17 -> szS_18, -40.00 z lepy_zauek_S.BAK w. 27 i czarna.DAT; w pozniejszym DAT -4.00
+szS_16	szS_16.1	8.20	66.00	21.00	; DAT 577, szS_16 -> szS_16.1
+szS_16.1	szS_16.2	2.95	200.00	28.00	; DAT 578, szS_16.1 -> szS_16.2
+szS_16.2	szS_16.3	2.62	184.00	63.00	; DAT 579, szS_16.2 -> szS_16.3
+; DAT 580: szS_16.3 -> szS_16.4, 9.19 ft, -30 deg. Azymut: 108 lub 288 w lepy_zauek_S.BAK:57, 288 w zbiorczym DAT:580, 190 w czarna.DAT:473.
+szS_16.4	szS_16.5	6.89	163.00	-55.00	; DAT 581, szS_16.4 -> szS_16.5
+szS_16.6	szS_16.5	8.53	250.00	4.00	; DAT 582, szS_16.6 -> szS_16.5
+szS_16.6	szS_16.7	9.19	25.00	5.00	; DAT 583, szS_16.6 -> szS_16.7, kierunek z lepy_zauek_S.BAK w. 60 i lepy_zauek_S.DAT; pozniejszy DAT ma wektor odwrocony
+szS_16.7	szS_16.8	27.56	18.00	8.00	; DAT 584, szS_16.7 -> szS_16.8, kierunek z lepy_zauek_S.BAK w. 61 i lepy_zauek_S.DAT; pozniejszy DAT ma wektor odwrocony
+szS_16.8	szS_13	2.30	300.00	-4.00	; DAT 585, szS_16.8 -> szS_13, kierunek z lepy_zauek_S.BAK w. 62 i lepy_zauek_S.DAT; pozniejszy DAT ma wektor odwrocony
+szS_9	szS_9.1	5.91	78.00	41.00	; DAT 586, szS_9 -> szS_9.1
+szS_9.1	szS_9.2	15.09	30.00	25.00	; DAT 587, szS_9.1 -> szS_9.2
+szS_9.2	szS_9.3	6.56	27.00	26.00	; DAT 588, szS_9.2 -> szS_9.3
+szS_9.3	szS_9.4	5.58	42.00	38.00	; DAT 589, szS_9.3 -> szS_9.4
+szS_9.4	szS_9.5	8.53	358.00	40.00	; DAT 590, szS_9.4 -> szS_9.5
+szS_9.5	szS_9.6	17.72	66.00	32.00	; DAT 591, szS_9.5 -> szS_9.6
+szS_9.6	szS_9.7	15.75	290.00	38.00	; DAT 592, szS_9.6 -> szS_9.7
+szS_9.7	szS_0	2.30	92.00	15.00	; DAT 593, szS_9.7 -> szS_0
+szS_8	szS_8.1	5.58	80.00	70.00	; DAT 594, szS_8 -> szS_8.1
+szS_8.1	szS_8.2	30.18	5.00	70.00	; DAT 595, szS_8.1 -> szS_8.2
+szS_8.2	szS_8.3	15.75	342.00	60.00	; DAT 596, szS_8.2 -> szS_8.3
+szS_8.3	KB_10	8.86	290.00	52.00	; DAT 597, szS_8.3 -> X
+szS_8.2	s8.2.1	4.27	292.00	-6.00	; DAT 598, szS_8.2 -> szS_8.2.1
+s8.2.1	s8.2.2	9.84	35.00	72.00	; DAT 599, szS_8.2.1 -> szS_8.2.2
+s8.2.1.1	s8.2.1.2	2.30	318.00	-4.00	; DAT 600, szS_8.2.1.1 -> szS_8.2.1.2
+s8.2.1.2	s8.2.1.3	12.80	50.00	-48.00	; DAT 601, szS_8.2.1.2 -> szS_8.2.1.3
+s8.2.1.3	szS_9.3	10.50	112.00	-76.00	; DAT 602, szS_8.2.1.3 -> szS_9.3
+szS_9.4	s9.4.1	10.17	222.00	0.00	; DAT 603, szS_9.4 -> szS_9.4.1
+s9.4.1	s9.4.2	8.20	225.00	-4.00	; DAT 604, szS_9.4.1 -> szS_9.4.2
+s9.4.2	s9.4.3	6.56	234.00	-60.00	; DAT 605, szS_9.4.2 -> szS_9.4.3
+s9.4.3	szS_9.1	8.20	142.00	-45.00	; DAT 606, szS_9.4.3 -> szS_9.1
+szS_9.7	szS_A	10.83	201.00	49.00	; DAT 607, 201 deg takze w lepy_zauek_S.BAK w. 40. Wariant czarna.DAT w. 450: 29 deg w strone przeciwna (po odwroceniu 209 deg).
+szS_A	KB_10	10.83	240.00	24.00	; DAT 608, szS_A -> X
+szS_0	szS_0.1	12.14	8.00	48.00	; DAT 609, szS_0 -> szS_0.1
+szS_0.1	szS_0.2	10.50	325.00	25.00	; DAT 610, szS_0.1 -> szS_0.2
+szS_0.2	szS_0.3	9.84	223.00	22.00	; DAT 611, szS_0.2 -> szS_0.3
+szS_0.3	KB_10	12.14	174.00	-40.00	; DAT 612, szS_0.3 -> X
+
+; Dowiazania sesji do Korytarza Triumfalnego. W BAK:31 X=KB_10, a w BAK:48-49 zachowano obydwa odczyty.
+KB_9	KB_10	46.26	278.00	12.00	; DAT 476, Slepy Zaulek 2, BAK:48 od X do X0 w przeciwnym kierunku
+KB_10	KB_11	20.01	294.00	16.00	; DAT 477, Hula - Hula, BAK:49 od X do X1

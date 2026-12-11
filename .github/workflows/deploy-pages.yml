@@ -47,7 +47,7 @@ jobs:
           mkdir -p public
 
           # Viewer and static terrain
-          cp web/index.html public/
+          cp web/index.html web/survey-links.js public/
           cp -R web/terrain public/
 
           # 3D model

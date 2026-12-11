@@ -1,0 +1,278 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_COMP"
+SURVEY_NAME     "Czarna - ciagi z archiwum Compass"
+UPDATE_DATE     "2026-12-11"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "nieznane"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Transkrypcja Compass/jaskinia_czarna_ok.DAT, zrodlo i dowiazania w _RAW/04/README.md."
+PROCESSING      "Brak potwierdzonych dat terenowych; zachowano DECL=0.00 z DAT."
+PROCESSING      "L pomija w dlugosci powtorzone pomiary, ktore zachowuja zrodlowe dowiazania i odnogi. C z DAT zapisano jako (0)."
+PROCESSING      "Otwor III (KSW-0240) wystepuje wylacznie w odlozonej osi Compass. OBJECT_REF dla czynnej stacji Czarna:Kujat:0 jest w CZ_K_S.SRV."
+PROCESSING      "DAT 696 zachowuje stacje O2; odczyt 771 od 70B do !1 zapisano w CZ_SZ2."
+#]
+
+; Zrodlo: _RAW/04/Compass.zip, Compass/jaskinia_czarna_ok.DAT.
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#units LRUD=F:LRUD
+; Bez potwierdzonej daty terenowej: DECL=0.00 z DAT.
+#units DECL=0.00
+
+; Compass DAT: N_otwor_-_Studnia_La (od wiersza 10).
+; Otwor III/KSW-0240. Os 0-10 z Compass pozostaje archiwalna; czynny pomiar i GPS: Czarna:Kujat:0. Brak daty terenowej Compass.
+; 0	1	4.10	177.00	-46.00	#S L	; DAT 10, polnocny otwor ma osobna stacje pomiaru Compass; GPS jest w Kujat:0
+; 1	2	13.94	186.00	5.00	#S L	; DAT 11
+; 2	3	8.46	0.00	-90.00	#S L	; DAT 12
+; 3	4	26.48	212.00	6.00	#S L	; DAT 13
+; 4	5	24.93	170.00	0.00	#S L	; DAT 14
+; 5	6	15.42	204.00	-35.00	#S L	; DAT 15
+; 6	7	23.69	200.00	-24.00	#S L	; DAT 16
+; 7	8	17.95	208.00	-40.00	#S L	; DAT 17
+; 8	9	21.82	210.00	-45.00	#S L	; DAT 18
+; 9	10	37.73	262.00	-68.00	#S L	; DAT 19
+; Odcinki 10-11-12 lokalizuja odnoge 10.1 wzgledem stacji 12 w Gabce. L pomija powtorzone dojscie w dlugosci Survex.
+10	11	12.40	192.00	-49.00	#S L	; DAT 20
+11	12	45.11	214.00	-55.00	#S L	; DAT 21
+10	10.1	36.58	14.00	35.00	; DAT 22
+
+; Compass DAT: Sala_Bernarda (od wiersza 123).
+; Dwa odcinki od 12 utrzymuja jedyne zrodlowe zaczepienie odnogi 14-14.0.1.
+12	13	31.82	234.00	-54.00	#S L	; DAT 123
+13	14	11.48	270.00	-30.00	#S L	; DAT 124
+; Os dojscia przez Sale Bernarda jest czynna u Kujata. Wczesny Notwr-SalaBerna.DAT, w. 24-25, ma oba odczyty 128-129 na osi w przeciwnym kierunku.
+; 14	15	61.35	219.00	15.00	#S L	; DAT 125
+; 15	KujatGlowny:74	8.53	234.00	-4.00	#S L	; DAT 126, 15 -> 70B, 70 Borowiec
+14	14.0.1	39.70	183.00	-16.00	; DAT 127
+; 15	15.1	43.01	22.00	-16.00	; DAT 128
+; 15.1	15.2	25.66	68.00	-15.00	; DAT 129
+
+; Compass DAT: Colorado (od wiersza 140).
+; Koniec Colorado obejmuje czynny odcinek KujatGlowny:75-76 z dziennika Kujata. Brak daty terenowej drugiej osi.
+; 14	14.1	31.17	126.00	-40.00	; DAT 140
+; 14.1	14.2	30.51	71.00	-38.00	; DAT 141, 72 Borowiec
+; 14.2	14.3	25.92	78.00	-12.00	; DAT 142
+; 14.3	14.4	21.33	64.00	-12.00	(0)	; DAT 143, Colorado, punkt 72 Borowca nie jest aktywny w tym miejscu
+
+; Compass DAT: Korytarz_Mamutowy (od wiersza 154).
+; Trasa do dna Studni Imieninowej pokrywa sie z czynnym glownym pomiarem Kujata. Odrzucenie tych kopii przebiegu nie usuwa bocznych ciagow od 21 i 27.
+; SlepyZaulek2:sz6.1	17	65.29	228.00	0.00	#S L	; DAT 154, sz6.1 -> 17
+; 17	18	57.05	219.00	-4.00	#S L	; DAT 155
+; 18	19	41.83	245.00	5.00	#S L	; DAT 156
+; 19	20	29.92	226.00	0.00	#S L	; DAT 157
+; 20	21	28.12	255.00	-9.00	#S L	; DAT 158, Dziura Bolka
+; 21	22	22.57	208.00	8.00	#S L	; DAT 159
+; 22	23	24.02	270.00	-10.00	#S L	; DAT 160
+; 23	24	51.31	240.00	0.00	#S L	; DAT 161
+; 24	25	42.98	180.00	0.00	#S L	; DAT 162
+; 25	26	33.92	234.00	9.00	#S L	; DAT 163
+; 26	27	56.59	194.00	-18.00	#S L	; DAT 164, Studnia Imieninowa dol
+; 27	28	40.35	350.00	75.00	#S L	; DAT 165
+; 28	29	50.36	320.00	70.00	#S L	; DAT 166, Studnia Imieninowa gora
+; DAT 167-168 podpieraja boczne ciagi od 30 i 31 w Partiach Narzeczonych. Brak zrodlowego powiazania z osobnymi stacjami Kujata.
+29	30	14.76	232.00	15.00	#S L	; DAT 167
+30	31	21.33	244.00	-20.00	#S L	; DAT 168
+; Odcinki 169-175 zakonczenia osi pozostaja w archiwum. Odgalezienia od 35 maja drugie zrodlowe dojscie w Partiach Narzeczonych.
+; 31	32	26.25	205.00	-5.00	#S L	; DAT 169
+; 32	33	24.93	240.00	12.00	#S L	; DAT 170
+; 33	34	20.67	215.00	20.00	#S L	; DAT 171
+; 34	35	37.07	220.00	-30.00	#S L	; DAT 172
+; 35	36	17.91	232.00	28.00	#S L	; DAT 173
+; 36	37	23.56	204.00	28.00	#S L	; DAT 174
+; 37	cp013	26.25	232.00	-10.00	#S L	; DAT 175, 37 -> 38_SLIMAK, Slimak 46 punkt Borowca, punkt 46 Borowca w odlozonej osi Compass
+
+; Compass DAT: Korytarz_Zyrafowy (od wiersza 242).
+27	27.1	30.84	216.00	4.00	; DAT 242
+27.1	27.2	41.67	236.00	11.00	; DAT 243
+27.2	27.3	12.47	218.00	5.00	; DAT 244
+27.3	27.4	28.54	266.00	-30.00	; DAT 245
+27.4	27.5	34.45	220.00	-11.00	; DAT 246
+27.5	27.6	21.33	248.00	-19.00	; DAT 247
+27.6	27.7	47.24	195.00	19.00	; DAT 248
+27.7	27.8	17.39	270.00	-30.00	; DAT 249
+27.8	27.9	14.44	184.00	2.00	; DAT 250, Korytarz Zyrafowy
+27.9	27.10	25.59	256.00	-11.00	; DAT 251
+27.10	27.11	14.44	222.00	7.00	; DAT 252
+27.11	27.12	7.22	161.00	15.00	; DAT 253
+27.12	27.13	8.86	252.00	42.00	; DAT 254
+27.13	27.14	11.81	166.00	38.00	; DAT 255
+27.1	27.1.1	15.91	241.00	-10.00	; DAT 256
+27.1.1	27.1.2	15.91	178.00	-34.00	; DAT 257
+27.1.2	27.1.3	31.50	238.00	0.00	; DAT 258
+27.9	27.9.1	10.50	205.00	7.00	; DAT 259
+27.9.1	27.9.2	3.61	153.00	25.00	; DAT 260
+27.9.2	27.9.3	4.59	247.00	9.00	; DAT 261
+27.9.3	27.9.4	1.31	56.00	44.00	; DAT 262
+27.9.4	27.9.5	4.27	0.00	90.00	; DAT 263
+27.9.5	27.9.6	8.53	191.00	35.00	; DAT 264
+27.9.6	27.9.7	4.92	254.00	-23.00	; DAT 265
+
+; Compass DAT: Ku_Blocku (od wiersza 467).
+29.5	KB_1	21.65	16.00	-69.00	; DAT 467
+KB_1	KB_2	39.86	40.00	6.00	; DAT 468
+KB_2	KB_3	51.35	32.00	26.00	; DAT 469
+KB_3	KB_4	15.42	20.00	-20.00	; DAT 470
+KB_4	KB_5	9.02	95.00	-40.00	; DAT 471
+KB_5	KB_6	4.59	82.00	30.00	; DAT 472, 62 Borowiec
+KB_6	KB_7	12.47	34.00	-6.00	; DAT 473
+KB_7	KB_8	9.84	326.00	-14.00	; DAT 474
+KB_8	KB_9	19.69	220.00	-30.00	; DAT 475, Dziura Bolka
+KB_9	KB_9.1	24.28	208.00	-60.00	<0.00,3.28,6.56,1.64>	; DAT 487, Dziura Bolka
+KB_9.1	KB_9.2	17.39	164.00	-52.00	<3.28,0.00,1.31,2.62>	; DAT 488
+KB_9.2	KB_9.3	19.69	72.00	-12.00	<1.64,1.64,0.00,0.98>	; DAT 489
+KB_9.3	KB_9.4	7.55	68.00	14.00	; DAT 490
+KB_9.4	21	28.22	0.00	-90.00	(0)	; DAT 491, Mamutowy
+KB_8	KB_8.1	28.87	86.00	-30.00	<0.00,6.56,6.56,4.92>	; DAT 492
+KB_8.1	KB_8.2	23.62	82.00	-28.00	<0.00,0.00,13.12,3.28>	; DAT 493
+KB_8.2	KB_8.3	36.09	42.00	0.00	<6.56,0.00,14.76,3.28>	; DAT 494
+KB_8.3	KB_8.4	24.11	14.00	-30.00	<0.00,6.56,8.20,0.00>	; DAT 495
+KB_8.4	KB_8.5	16.90	30.00	-14.00	<0.00,6.56,26.25,4.92>	; DAT 496
+KB_8.5	KB_8.6	24.11	52.00	-32.00	<19.69,0.00,26.25,4.92>	; DAT 497, Brazowy Prog
+KB_8.4	K8.4.01	34.12	42.00	12.00	; DAT 498, KB_8.4 -> KB_8.4.01
+K8.4.01	K8.4.02	27.56	134.00	72.00	(0)	; DAT 499, KB_8.4.01 -> KB_8.4.02
+K8.4.02	K8.4.03	78.08	0.00	89.00	(0)	; DAT 500, KB_8.4.02 -> KB_8.4.03
+K8.4.03	K8.4.04	28.22	0.00	88.00	(0)	; DAT 501, KB_8.4.03 -> KB_8.4.04, Cichy Komin
+KB_8.4	KB_8.4.1	8.53	284.00	-34.00	<2.30,0.00,0.66,0.98>	; DAT 502
+KB_8.4.1	KB_8.4.2	5.58	208.00	-2.00	<0.00,1.97,1.64,0.66>	; DAT 503
+KB_8.4.2	KB_8.4.3	7.22	262.00	0.00	<1.97,0.00,1.31,1.31>	; DAT 504, Syfon Klosowskiej
+KB_13	KB_13.1	19.69	198.00	2.00	; DAT 505
+KB_15	KB_15.1	16.73	12.00	34.00	<1.97,0.00,16.40,0.00>	; DAT 506
+KB_15.1	KB_15.2	41.01	14.00	38.00	; DAT 507
+
+; Compass DAT: Partie_Narzeczonych (od wiersza 518).
+35	35.1	57.22	45.00	24.00	; DAT 518
+35.1	35.2	10.99	19.00	49.00	; DAT 519
+35.2	35.3	37.89	26.00	46.00	; DAT 520
+35.3	35.4	19.98	52.00	14.00	; DAT 521
+35.4	35.5	36.88	55.00	25.00	; DAT 522
+35.5	35.6	5.91	140.00	-54.00	; DAT 523
+35.6	35.7	44.29	60.00	-75.00	; DAT 524
+35.7	29.2	9.12	315.00	10.00	; DAT 525
+31	31.1	15.42	70.00	-10.00	; DAT 526
+31.1	31.2	18.70	80.00	-42.00	; DAT 527
+30	30.1	23.95	18.00	-30.00	; DAT 528
+30.1	30.2	25.59	40.00	10.00	; DAT 529
+30.2	30.3	14.76	190.00	-20.00	; DAT 530
+30.3	30.4	18.70	230.00	5.00	; DAT 531
+30.2	30.2.1	10.83	104.00	-22.00	; DAT 532
+30.2.1	30.2.2	4.92	135.00	40.00	; DAT 533
+30.2.2	30.2.3	7.38	220.00	30.00	; DAT 534
+30.2.3	30.2.4	10.83	205.00	-30.00	; DAT 535
+
+; Compass DAT: Trawers_Trwogi (od wiersza 546).
+29	29.1	13.29	65.00	35.00	; DAT 546
+29.1	29.2	12.96	25.00	30.00	; DAT 547
+
+; Compass DAT: obejscie_do_Wawelskich (od wiersza 623).
+KB_17	'17.1	19.03	248.00	20.00	; DAT 623
+'17.1	'17.2	20.01	210.00	0.00	; DAT 624
+'17.2	'17.3	7.87	260.00	16.00	; DAT 625
+'17.3	'17.4	16.73	158.00	78.00	; DAT 626
+'17.4	'17.5	6.56	194.00	42.00	; DAT 627
+'17.5	'17.6	9.84	260.00	4.00	; DAT 628
+'17.6	'17.7	18.37	252.00	0.00	; DAT 629
+'17.7	'17.8	11.15	180.00	-28.00	; DAT 630
+'17.8	'17.9	27.23	212.00	-38.00	; DAT 631
+'17.9	'17.10	12.80	246.00	-32.00	; DAT 632
+'17.10	'17.11	6.89	192.00	-22.00	; DAT 633
+'17.11	'17.12	8.53	264.00	-62.00	; DAT 634
+'17.12	'17.13	11.15	185.00	-40.00	; DAT 635
+'17.13	'17.14	14.11	225.00	-4.00	; DAT 636
+'17.14	'17.15	8.20	230.00	-15.00	; DAT 637
+'17.15	'17.16	15.09	202.00	6.00	; DAT 638
+'17.16	'17.17	37.40	232.00	-58.00	; DAT 639
+'17.17	48B	16.08	32.00	-35.00	; DAT 640
+48B	35	9.19	140.00	30.00	; DAT 641
+'17.8	'17.8.1	18.04	217.00	25.00	; DAT 642
+'17.8.1	'17.8.2	36.09	220.00	0.00	; DAT 643
+'17.8.2	'17.8.3	3.61	315.00	58.00	; DAT 644
+'17.8.3	'17.8.4	19.36	198.00	34.00	; DAT 645
+'17.8.4	'17.8.5	13.78	209.00	-47.00	; DAT 646
+'17.8.5	'17.8.6	11.32	217.00	10.00	; DAT 647
+'17.8.6	'17.8.7	10.83	0.00	88.00	; DAT 648
+'17.8.7	'17.8.8	7.87	215.00	-18.00	; DAT 649
+'17.8.8	'17.8.9	22.15	210.00	20.00	; DAT 650
+'17.8.9	'17.8.10	9.02	26.00	46.00	; DAT 651
+'17.8.10	'17.8.11	12.47	246.00	0.00	; DAT 652
+'17.8.11	8W	17.39	20.00	45.00	; DAT 653, punkt 8 w Partiach Wawelskich, opis punkt 8 w Partiach Wawelskich, bez utozsamienia z Wawel:8
+KB_17	'17.01	21.65	215.00	60.00	; DAT 654
+'17.01	'17.02	15.09	190.00	-6.00	; DAT 655
+'17.02	'17.03	30.18	0.00	-87.00	; DAT 656
+'17.03	'17.04	11.81	169.00	-8.00	; DAT 657
+'17.8.9	cp003	21.16	220.00	-35.00	; DAT 658, '17.8.9 -> '17.8.9.1
+'17.8.2	cp001	18.04	10.00	-22.00	; DAT 659, '17.8.2 -> '17.8.2.1
+'17.8.6	cp002	6.56	217.00	20.00	; DAT 660, '17.8.6 -> '17.8.6.1
+'17.3	'17.3.1	6.56	222.00	-4.00	; DAT 661
+'17.3.1	'17.3.2	11.48	194.00	-8.00	; DAT 662
+'17.6	'17.6.1	12.47	42.00	-8.00	; DAT 663
+
+; Compass DAT: glowny_ciag (od wiersza 674).
+; Dojscie od osi do wylotu Korytarza Zyrafowego w Studni Imieninowej. Pion jaskini obejmuje czynny pomiar Kujata.
+27	27.01	88.25	321.00	72.00	#S L	; DAT 674
+27.01	27.02	15.09	4.00	52.00	#S L	; DAT 675
+27.02	29.2	19.13	46.00	48.00	#S L	; DAT 676
+29.2	29.3	11.48	105.00	-30.00	; DAT 677
+29.3	29.4	48.23	40.00	0.00	; DAT 678
+29.4	29.5	3.28	4.00	0.00	; DAT 679
+29.5	29.6	21.65	11.00	-52.00	; DAT 680
+29.4	29.4.1	20.67	206.00	12.00	; DAT 681
+29.4.1	29.4.2	6.89	194.00	56.00	; DAT 682
+29.4.2	29.4.3	10.73	238.00	5.00	; DAT 683
+
+; Compass DAT: Okulary (od wiersza 694).
+61B	O1	17.72	50.00	10.00	; DAT 694, punkt 61 Borowiec, 61B to pomiarowa pozycja Compass, osobna od BorowiecGorna:61
+O1	O2	14.44	348.00	-58.00	; DAT 695, punkt 62 Borowiec, O2 i KB_6 pozostaja osobnymi punktami w zrodle
+O2	KB_9	19.69	220.00	-30.00	#S L	; DAT 696, taki sam odczyt jak DAT 475 z innej stacji FROM
+O2	O2.1	16.73	32.00	46.00	; DAT 697, PRAWY OKULAR
+O2.1	O2.2	9.19	346.00	42.00	; DAT 698
+O2.2	O2.3	11.81	230.00	10.00	; DAT 699
+O2.3	O2.4	9.51	236.00	-44.00	; DAT 700
+O2.4	O2.5	3.61	266.00	30.00	; DAT 701
+; Pomiar geodezyjny 61-62 Borowca jest czynny. Dowiazanie 696 utrzymuje odnogi Compass po wylaczeniu DAT 702.
+; 61B	KB_6	9.84	82.00	-24.00	#S L	; DAT 702, punkt 62 Borowiec, historyczny pomiar 61B-62B poza statystyka, osobne pozycje Compass
+O2.1	O2.1.1	13.12	220.00	-34.00	; DAT 703
+O2.1.1	O2.1.2	6.89	16.00	-38.00	; DAT 704
+O2.1.2	O2.1.3	8.20	256.00	12.00	; DAT 705
+O2.1.1	O2	7.55	110.00	-54.00	; DAT 706
+
+; Compass DAT: Z (od wiersza 755).
+29.5	Z2	27.56	64.00	31.00	; DAT 755, 29.5 -> Z2
+Z2	Z3	11.81	57.00	-5.00	; DAT 756, Z2 -> Z3
+Z3	Z4	22.15	68.00	15.00	; DAT 757, Z3 -> Z4
+Z4	Z5	13.45	71.00	0.00	; DAT 758, Z4 -> Z5
+Z5	Z6	17.72	50.00	15.00	; DAT 759, Z5 -> Z6
+Z6	Z7	8.53	58.00	38.00	; DAT 760, Z6 -> Z7
+
+; Compass DAT: KTS-OS (od wiersza 771); obejscie przez Mleczny Kominek w CZ_MK.
+!1	!2	13.45	68.00	-56.00	; DAT 772
+!2	!3	32.15	164.00	24.00	; DAT 773
+!3	!4	9.19	202.00	2.00	; DAT 774
+!4	!5	23.29	194.00	-16.00	; DAT 775
+!5	!6	20.34	218.00	24.00	; DAT 776
+!6	!7	14.76	206.00	18.00	; DAT 777
+!7	!8	37.73	222.00	14.00	; DAT 778
+!8	!9	32.48	226.00	-10.00	; DAT 779
+!9	!10	28.54	236.00	-22.00	; DAT 780
+!10	!11	16.73	246.00	-4.00	; DAT 781
+!11	!12	7.22	214.00	-12.00	; DAT 782
+; Boczna galaz z !12 na rozgalezieniu KTS i obejscia; data nieustalona.
+!12	!12.1	14.44	210.00	-14.00	; DAT 828
+!12.1	!12.2	22.64	232.00	-16.00	; DAT 829
+!12.2	!12.3	10.50	250.00	-28.00	; DAT 830
+!12.3	!12.4	8.86	348.00	-50.00	; DAT 831
+!12.4	!12.5	11.81	254.00	0.00	; DAT 832
+!12.5	!12.6	9.51	264.00	-30.00	; DAT 833
+!12.6	!12.7	6.56	262.00	30.00	; DAT 834
+!12.7	!12.8	14.44	246.00	-48.00	; DAT 835

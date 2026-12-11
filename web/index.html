@@ -80,6 +80,7 @@
         <div class="version">__VERSION__</div>
         <div>Interaktywny model 3D jaskiń Tatr Zachodnich</div>
         <div style="margin-top: 6px; font-size: 12px; color: #aaa;">
+            Po ukryciu powtórnych pomiarów widać nadal dojścia do odnóg. Odcinki te nie zwiększają długości poligonu.<br>
             Dane pomiarowe w formacie Walls/Survex<br>
             Układ współrzędnych: WGS 84, UTM zona 34N<br>
             Teren: <a href="https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/" target="_blank" rel="noopener">NMT GUGiK 2012</a>
@@ -99,6 +100,7 @@
 
     <script type="text/javascript" src="CaveView/js/CaveView2.js"></script>
     <script type="text/javascript" src="CaveView/lib/OSMProvider.js"></script>
+    <script src="survey-links.js"></script>
 
     <script type="text/javascript">
         var popup = document.getElementById( 'info-popup' );
@@ -127,7 +129,7 @@
                 saturatedGradient: true,
                 avenControls: true,
                 theme: {
-                    shading: { surface: '#ffffff' },
+                    shading: { surface: '#ffffff', duplicate: '#53f1d0' },
                     stations: {
                         entrances: {
                             fontsize: 11,
@@ -154,6 +156,7 @@
                 }
             } );
 
+            keepSurveyLinks( viewer );
             var ui = new CV2.CaveViewUI( viewer );
 
             ui.loadCave( 'KATASTER.3d' );

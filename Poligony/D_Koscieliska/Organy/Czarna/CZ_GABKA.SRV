@@ -1,0 +1,60 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_GABKA"
+SURVEY_NAME     "Gabka - Korytarz Trzech Studni do Studni Latajacych Want"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Michal Gradzinski, Radoslaw Urbanik, Slawomir Zagorski"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1992-10-23"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Transkrypcja Compass/jaskinia_czarna_ok.DAT, zrodlo i dowiazania w _RAW/04/README.md."
+#]
+
+; Zrodlo: _RAW/04/Compass.zip, Compass/jaskinia_czarna_ok.DAT.
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#date 1992-10-23
+
+; Compass DAT: Gabka_(KTS-SLW) (od wiersza 33).
+12	12.1	20.34	203.00	40.00	; DAT 33
+12.1	12.2	4.92	220.00	30.00	; DAT 34
+12.2	12.3	12.47	118.00	72.00	(0)	; DAT 35
+12.3	12.4	9.84	176.00	48.00	; DAT 36
+12.4	12.5	13.78	204.00	-20.00	; DAT 37
+12.5	12.6	5.58	188.00	-38.00	; DAT 38
+12.6	12.7	8.20	260.00	-34.00	; DAT 39
+12.7	12.8	4.27	206.00	-36.00	; DAT 40
+12.8	12.9	6.89	206.00	-4.00	; DAT 41
+12.9	12.10	6.23	220.00	-18.00	; DAT 42
+12.10	12.11	6.56	214.00	-20.00	; DAT 43
+12.11	12.12	4.59	304.00	38.00	; DAT 44
+12.12	12.13	6.23	220.00	-16.00	; DAT 45
+12.13	12.14	5.25	28.00	-54.00	; DAT 46
+12.14	12.15	4.27	216.00	-34.00	; DAT 47
+12.15	12.16	12.47	238.00	-12.00	; DAT 48
+12.16	12.17	9.19	216.00	-18.00	; DAT 49
+12.17	12.18	4.92	0.00	-90.00	(0)	; DAT 50
+12.18	!4	6.23	328.00	-62.00	; DAT 51, polaczenie z Korytarzem Trzech Studni
+12.5	12.5.1	10.50	224.00	-22.00	; DAT 52
+12.5.1	12.5.2	10.83	210.00	-16.00	; DAT 53
+12.5.2	12.9*	4.92	10.00	-78.00	(0)	; DAT 54
+12.11	12.11.1	6.56	222.00	-26.00	; DAT 55
+12.11.1	12.11.2	9.84	228.00	4.00	; DAT 56
+12.11.2	12.11.3	8.20	212.00	-20.00	; DAT 57
+12.11.3	12.11.4	7.87	226.00	-18.00	; DAT 58
+12.11.4	12.11.5	12.80	192.00	-30.00	; DAT 59
+12.11.5	12.11.6	18.04	208.00	-10.00	; DAT 60
+12.11.6	16.8*	11.48	224.00	8.00	; DAT 61, polaczenie do 16.7 lub 16.8 w KTS, 16.8* pozostaje odrebna stacja do wyjasnienia
+12.18	12.18.1	5.25	214.00	-20.00	; DAT 62
+12.18.1	16.6*	15.42	192.00	-24.00	; DAT 63
+12.11	cp004	16.40	0.00	-90.00	(0)	; DAT 64, 12.11 -> 12.11.1.1

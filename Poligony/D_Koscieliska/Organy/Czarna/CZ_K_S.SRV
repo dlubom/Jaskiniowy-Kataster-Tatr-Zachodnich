@@ -5,7 +5,7 @@ CAVE_NAME       "Jaskinia Czarna"
 OBJECT_REF      "Czarna:Kujat:0=KSW-0240"
 SURVEY_ID       "K1"
 SURVEY_NAME     "Pomiary Kujata - partie koncowe"
-UPDATE_DATE     "2026-11-18"
+UPDATE_DATE     "2026-12-07"
 PROJECT_NAME    "Kataster jaskin tatrzanskich"
 COORDINATOR     "Dariusz Lubomski"
 COORDINATOR_EMAIL "darek.lubomski@gmail.com"
@@ -19,6 +19,7 @@ SURVEY_GRADE    "nieznane"
 PROCESSING      "Nawiazania do KujatGlowny:74 i BorowiecGorna:65; pomiary bez zmian."
 PROCESSING      "2026-11-12: migracja CAVE_ID i jawnych referencji wedlug zatwierdzonego MAPPING.csv"
 PROCESSING      "55 odcinkow z czarna-kujat.srv w _RAW/02. Przyjeta data 1975-08-20 sluzy do obliczenia deklinacji; zrodlo przypuszcza luty 1981."
+PROCESSING      "Z 55 odcinkow Kujata pozostawiono 42 czynne. Osiem podpiera odnogi Mamutowego (#S L). Trzynascie odcinkow KTS zachowano w komentarzu po wyborze rozgalezionej osi Compass."
 #]
 
 #prefix2 Czarna
@@ -51,32 +52,37 @@ PROCESSING      "55 odcinkow z czarna-kujat.srv w _RAW/02. Przyjeta data 1975-08
 10	11	217	-49	20.32
 11	12	253	-11	14	;12 - Sala Bernarda
 
+; Korytarz Trzech Studni: pomiary Kujata 12-1213 (list z 03.03.1981).
+; Czynna jest bardziej rozgaleziona os DAT 772-782, 828-835 (CZ_COMP.SRV); data jej pomiarow pozostaje nieznana.
 ;Korytarz Trzech Studni (od Sali Bernarda)
-12	1201	180	15.3	15.5
-1201	1202	203	8.1	2.85
-1202	1203	184	-18	3.87
-1203	1204	211	26.1	16.34
-1204	1205	224	14.4	12.35
-1205	1206	230	-14.4	11.21
-1206	1207	239	-8.1	8.85
-1207	1208	221	-15.3	9.07
-1208	1209	239	-13.5	5.85
-1209	1210	273	-27	6.8
-1210	1211	275	-15.3	3.58
-1211	1212	249	26.1	3.92
-1212	1213	257	-48.6	8.58
+; 12	1201	180	15.3	15.5
+; 1201	1202	203	8.1	2.85
+; 1202	1203	184	-18	3.87
+; 1203	1204	211	26.1	16.34
+; 1204	1205	224	14.4	12.35
+; 1205	1206	230	-14.4	11.21
+; 1206	1207	239	-8.1	8.85
+; 1207	1208	221	-15.3	9.07
+; 1208	1209	239	-13.5	5.85
+; 1209	1210	273	-27	6.8
+; 1210	1211	275	-15.3	3.58
+; 1211	1212	249	26.1	3.92
+; 1212	1213	257	-48.6	8.58
 
 ;Sala Bernarda -> Korytarz Mamuci -> koncowe zawalisko
 ;Nawiazanie: KujatGlowny:74 (punkt 13 tego pomiaru)
 12	KujatGlowny:74	211	11	14.4
-KujatGlowny:74	14	222	5.2	17.7	;Korytarz Mamuci
-14	15	218	-1.6	17.43
-15	16	240	5.5	19.1
-16	17	242	-5.6	18.32
-17	18	252	-0.6	17.5
-18	19	195	4.6	16.08
-19	20	236	8.9	9.43
-20	21	195	-18.2	20.05
+; Odcinki od 74 do 21 podtrzymuja wspolrzedne dalszego ciagu Kujata do zawaliska
+; i bocznej odnogi od 25. Dno Korytarza Mamutowego liczy os KujatGlowny.
+; Brak udokumentowanego odpowiednika punktu 21 w ciagu glownym.
+KujatGlowny:74	14	222	5.2	17.7	#S L	;Korytarz Mamuci
+14	15	218	-1.6	17.43	#S L
+15	16	240	5.5	19.1	#S L
+16	17	242	-5.6	18.32	#S L
+17	18	252	-0.6	17.5	#S L
+18	19	195	4.6	16.08	#S L
+19	20	236	8.9	9.43	#S L
+20	21	195	-18.2	20.05	#S L
 21	22	231	8.5	20.05
 22	23	238	-12.5	19.18
 23	24	222	1.9	18.89

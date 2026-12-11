@@ -6,6 +6,21 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+### Dodane
+
+- Włączono 375 odcinków Jaskini Czarnej z archiwum Compass. Dla 77 odcinków
+  przyjęto daty z nagłówków sesji, a dla 128 daty robocze do obliczenia
+  deklinacji. Zachowano odnogi powtórnie mierzonych korytarzy. Długość
+  poligonu wzrosła o 1 388,42 m. Dalsze 178 odcinków (852,34 m) jest
+  dostępnych w dziesięciu osobno kompilowanych ciągach poza długością
+  katastru.
+
+### Zmienione
+
+- W widoku 3D ukrycie powtórnych pomiarów zachowuje dojścia do bocznych
+  ciągów, m.in. Korytarza Żyrafowego i Mleczarni w Czarnej. Dowiązania
+  są rysowane linią ciągłą i pozostają poza długością poligonu.
+
 ## [v2.0.9] - 2026-12-07
 
 ### Dodane

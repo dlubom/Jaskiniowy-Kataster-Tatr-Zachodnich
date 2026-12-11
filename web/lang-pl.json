@@ -57,7 +57,7 @@
 			"scraps": "Scrapy",
 			"model": "Model",
 			"splays": "Odcinki boczne",
-			"duplicates": "Odcinki zdublowane",
+			"duplicates": "Powtórne pomiary",
 			"traces": "Barwienia",
 			"warnings": "Ostrzeżenia",
 			"box": "Ramka",
@@ -88,7 +88,7 @@
 			"bounding_box": "Ramka",
 			"legs_fixed": "Linie pomiarowe (stały)",
 			"surface_fixed": "Linie powierzchniowe (stały)",
-			"duplicate_fixed": "Linie zdublowane (stały)",
+			"duplicate_fixed": "Powtórne pomiary (stały)",
 			"hud_text": "Tekst skali",
 			"defaults": "Przywróć domyślne kolory"
 		}
@@ -178,7 +178,7 @@
 			"maxLength": "Najdłuższy odcinek",
 			"splayCount": "Odcinki boczne",
 			"surfaceCount": "Odcinki powierzchniowe",
-			"duplicateCount": "Odcinki zdublowane",
+			"duplicateCount": "Odcinki poza długością",
 			"otherLegs": "Inne odcinki"
 		}
 	},

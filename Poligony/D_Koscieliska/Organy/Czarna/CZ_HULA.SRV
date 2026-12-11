@@ -1,0 +1,38 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_HULA"
+SURVEY_NAME     "Hula-Hula do glownego ciagu przy Trawersie Trwogi"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1990-05/1991-12"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Zrodlo: jaskinia_czarna_ok.DAT 477-478 (Hula-Hula, Komin nad Inkrustacja), 486 (54B=14), 546-547 i 676-677 (okolica Trawersu Trwogi)."
+PROCESSING      "PIG T.E-09.12 opisuje kartowanie polaczenia Hula-Hula z glownym ciagiem kolo Mostu Trwogi od V 1990 do XII 1991. Przypisanie przyblizone; brak dat sesji w DAT."
+#]
+
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#units LRUD=F:LRUD
+; Srodek okresu prac w PIG, data robocza do deklinacji.
+#date 1991-03-01
+
+KB_11	KB_12	36.09	192.00	46.00	; DAT 478, Komin nad Inkrustacja
+KB_12	KB_13	13.45	196.00	18.00	; DAT 479
+KB_13	KB_14	15.75	206.00	66.00	; DAT 480, 8
+KB_14	KB_15	14.93	184.00	36.00	; DAT 481, 9
+KB_15	KB_16	62.34	198.00	-52.00	; DAT 482, 10
+KB_16	KB_17	22.97	192.00	16.00	<0.00,8.20,16.40,4.92>	; DAT 483, 11
+KB_17	KB_18	7.55	214.00	-6.00	<3.28,0.00,4.92,1.64>	; DAT 484, 12
+KB_18	KB_19	24.61	174.00	-54.00	<6.56,9.84,16.40,0.00>	; DAT 485, 13
+KB_19	29.3	7.22	84.00	-22.00	; DAT 486, 54B=14, opis 54B=14, punkt pozostaje osobny od aktywnego B54

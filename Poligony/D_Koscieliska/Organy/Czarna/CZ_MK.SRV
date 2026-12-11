@@ -1,0 +1,75 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_MK"
+SURVEY_NAME     "Obejscie Strazackiego przez Mleczny Kominek"
+UPDATE_DATE     "2026-12-11"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "zespol Michala Gradzinskiego wedlug PIG, sklad poszczegolnych akcji nieznany"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1990-05/1991-12"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Zrodlo: jaskinia_czarna_ok.DAT 783-810 (ciag nazwany takze w 178, 186-213) i 811-827 (odnogi w tym samym bloku KTS-OS)."
+PROCESSING      "PIG T.E-09.12 przypisuje kartowanie Partii Mlecznego Kominka zespolowi M. Gradzinskiego w okresie V 1990-XII 1991. Dat poszczegolnych odczytow brak."
+PROCESSING      "Date kampanii zastosowano roboczo takze do odnog wychodzacych z !13 do !32. Odcinek od !12 do !12.8 jest w CZ_COMP."
+#]
+
+#prefix2 Czarna
+#prefix Compass
+#units feet order=DAV
+#units A=D V=D
+#units LRUD=F:LRUD
+; Srodek okresu prac w PIG, data robocza do deklinacji.
+#date 1991-03-01
+
+!12	!13	9.84	248.00	4.00	; DAT 783, poczatek obejscia strazackiego
+!13	!14	4.27	80.00	64.00	; DAT 784
+!14	!15	5.58	250.00	48.00	; DAT 785
+!15	!16	9.84	252.00	22.00	; DAT 786
+!16	!17	20.01	216.00	22.00	; DAT 787
+!17	!18	5.58	256.00	-38.00	; DAT 788
+!18	!19	5.25	218.00	24.00	; DAT 789
+!19	!20	5.58	240.00	42.00	; DAT 790
+!20	!21	13.12	0.00	80.00	; DAT 791
+!21	!22	5.25	218.00	52.00	; DAT 792
+!22	!23	6.23	306.00	42.00	; DAT 793
+!23	!24	11.81	244.00	54.00	; DAT 794
+!24	!25	8.20	0.00	28.00	; DAT 795
+!25	!26	13.45	42.00	-32.00	; DAT 796
+!26	!27	17.39	250.00	12.00	; DAT 797
+!27	!28	15.09	250.00	10.00	; DAT 798
+!28	!29	12.47	50.00	42.00	; DAT 799
+!29	!30	7.55	38.00	-10.00	; DAT 800
+!30	!31	5.91	328.00	-56.00	; DAT 801
+!31	!32	3.94	288.00	-62.00	; DAT 802
+!32	!33	13.78	48.00	-22.00	; DAT 803
+!33	!34	21.98	30.00	-24.00	; DAT 804
+!34	!35	4.59	342.00	-22.00	; DAT 805, przyjeto 4.59 ft z KTS-OS. Wariant DAT 208 z flaga X: 37.40 ft.
+!35	!36	15.75	266.00	28.00	; DAT 806
+!36	!37	23.62	8.00	38.00	; DAT 807
+!37	!38	10.83	338.00	44.00	; DAT 808
+!38	!39	24.28	252.00	-4.00	; DAT 809
+!39	61B	10.17	256.00	8.00	; DAT 810, 61B pozostaje pomiarowa stacja Compass
+!13	!13.1	7.87	214.00	-4.00	; DAT 811
+!24	!24.1	9.84	208.00	0.00	; DAT 812
+!24.1	!24.2	6.56	178.00	-10.00	; DAT 813
+!24.2	!24.3	13.45	220.00	-8.00	; DAT 814
+!28	!28.1	24.28	218.00	-26.00	; DAT 815
+!28.1	!28.2	12.14	230.00	4.00	; DAT 816
+!32	!32.1	14.76	230.00	-10.00	; DAT 817
+!30	!30.1	10.50	38.00	-10.00	; DAT 818
+!27	!27.1	8.86	42.00	-6.00	; DAT 819
+!27.1	!27.2	12.80	34.00	-4.00	; DAT 820
+!26	!26.1	6.56	40.00	12.00	; DAT 821
+!26.1	!26.2	16.73	180.00	-32.00	; DAT 822
+!26.2	!26.3	15.75	24.00	-2.00	; DAT 823
+!26.3	!26.4	9.19	34.00	58.00	; DAT 824
+!26.4	!26.5	7.87	44.00	-2.00	; DAT 825
+!26.1	!26.1.1	12.14	36.00	-62.00	; DAT 826
+!26.2	!26.2.1	4.59	258.00	14.00	; DAT 827
