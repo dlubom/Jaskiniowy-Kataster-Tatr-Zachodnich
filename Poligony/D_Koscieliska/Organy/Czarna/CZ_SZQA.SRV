@@ -1,0 +1,49 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_SZQA"
+SURVEY_NAME     "Slepy Zaulek (?) - galaz przy sz6.1"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "Amirowicz, Gradzinski, Ptaszynski"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "1991"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/jaskinia_czarna_ok.DAT 717-737."
+PROCESSING      "Wszystkie odczyty X. PIG potwierdza kartowanie Slepego Zaulka przez zespol M. Gradzinskiego w 1991; przypisanie sesji jest przyblizone. 1 lipca to srodek roku dla IGRF. Data DAT dotyczy opracowania."
+#]
+
+; _RAW/04/Compass.zip: Compass/jaskinia_czarna_ok.DAT, wiersze 717-737.
+#prefix2 Czarna
+#prefix CompassSlepyQ
+#units feet order=DAV
+#units A=D V=D CASE=M
+#date 1991-07-01
+
+s0	s1	15.09	252.00	26.00	; jaskinia_czarna_ok.DAT 717
+s1	s2	14.11	356.00	44.00	; jaskinia_czarna_ok.DAT 718
+s2	s3	14.76	274.00	8.00	; jaskinia_czarna_ok.DAT 719
+s3	s4	4.92	166.00	-72.00	; jaskinia_czarna_ok.DAT 720
+s4	s5	9.19	24.00	-14.00	; jaskinia_czarna_ok.DAT 721
+s5	s6	5.91	48.00	0.00	; jaskinia_czarna_ok.DAT 722
+s6	s7	10.83	28.00	-46.00	; jaskinia_czarna_ok.DAT 723
+s7	s8	16.40	232.00	-22.00	; jaskinia_czarna_ok.DAT 724
+s8	s9	5.58	22.00	-32.00	; jaskinia_czarna_ok.DAT 725
+s9	s10	10.83	44.00	-2.00	; jaskinia_czarna_ok.DAT 726
+s10	s11	4.27	50.00	38.00	; jaskinia_czarna_ok.DAT 727
+s11	s12	13.12	40.00	-12.00	; jaskinia_czarna_ok.DAT 728
+s12	s13	9.19	32.00	28.00	; jaskinia_czarna_ok.DAT 729
+s13	s14	8.20	58.00	34.00	; jaskinia_czarna_ok.DAT 730
+s14	s15	7.22	42.00	24.00	; jaskinia_czarna_ok.DAT 731
+s15	s16	5.25	54.00	8.00	; jaskinia_czarna_ok.DAT 732
+s16	s17	9.51	0.00	-90.00	; jaskinia_czarna_ok.DAT 733
+s17	s18	7.87	190.00	-36.00	; jaskinia_czarna_ok.DAT 734
+s18	s19	6.56	196.00	34.00	; jaskinia_czarna_ok.DAT 735
+s19	s20	3.28	76.00	-12.00	; jaskinia_czarna_ok.DAT 736
+s20	SlepyZaulek2:sz6.1	20.34	56.00	-66.00	; jaskinia_czarna_ok.DAT 737, s20 -> sz6.1

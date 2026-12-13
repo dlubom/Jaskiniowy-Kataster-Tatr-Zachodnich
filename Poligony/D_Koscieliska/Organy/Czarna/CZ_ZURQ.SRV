@@ -1,0 +1,46 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_ZURQ"
+SURVEY_NAME     "Zurko (?) - ciag lokalny"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "nieznane"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/zurko.DAT 10-27."
+PROCESSING      "Odrzucono robocze rozmieszczenie przez blok base. Punkt a to lokalny poczatek; brak wspolnego punktu z aktywnym Zurkiem."
+#]
+
+; _RAW/04/Compass.zip: Compass/zurko.DAT, wiersze 10-27.
+#prefix2 Czarna
+#prefix CompassZurkoQ
+#units feet order=DAV
+#units A=D V=D CASE=M
+#units DECL=0.00
+
+a	1	14.04	34.00	42.00	; zurko.DAT 10
+1	2	6.73	36.00	22.00	; zurko.DAT 11
+2	3	21.46	55.00	32.00	; zurko.DAT 12
+3	4	12.14	36.00	20.00	; zurko.DAT 13
+4	5	5.12	60.00	8.00	; zurko.DAT 14
+5	6	12.43	54.00	12.00	; zurko.DAT 15
+6	7	3.22	25.00	-28.00	; zurko.DAT 16
+7	8	7.87	46.00	0.00	; zurko.DAT 17
+8	9	6.69	66.00	-5.00	; zurko.DAT 18
+9	10	4.30	50.00	-12.00	; zurko.DAT 19
+10	11	3.38	43.00	-12.00	; zurko.DAT 20
+11	12	1.64	43.00	0.00	; zurko.DAT 21
+12	13	9.68	0.00	-90.00	; zurko.DAT 22
+6	6.1	22.64	15.00	40.00	; zurko.DAT 23
+6.1	6.2	17.39	35.00	18.00	; zurko.DAT 24
+6.2	6.3	12.80	12.00	15.00	; zurko.DAT 25
+6.3	6.4	9.19	30.00	44.00	; zurko.DAT 26
+6.4	6.5	11.84	16.00	60.00	; zurko.DAT 27

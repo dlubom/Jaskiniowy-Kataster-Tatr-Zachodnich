@@ -455,3 +455,75 @@ def test_cluster_badge_match_is_scoped_and_unambiguous(tmp_path, patches, double
     with pytest.raises(ValueError, match="cluster badge size"):
         patches.patch_entrance_clusters(path)
     assert path.read_text() == original
+
+
+def _run_survey_links(tmp_path, checks):
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("JavaScript runtime unavailable")
+    source = Path(__file__).parents[1] / "web" / "survey-links.js"
+    script = tmp_path / "links.js"
+    script.write_text(
+        source.read_text(encoding="utf-8")
+        + "\nconst assert = require('node:assert/strict');\n"
+        + checks,
+        encoding="utf-8",
+    )
+    subprocess.run([node, script], check=True)
+
+
+def test_hidden_repeats_keep_measured_branches_connected(tmp_path):
+    _run_survey_links(
+        tmp_path,
+        """
+const mask = (legs, repeats) => Array.from(surveyLinkMask(legs, repeats));
+
+// Studnia Imieninowa. Trzy odcinki L do osi Korytarza Żyrafowego.
+const legs = ['29.3', '29.2', '27', '27.1'];
+const chain = ['27', '27.01', '27.01', '27.02', '27.02', '29.2'];
+assert.deepEqual(mask(legs, chain), [0, 0, 0]);
+assert.deepEqual(mask(legs, chain.concat(['27.02', 'tail'])), [0, 0, 0, 1]);
+
+// Przeciwny wektor pokrywający się z czynnym, ślepa odnoga i osobny pomiar.
+assert.deepEqual(mask(legs, ['27.1', '27', '27', 'x', 'a', 'b']), [1, 1, 1]);
+assert.deepEqual(mask(legs, []), []);
+
+// Gdy istnieją dwie drogi, musi zostać dokładnie jedna z nich, w całości.
+const alternate = mask(legs, chain.concat(['29.3', '27.1']));
+assert.ok(['0001', '1110'].includes(alternate.join('')));
+""",
+    )
+
+
+def test_survey_links_follow_section_selection(tmp_path):
+    _run_survey_links(
+        tmp_path,
+        """
+const CV2 = {LEG_CAVE: 1, LEG_DUPLICATE: 19, SHADING_HEIGHT: 2};
+const viewer = new EventTarget();
+viewer.ctx = {cfg: new EventTarget()};
+viewer.duplicateLegs = false;
+viewer.shadingMode = CV2.SHADING_HEIGHT;
+
+const hide = {};
+const repeats = {
+    legVertices: ['b', 'c'],
+    geometry: {setHide(array) { hide.array = array; }, getAttribute: () => hide},
+    layers: {set() {}}
+};
+const shaded = [];
+const survey = {
+    getFeature: type => type === CV2.LEG_DUPLICATE ? repeats : {legVertices: ['a', 'b', 'c', 'd']},
+    setLegShading(type, mode) { shaded.push([viewer.section, type, mode]); }
+};
+
+keepSurveyLinks(viewer);
+viewer.dispatchEvent(Object.assign(new Event('newSurvey'), {survey}));
+const sections = ['Czarna:Compass', 'Dziura', null];
+for (const section of sections) {
+    viewer.section = section;
+    viewer.dispatchEvent(Object.assign(new Event('change'), {name: 'section'}));
+}
+assert.deepEqual(shaded, sections.map(s => [s, CV2.LEG_DUPLICATE, CV2.SHADING_HEIGHT]));
+""",
+    )

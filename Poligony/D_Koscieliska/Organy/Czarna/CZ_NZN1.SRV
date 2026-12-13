@@ -1,0 +1,56 @@
+#[
+SURVEY_KIND     "underground"
+CAVE_ID         "C-0699"
+CAVE_NAME       "Jaskinia Czarna"
+SURVEY_ID       "CZ_NZN1"
+SURVEY_NAME     "Nieznane1 - galaz B"
+UPDATE_DATE     "2026-12-07"
+PROJECT_NAME    "Kataster jaskin tatrzanskich"
+COORDINATOR     "Dariusz Lubomski"
+COORDINATOR_EMAIL "darek.lubomski@gmail.com"
+SOURCE_REF      "_RAW/04"
+LICENSE         "http://creativecommons.org/licenses/by-sa/4.0/"
+
+TEAM            "nieznane"
+INSTRUMENT      "nieznane"
+SURVEY_DATE     "nieznane"
+SURVEY_GRADE    "nieznane"
+PROCESSING      "Wariant odlaczony. Compass/jaskinia_czarna_ok.DAT 861-888."
+PROCESSING      "Wszystkie odczyty X. Wiersz 889 to robocze przesuniecie o 100 m. Wariant literowy g w zurko.DAT 159-186."
+#]
+
+; _RAW/04/Compass.zip: Compass/jaskinia_czarna_ok.DAT, wiersze 861-888.
+#prefix2 Czarna
+#prefix CompassNieznane1
+#units feet order=DAV
+#units A=D V=D CASE=M
+#units DECL=0.00
+
+B	B1	35.10	70.00	28.00	; jaskinia_czarna_ok.DAT 861
+B1	B2	7.87	0.00	-39.00	; jaskinia_czarna_ok.DAT 862
+B2	B3	32.81	42.00	-14.00	; jaskinia_czarna_ok.DAT 863
+B3	B4	18.37	70.00	-20.00	; jaskinia_czarna_ok.DAT 864
+B4	B5	23.62	34.00	11.00	; jaskinia_czarna_ok.DAT 865
+B5	B6	33.46	14.00	14.00	; jaskinia_czarna_ok.DAT 866
+B6	B7	29.86	9.00	30.00	; jaskinia_czarna_ok.DAT 867
+B7	B8	48.23	42.00	-4.00	; jaskinia_czarna_ok.DAT 868
+B8	B9	28.22	350.00	-20.00	; jaskinia_czarna_ok.DAT 869
+B9	B10	30.51	73.00	6.00	; jaskinia_czarna_ok.DAT 870
+B10	B11	39.37	79.00	14.00	; jaskinia_czarna_ok.DAT 871
+B11	B12	22.64	26.00	-10.00	; jaskinia_czarna_ok.DAT 872
+B3	B3.1	24.61	192.00	-38.00	; jaskinia_czarna_ok.DAT 873
+B3.1	B3.2	30.18	242.00	-8.00	; jaskinia_czarna_ok.DAT 874
+B3	B3.0.1	14.11	152.00	32.00	; jaskinia_czarna_ok.DAT 875
+B3.0.1	B3.0.2	8.53	220.00	50.00	; jaskinia_czarna_ok.DAT 876
+B3.0.2	B3.0.3	6.23	266.00	0.00	; jaskinia_czarna_ok.DAT 877
+B5	B5.1	24.61	22.00	-12.00	; jaskinia_czarna_ok.DAT 878
+B5.1	B5.2	14.44	12.00	-30.00	; jaskinia_czarna_ok.DAT 879
+B5.2	B5.3	13.78	322.00	68.00	; jaskinia_czarna_ok.DAT 880
+B5.3	B5.4	7.55	224.00	50.00	; jaskinia_czarna_ok.DAT 881
+B5.4	B5.5	2.95	174.00	30.00	; jaskinia_czarna_ok.DAT 882, zurko.DAT 180 ma 3.22 ft zamiast 2.95 ft
+B10	B10.1	9.84	290.00	-20.00	; jaskinia_czarna_ok.DAT 883
+B10.1	B10.2	13.78	0.00	90.00	; jaskinia_czarna_ok.DAT 884
+B10.2	B10.3	2.95	358.00	20.00	; jaskinia_czarna_ok.DAT 885, zurko.DAT 183 ma 350 zamiast 358 stopni
+B10.3	B10.4	10.17	0.00	90.00	; jaskinia_czarna_ok.DAT 886
+B11	B11.1	20.67	193.00	-9.00	; jaskinia_czarna_ok.DAT 887
+B11.1	B11.2	17.39	223.00	-46.00	; jaskinia_czarna_ok.DAT 888

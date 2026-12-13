@@ -4,7 +4,7 @@ CAVE_ID         "C-0699"
 CAVE_NAME       "Jaskinia Czarna"
 SURVEY_ID       "B_G1"
 SURVEY_NAME     "Gorna droga Borowca B52-B70"
-UPDATE_DATE     "2026-11-18"
+UPDATE_DATE     "2026-12-12"
 PROJECT_NAME    "Kataster jaskin tatrzanskich"
 COORDINATOR     "Dariusz Lubomski"
 COORDINATOR_EMAIL "darek.lubomski@gmail.com"
@@ -19,6 +19,7 @@ PROCESSING      "Gorna droga B52-B70 z CZ_B_DAV.SRV; pomiary, data i jednostki b
 PROCESSING      "Prefiks BorowiecGorna; punkt 70 zastapiony bezposrednio przez KujatGlowny:74."
 PROCESSING      "2026-11-12: migracja CAVE_ID i jawnych referencji wedlug zatwierdzonego MAPPING.csv"
 PROCESSING      "Odcinki 52-70 pochodza z ciagu Borowca z lat 1972-1973 (PIG T.E-09.12); brak dat poszczegolnych odcinkow. Dzien 1972-03-15 przyjeto do obliczenia deklinacji."
+PROCESSING      "Osiem wektorow B54-B62 ustalono przez (0) po dowiazaniu Compass w B54, B61 i B62. Wartosci D/A/V bez zmian."
 #]
 
 ; Gorna droga Borowca 52-70. Punkt 70: KujatGlowny:74.
@@ -29,14 +30,16 @@ PROCESSING      "Odcinki 52-70 pochodza z ciagu Borowca z lat 1972-1973 (PIG T.E
 #date 1972-03-15
 52	53	4.115	21.048	5.859
 53	54	18.503	64.918	22.431
-54	55	5.597	42.454	5.537
-55	56	9.388	34.842	2.075
-56	57	7.279	23.469	-32.678
-57	58	6.891	38.752	11.297
-58	59	5.922	43.563	-1.451
-59	60	12.019	31.667	26.432
-60	61	6.079	35.108	-5.475
-61	62	3.033	83.180	-1.889
+; Zachowano ksztalt osnowy geodezyjnej B54-B62 w petli z Hula-Hula.
+; (0) jest decyzja przy wyrownaniu, nie miara dokladnosci terenowej.
+54	55	5.597	42.454	5.537	(0)
+55	56	9.388	34.842	2.075	(0)
+56	57	7.279	23.469	-32.678	(0)
+57	58	6.891	38.752	11.297	(0)
+58	59	5.922	43.563	-1.451	(0)
+59	60	12.019	31.667	26.432	(0)
+60	61	6.079	35.108	-5.475	(0)
+61	62	3.033	83.180	-1.889	(0)
 62	63	6.847	28.688	-39.119
 63	64	15.499	81.654	-23.056
 64	65	10.747	30.168	1.120
