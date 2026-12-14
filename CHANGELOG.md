@@ -6,6 +6,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+### Zmienione
+
+- W opisie materiału archiwalnego Schronu w Skale Kmietowicza II powiązano
+  historyczny identyfikator GPS `PL-0019` z `CHW-0058`. Stacja otworu pozostaje
+  nieustalona. Pomiary, aktywne poligony i plik OTWORY pozostają bez zmian.
+
 ## [v2.0.10] - 2026-12-13
 
 ### Dodane
