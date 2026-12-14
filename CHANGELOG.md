@@ -6,6 +6,22 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+## [v2.0.10] - 2026-12-13
+
+### Dodane
+
+- Do poligonu Jaskini Czarnej włączono 376 odcinków z archiwum Compass
+  i dowiązano je do punktów 54, 61, 62 i 70 Borowca. Po wyłączeniu powtórzeń
+  długość poligonu przed wyrównaniem wzrosła o 1 191,58 m do 4 876,01 m.
+- W Walls można osobno obejrzeć 10 odłączonych ciągów Czarnej.
+  Obejmują 178 odcinków o łącznej długości 852,34 m.
+
+### Zmienione
+
+- Po ukryciu powtórnych pomiarów w widoku 3D nadal widać dojścia do odnóg,
+  m.in. do Korytarza Żyrafowego i Mleczarni w Czarnej. Te odcinki nie
+  zwiększają długości poligonu. Ich kolor zmienia się wraz z zaznaczeniem.
+
 ## [v2.0.9] - 2026-12-07
 
 ### Dodane
