@@ -7,7 +7,7 @@
 - **Data pozyskania:** 2015-07-20; odzyskano 2026-11-10
 - **Dodał do _RAW:** Dariusz Lubomski
 - **Licencja źródłowa:** nieznane
-- **Kompletność:** Dwa odcinki DAV bez oznaczenia stacji otworu. Obiekt katalogu GPS: PL-0019. Brak potwierdzonego dowiązania do stacji, poligon pozostaje w archiwum.
+- **Kompletność:** Dwa odcinki DAV bez oznaczenia stacji otworu. Obiekt katalogu GPS PL-0019 po jednorazowej migracji ma ID CHW-0058. Brak potwierdzonego dowiązania do stacji, poligon pozostaje w archiwum.
 
 ## Zawartość
 
