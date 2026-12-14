@@ -27,19 +27,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--export-version", help="Keep validated exports in exports/ for packaging."
     )
+    parser.add_argument(
+        "--sectors",
+        action="store_true",
+        help="Validate the sector ZIP and keep it alongside exports/ with --export-version.",
+    )
     args = parser.parse_args(argv)
     if args.csv is not None:
         parser.error(
             "--csv is for jktz-render-otwory only; validation needs a complete GPS snapshot"
         )
 
-    context = ValidationContext(gps_snapshot=args.gps_snapshot)
+    context = ValidationContext(gps_snapshot=args.gps_snapshot, sectors=args.sectors)
     if args.export_version is not None:
         context = ValidationContext(
             gps_snapshot=args.gps_snapshot,
             exports_dir=Path("exports"),
             exports_version=args.export_version,
             keep_exports=True,
+            sectors=args.sectors,
         )
     _reconfigure_streams_utf8()
     print("=== Validation Started ===")

@@ -56,11 +56,14 @@ def test_release_publishes_matching_version_notes_and_archive_after_validation()
         "logs/gps-snapshot",
         "--export-version",
         "$RELEASE_VERSION",
+        "--sectors",
     ]
     assert _run_line(_step(workflow, "Build release ZIP")) == f"uv run jktz-build-zip {version}"
     publish = _step(workflow, "Create GitHub Release")
     assert "uses: softprops/action-gh-release@v2" in publish
     assert "body_path: release_notes.md" in publish
+    assert f"JKTZ-sektory-{version}.zip" in publish
+    assert "fail_on_unmatched_files: true" in publish
     assert f"files: |\n            JKTZ-{version}.zip" in publish
 
 
@@ -77,6 +80,7 @@ def test_pr_package_keeps_version_render_upload_and_link_contract() -> None:
         "Validate GPS and build checked exports",
         "Build PR release ZIP",
         "Upload PR release ZIP",
+        "Upload PR sector ZIP",
         "Add package link to job summary",
         "Link package in pull request",
     ]
@@ -99,6 +103,7 @@ def test_pr_package_keeps_version_render_upload_and_link_contract() -> None:
         "logs/gps-snapshot",
         "--export-version",
         "$PACKAGE_VERSION",
+        "--sectors",
     ]
     assert _run_line(_step(job, "Build PR release ZIP")) == f"uv run jktz-build-zip {version}"
     upload = _step(job, "Upload PR release ZIP")
@@ -107,8 +112,16 @@ def test_pr_package_keeps_version_render_upload_and_link_contract() -> None:
     assert "path: ${{ steps.package.outputs.zip }}" in upload
     assert "if-no-files-found: error" in upload
     assert "retention-days: 14" in upload
+    assert 'echo "sectors=JKTZ-sektory-${version}.zip" >> "$GITHUB_OUTPUT"' in compute
+    sectors = _step(job, "Upload PR sector ZIP")
+    assert "id: sectors" in sectors
+    assert "name: ${{ steps.package.outputs.sectors }}" in sectors
+    assert "path: ${{ steps.package.outputs.sectors }}" in sectors
+    assert "if-no-files-found: error" in sectors
     for name in ("Add package link to job summary", "Link package in pull request"):
         link = _step(job, name)
+        assert "${{ steps.sectors.outputs.artifact-url }}" in link
+        assert "${{ steps.package.outputs.sectors }}" in link
         assert "${{ steps.upload.outputs.artifact-url }}" in link
         assert "${{ steps.package.outputs.version }}" in link
         assert "${{ steps.package.outputs.zip }}" in link

@@ -317,6 +317,7 @@ jobs:
           version="pr-${{ github.event.pull_request.number }}-${short_sha}"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "zip=JKTZ-${version}.zip" >> "$GITHUB_OUTPUT"
+          echo "sectors=JKTZ-sektory-${version}.zip" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -351,7 +352,7 @@ jobs:
       - name: Validate GPS and build checked exports
         env:
           PACKAGE_VERSION: ${{ steps.package.outputs.version }}
-        run: uv run jktz-validate --gps-snapshot logs/gps-snapshot --export-version "$PACKAGE_VERSION"
+        run: uv run jktz-validate --gps-snapshot logs/gps-snapshot --export-version "$PACKAGE_VERSION" --sectors
 
       - name: Build PR release ZIP
         run: uv run jktz-build-zip ${{ steps.package.outputs.version }}
@@ -365,6 +366,15 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      - name: Upload PR sector ZIP
+        id: sectors
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.sectors }}
+          path: ${{ steps.package.outputs.sectors }}
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Add package link to job summary
         run: |
           {
@@ -372,6 +382,7 @@ jobs:
             echo ""
             echo "- Version: \`${{ steps.package.outputs.version }}\`"
             echo "- Artifact: [${{ steps.package.outputs.zip }}](${{ steps.upload.outputs.artifact-url }})"
+            echo "- Sektory: [${{ steps.package.outputs.sectors }}](${{ steps.sectors.outputs.artifact-url }})"
             echo "- Retention: 14 days"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -388,6 +399,7 @@ jobs:
               '',
               '- Version: `${{ steps.package.outputs.version }}`',
               '- Artifact: [${{ steps.package.outputs.zip }}](${{ steps.upload.outputs.artifact-url }})',
+              '- Sektory: [${{ steps.package.outputs.sectors }}](${{ steps.sectors.outputs.artifact-url }})',
               '- Retention: 14 days',
               '',
               'This is a temporary GitHub Actions artifact for PR testing. It is not a public GitHub Release.',

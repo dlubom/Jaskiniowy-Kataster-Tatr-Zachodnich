@@ -56,6 +56,10 @@ aby nie mieszać bieżących eksportów ze starszymi plikami. Walidacja wymaga,
 aby `validate-exports` nie istniał; wcześniejsze wyniki przenieś przed jej
 uruchomieniem. Błędy i ostrzeżenia kompilacji blokują eksport.
 
+Pakowanie z `jktz-validate --export-version test --sectors` tworzy też
+osobny ZIP dla GIS. Przy dodawaniu jaskini uzupełnij
+[słownik etykiet i decyzje historyczne](doc/EKSPORT_SEKTOROW.md).
+
 Domyślnym agentem projektu jest Codex. Instrukcje w `AGENTS.md` opisują kontrakty
 danych Walls/Survex, `_RAW`, metadanych i publikacji wydań. Skille znajdują się
 w `.agents/skills/`; można wywołać je w poleceniu dla Codex, np.

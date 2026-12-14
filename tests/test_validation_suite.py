@@ -648,3 +648,43 @@ def test_j05_nested_walls_comment_does_not_claim_a_station(gps_project):
     render_entrances(csv_path=directory / "best-measurements.csv")
     run_validation(ValidationContext(gps_snapshot=directory))
     exports.assert_called_once()
+
+
+def test_sector_zip_uses_checked_snapshot_and_is_published_only_after_success(
+    gps_project, monkeypatch, capsys
+):
+    from zipfile import ZipFile
+
+    from test_gps_catalog import update_database
+
+    from jktz.cli import validate
+    from jktz.exports.sector_config import LABELS
+
+    directory, *_ = gps_project
+    monkeypatch.setitem(LABELS, "Fixture", "Próba")
+
+    def export(context):
+        caves = context.exports_dir / "caves"
+        caves.mkdir(parents=True)
+        for extension in (".shp", ".dbf", ".shx", ".prj"):
+            (caves / ("Fixture" + extension)).write_bytes(b"checked")
+
+    monkeypatch.setattr(suite, "_check_exports", export)
+    args = ["--gps-snapshot", str(directory), "--sectors"]
+    publish = [*args, "--export-version", "pr-test"]
+    target = Path("JKTZ-sektory-pr-test.zip")
+    assert validate.main(publish) == 1
+    assert "sector_code" in capsys.readouterr().out
+    assert not target.exists() and not Path("exports").exists()
+    update_database(
+        directory,
+        """
+        CREATE TABLE best AS SELECT object_id,cave_id,NULL AS system_cave_id,
+            'KSW' AS sector_code,'Kościeliska' AS sector_name FROM objects;
+        """,
+    )
+    assert validate.main(args) == 0
+    assert not list(Path().glob("*.zip"))
+    assert validate.main(publish) == 0
+    with ZipFile(target) as z:
+        assert z.read("KSW/Fixture.shp") == Path("exports/caves/Fixture.shp").read_bytes()

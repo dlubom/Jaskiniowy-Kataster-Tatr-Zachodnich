@@ -12,6 +12,11 @@
 
 [3D model online](https://dlubom.github.io/Jaskiniowy-Kataster-Tatr-Zachodnich/)
 
+### Súbory na stiahnutie
+
+- `JKTZ-vX.Y.Z.zip` obsahuje projekt Walls, model Survex, DXF a polygónové ťahy vo formáte SHP v priečinku `exports/caves/`.
+- `JKTZ-sektory-vX.Y.Z.zip` zoskupuje tie isté súbory SHP (XYZ, EPSG:32634) podľa sektorov GPS katastra. Každý priečinok obsahuje zoznam `files.json` s názvami pre GIS a Potree.
+
 ### Popis projektu
 Projekt má za cieľ zhromaždiť všetky kartografické údaje o tatranských jaskyniach na jednom mieste. Využitím softvéru Walls je hlavným cieľom vytvoriť priestorové zosumarizovanie meracích postupov, súradníc vstupov do jaskýň a modelu terénu. Projekt je otvorený pre všetkých záujemcov, aby uľahčil prieskumné, vzdelávacie a podporoval vedecký výskum. Zhromaždenie komplexných a presných údajov predstavuje výzvu kvôli rozmanitosti metód a času ich vykonávania.
 

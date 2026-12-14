@@ -6,6 +6,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+### Dodane
+
+- Do wydań i paczek testowych PR dodano osobne archiwum `JKTZ-sektory-<wersja>.zip`
+  z ciągami SHP według sektorów GPS KOT oraz listami `files.json` dla GIS i Potree.
+  Główne archiwum zachowuje dotychczasowy układ eksportów.
+
 ## [v2.0.10] - 2026-12-13
 
 ### Dodane

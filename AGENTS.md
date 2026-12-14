@@ -146,7 +146,7 @@ Without a snapshot argument, full validation downloads one release for all
 checks. It compares OTWORY without modifying it, checks every active SRV
 against the catalogue, and checks OBJECT_REF stations after compilation.
 Each PR and release workflow downloads once and passes the same snapshot
-to the jobs that use GPS. Packaging uses `jktz-validate --export-version`
+to the jobs that use GPS. Packaging uses `jktz-validate --export-version VERSION --sectors`
 to keep the validated exports only after all checks pass.
 
 Entrance coordinates are maintained in
@@ -363,14 +363,14 @@ Only release when explicitly requested. A draft PR request does not authorize me
 4. Push the tag: `git push origin vX.Y.Z`
 5. GitHub Actions validates the SRVs and OTWORY against one GPS release and
    checks compiled station references and exports before creating
-   `JKTZ-vX.Y.Z.zip` and publishing the release.
+   `JKTZ-vX.Y.Z.zip` and `JKTZ-sektory-vX.Y.Z.zip` and publishing the release.
 
 The version in `INFO.txt` is set automatically — the `__VERSION__` placeholder is replaced with the tag name during the release build.
 
 The release ZIP excludes: `.git/`, `.github/`, legacy `.claude/`, `.agents/`, `.codex/`, `.venv/`, `.verification/`, Python/tool caches, Python tooling files (`pyproject.toml`, `uv.lock`, `tests/`), `.gitignore`, `AGENTS.md`, `CONTRIBUTING.md`, `doc/`, `scripts/`, `Poligony/OTWORY.SRV.j2`, `logs/`, `*/_RAW/*`, `.DS_Store`, local Survex build directories, validation scratch outputs, previous `JKTZ-*.zip` files, and compiled Walls outputs. Users who need `_RAW/` or `doc/` should clone the repository.
 
-Pull requests build a temporary test release package after validation succeeds.
-The package is uploaded as a GitHub Actions artifact with short retention and
+Pull requests build both temporary test packages after validation succeeds.
+Both are uploaded as separate GitHub Actions artifacts with short retention and
 linked from the `pr-release-package` check summary. For branches in this
 repository, the workflow also tries to update a PR comment with the same link;
 that comment is best-effort so token permission issues do not fail the build.
@@ -488,5 +488,7 @@ Use the `$add-cave` skill (see above) or follow these steps manually:
 5. **Close Walls if it has this project open** before editing `KATASTER.wpj` — Walls overwrites the file on save, discarding any manually added entries
 6. Add `.BOOK`/`.SURVEY` entries to `KATASTER.wpj` referencing the new files
 7. Render OTWORY and run full validation with the same GPS snapshot as above.
-8. Update `LISTA_JASKIN.md` and add a concise entry under `Unreleased` in `CHANGELOG.md`.
+8. Add the SHP display label and any multi-sector decision as described in
+   [doc/EKSPORT_SEKTOROW.md](doc/EKSPORT_SEKTOROW.md). Validate with `--sectors`.
+   Update `LISTA_JASKIN.md` and add a concise entry under `Unreleased` in `CHANGELOG.md`.
 9. All new data should be coordinated through the project coordinator (darek.lubomski@gmail.com)
