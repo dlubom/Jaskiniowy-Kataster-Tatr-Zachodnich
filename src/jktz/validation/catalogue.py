@@ -125,7 +125,7 @@ def _entrance_bindings(template: Path) -> dict[str, str]:
 
 def check_catalogue(
     snapshot: GpsSnapshot, template: Path, identities: Mapping[Path, SurveyIdentity]
-) -> None:
+) -> Catalogue:
     """Check the catalogue and all claimed station/object pairs before compiling."""
     try:
         catalogue = read_catalogue(snapshot)
@@ -134,6 +134,7 @@ def check_catalogue(
         raise CheckFailed(f"ERROR: GPS catalogue check failed: {exc}") from exc
     if errors := validate_identities(identities, catalogue, bindings):
         raise CheckFailed("ERROR: GPS catalogue references:\n" + "\n".join(errors))
+    return catalogue
 
 
 def read_entrance_names(three_d: Path) -> set[str]:

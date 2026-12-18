@@ -1,0 +1,96 @@
+"""Nazwy wyświetlane w GIS i Potree oraz decyzje dla systemów wielosektorowych."""
+
+# Klucz to nazwa pliku bez .shp. Etykiety z przykładu WROGEO (11.12.2026)
+# mają pierwszeństwo przed nazwami katalogowymi, także dla ZbojnickaTurnia.
+LABELS = {
+    "BandziochKom": "Bańdzioch Kominiarski",
+    "Biala": "Biała",
+    "Ciepla": "Ciepła",
+    "Czarna": "Czarna",
+    "CzerwonaStudzienka": "Czerwona Studzienka",
+    "Dmuchawa": "Dmuchawa",
+    "Dziura": "Dziura",
+    "DziuraPodSwist": "Dziura pod Świstową Studnią",
+    "DziuraWStole": "Dziura w Stole",
+    "DziurkaWTrawce": "Dziurka w Trawce",
+    "Gawra": "Gawra",
+    "Goryczkowa": "Goryczkowa",
+    "Harda": "Harda",
+    "Kalacka": "Kalacka",
+    "KamienneMleko": "Kamienne Mleko",
+    "KasprowaNiznia": "Kasprowa Niżnia",
+    "KoprowaStudnia": "Koprowa Studnia",
+    "Koszowa": "Koszowa",
+    "Kozia": "Kozia",
+    "Lejbusiowa": "Lejbusiowa",
+    "LodowaMalolacka": "Lodowa Małołącka",
+    "LodowaMietusia": "Lodowa Miętusia",
+    "LodowaWCiemniaku": "Lodowa w Ciemniaku",
+    "LustrzanyKorytarz": "Lustrzany Korytarz",
+    "MalaWMulowej": "Mała w Mułowej",
+    "Malolacka": "Małołącka",
+    "Marmurowa": "Marmurowa",
+    "MeanderWMalymSiodle": "Meander w Małołąckim Siodle",
+    "Mietusia": "Miętusia",
+    "MietusiaWyznia": "Miętusia Wyżnia",
+    "MnichStudniaWyz": "Mnichowa Studnia Wyżnia",
+    "Mrozna": "Mroźna",
+    "NadBeczka": "Nad Beczką",
+    "NadPercia": "Nad Percią",
+    "NovaKresanica": "Nová Kresanica",
+    "ObcasnaVyv": "Občasná vyvieračka",
+    "Pawlikowskiego": "Jaskinie Pawlikowskiego",
+    "PodProgiem": "Pod Progiem",
+    "PodWanta": "Pod Wantą",
+    "PodZamkiem": "Pod Zamkiem",
+    "PoszukiwaczySkarbow": "Poszukiwaczy Skarbów",
+    "PrzyJedrusiowej": "Przy Jędrusiowej Dziurze",
+    "PrzyPrzechodzie": "Przy Przechodzie",
+    "Psia": "Psia",
+    "PtasiaStudnia": "Ptasia Studnia",
+    "RuraPrzyOknie": "Rura przy Oknie",
+    "SchronPodJedrus": "Schron pod Jędrusiową Dziurą",
+    "SmoczaJama": "Smocza Jama",
+    "SnieznaStudnia": "Śnieżna Studnia",
+    "SpiacychRycerzy": "Śpiących Rycerzy",
+    "StudniaNaSzlaku": "Studnia na Szlaku",
+    "StudniaPrzyPrzech": "Studnia przy Przechodzie",
+    "StudniaWKazalnicy": "Studnia w Kazalnicy",
+    "Swistacza": "Świstacza",
+    "SzaraStudnia": "Szara Studnia",
+    "SzczelinaMietusia": "Szczelina Miętusia",
+    "SzczelinaNadLejem": "Szczelina nad Lejem",
+    "SzczelinaNadTomI": "Szczelina nad Tomanową 1",
+    "SzczelinaNadTomII": "Szczelina nad Tomanową 2",
+    "Uplazkowa": "Upłazkowa",
+    "WielkaSniezna": "Wielka Śnieżna",
+    "WielkiejTurni": "W Wielkiej Turni",
+    "WilczySchron": "Wilczy Schron",
+    "Wysoka7Progow": "Wysoka",
+    "WyzKoszowaDziura": "Wyżnia Koszowa Dziura",
+    "ZaspalkowaSzczel": "Zaspałkowa Szczelina",
+    "ZawaliskawaTom": "Zawaliskowa Tomanowa",
+    "ZawalonySchron": "Zawalony Schron",
+    "ZbojeckaDziura": "Zbójecka Dziura",
+    "ZbojnickaPiwnica": "Zbójnicka Piwnica",
+    "ZbojnickaTurnia": "W Zbójeckiej Turni",
+    "Ziobrowa": "Ziobrowa",
+    "Zoska": "Zośka–Zagonna Studnia",
+    "Zwolinskiego": "Zwolińskiego",
+}
+
+# Końcowy CAVE_ID -> object_id najwcześniej udokumentowanego otworu.
+# PIG: doc/jaskinie_polski_pig_dump.jsonl, pole exploration_history.
+HISTORICAL_ENTRANCES = {
+    # Bańdzioch Kominiarski, T.E-07.07. Dolny 11.07.1968, górny 23.09.1976.
+    # https://jaskiniepolski.pgi.gov.pl/Details/Information/1299
+    "C-0078": "O-0593",
+    # T-Wielka Śnieżna. Śnieżna 07.07.1959, Wielka Litworowa 1962.
+    # Dla Jasnego Awenu znany jest tylko rok 1959. Patrz doc/EKSPORT_SEKTOROW.md.
+    # https://jaskiniepolski.pgi.gov.pl/Details/Information/490
+    "C-0295": "O-0745",
+    # T.E-11.06. Ptasia Studnia 10.07.1960, Lodowa Litworowa 11.07.1960,
+    # nad Dachem w listopadzie 1962.
+    # https://jaskiniepolski.pgi.gov.pl/Details/Information/1473
+    "C-1049": "O-0870",
+}

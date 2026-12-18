@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import contextlib
+import os
 import sys
 import tempfile
 from collections.abc import Callable, Iterator, Sequence
@@ -14,8 +15,8 @@ from jktz.entrances.render import (
     RenderError,
     render_entrances,
 )
-from jktz.exports import pipeline
-from jktz.gps_catalog import GpsSnapshot, download_snapshot, load_snapshot
+from jktz.exports import pipeline, sectors
+from jktz.gps_catalog import Catalogue, GpsSnapshot, download_snapshot, load_snapshot
 from jktz.metadata.identity import SurveyIdentity
 from jktz.reporting import CheckFailed
 from jktz.validation import (
@@ -43,6 +44,7 @@ class ValidationContext:
     exports_version: str = "validate"
     gps_snapshot: Path | None = None
     keep_exports: bool = False
+    sectors: bool = False
 
 
 @dataclass(frozen=True)
@@ -120,10 +122,23 @@ def validation_steps(
     def check_metadata() -> None:
         identities.update(metadata.check())
 
-    def check_catalogue() -> None:
-        catalogue.check_catalogue(snapshot, DEFAULT_TEMPLATE, identities)
+    checked: Catalogue | None = None
 
-    return (
+    def check_catalogue() -> None:
+        nonlocal checked
+        checked = catalogue.check_catalogue(snapshot, DEFAULT_TEMPLATE, identities)
+
+    def check_sectors() -> None:
+        assert checked is not None
+        sectors.build_sector_zip(
+            context.exports_dir.parent / "sectors.zip",
+            context.exports_dir / "caves",
+            identities,
+            checked,
+            snapshot,
+        )
+
+    steps = (
         ValidationStep(
             "Checking SRV filenames format",
             "SRV filenames format",
@@ -197,6 +212,9 @@ def validation_steps(
             lambda: _check_exports(context),
         ),
     )
+    if context.sectors:
+        steps += (ValidationStep("Checking sector ZIP", "Sector ZIP", check_sectors),)
+    return steps
 
 
 def run_steps(steps: Sequence[ValidationStep]) -> None:
@@ -212,11 +230,16 @@ def run_steps(steps: Sequence[ValidationStep]) -> None:
 def run_validation(context: ValidationContext | None = None) -> None:
     """Run the complete repository validation suite and remove temporary exports."""
     context = context or ValidationContext()
-    if context.exports_dir.exists():
+    if context.exports_dir.exists() or context.exports_dir.is_symlink():
         raise CheckFailed(
             f"ERROR: validation output already exists: {context.exports_dir}; "
             "choose an unused directory or move the existing files first"
         )
+    target = None
+    if context.keep_exports and context.sectors:
+        target = context.exports_dir.parent / f"JKTZ-sektory-{context.exports_version}.zip"
+        if target.is_dir():
+            raise CheckFailed(f"ERROR: sector ZIP destination is a directory: {target}")
     # Only publish after all checks. A discarded run only cleans its own directory.
     parent = context.exports_dir.parent if context.keep_exports else None
     with tempfile.TemporaryDirectory(prefix=".jktz-validation-", dir=parent) as directory:
@@ -224,13 +247,29 @@ def run_validation(context: ValidationContext | None = None) -> None:
         staging = Path(directory) / "checked"
         run_steps(validation_steps(replace(context, exports_dir=staging), snapshot))
         if context.keep_exports:
-            staging.rename(context.exports_dir)
+            _publish_exports(staging, context.exports_dir, target)
+
+
+def _publish_exports(staging: Path, exports: Path, target: Path | None) -> None:
+    checked = staging.stat()
+    staging.rename(exports)
+    if target is None:
+        return
+    try:
+        (staging.parent / "sectors.zip").replace(target)
+    except OSError:
+        # Return only this run's directory to temporary storage for cleanup.
+        with contextlib.suppress(FileNotFoundError):
+            if os.path.samestat(checked, exports.lstat()):
+                exports.rename(staging)
+        raise
+    print(f"Built {target}")
 
 
 def _prepare_snapshot(source: Path | None, destination: Path) -> GpsSnapshot:
     try:
         snapshot = (
-            load_snapshot(source)
+            load_snapshot(source, copy_to=destination)
             if source is not None
             else download_snapshot(DEFAULT_GITHUB_REPO, destination)
         )

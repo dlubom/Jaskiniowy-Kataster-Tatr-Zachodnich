@@ -96,7 +96,7 @@ jobs:
       - name: Validate GPS and build checked exports
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.VERSION }}
-        run: uv run jktz-validate --gps-snapshot logs/gps-snapshot --export-version "$RELEASE_VERSION"
+        run: uv run jktz-validate --gps-snapshot logs/gps-snapshot --export-version "$RELEASE_VERSION" --sectors
 
       - name: Build release ZIP
         run: uv run jktz-build-zip ${{ steps.version.outputs.VERSION }}
@@ -105,5 +105,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           body_path: release_notes.md
+          fail_on_unmatched_files: true
           files: |
             JKTZ-${{ steps.version.outputs.VERSION }}.zip
+            JKTZ-sektory-${{ steps.version.outputs.VERSION }}.zip

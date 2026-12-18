@@ -142,11 +142,14 @@ Use `--check` to compare without writing. The renderer also accepts
 `--csv FILE` for previews to a separate output; it cannot be combined with
 `--gps-snapshot` or used for full validation.
 
-Without a snapshot argument, full validation downloads one release for all
-checks. It compares OTWORY without modifying it, checks every active SRV
+`jktz-validate` uses `--gps-snapshot` first, then `JKTZ_GPS_SNAPSHOT`, and
+otherwise downloads one release for all checks. For a coordinated GPS change,
+scope this variable to a single push to validate against a verified candidate
+snapshot. CI still downloads the latest release.
+Full validation compares OTWORY without modifying it, checks every active SRV
 against the catalogue, and checks OBJECT_REF stations after compilation.
 Each PR and release workflow downloads once and passes the same snapshot
-to the jobs that use GPS. Packaging uses `jktz-validate --export-version`
+to the jobs that use GPS. Packaging uses `jktz-validate --export-version VERSION --sectors`
 to keep the validated exports only after all checks pass.
 
 Entrance coordinates are maintained in
@@ -235,7 +238,7 @@ PROCESSING      "utworzono aktywny plik SRV z materialow zrodlowych"
 
 - **CAVE_ID** is the existing GPS `C-NNNN` identifier of the terminal cave/system. PIG inventory numbers (`T.B-14.01`) are lookup keys, not CAVE_ID. Confirm source identity and explicit GPS system membership before assigning the ID.
 - **SURVEY_KIND** is required: `underground` requires `CAVE_ID` and ASCII `CAVE_NAME`; `surface` forbids both and requires at least one `OBJECT_REF "Prefix:station=OBJECT-ID"`. Split mixed surveys, preserving measurements, source references, effective directives and geometry.
-- **OBJECT_REF** records every identified entrance in the survey, including unfixed entrances. Repeat the field/CLI `--object-ref` for multiple entrances. It does not create a fix or equate. A surface connection does not merge caves into a system.
+- **OBJECT_REF** records every identified entrance in the survey, including unfixed entrances. Use the permanent GPS `O-0001` style identifier, independent of sector. Repeat the field/CLI `--object-ref` for multiple entrances. It does not create a fix or equate. A surface connection does not merge caves into a system.
 - **Station naming**: preserve source station identifiers; qualify them with the cave/section prefixes below. Do not infer station identity from matching measurements or geometry.
 - **`#prefix` / `#prefix2` convention**: see the **Prefix Convention** subsection below
 - **Directory hierarchy**: Valley → Mountain/Region → Cave → Survey files
@@ -363,14 +366,14 @@ Only release when explicitly requested. A draft PR request does not authorize me
 4. Push the tag: `git push origin vX.Y.Z`
 5. GitHub Actions validates the SRVs and OTWORY against one GPS release and
    checks compiled station references and exports before creating
-   `JKTZ-vX.Y.Z.zip` and publishing the release.
+   `JKTZ-vX.Y.Z.zip` and `JKTZ-sektory-vX.Y.Z.zip` and publishing the release.
 
 The version in `INFO.txt` is set automatically — the `__VERSION__` placeholder is replaced with the tag name during the release build.
 
 The release ZIP excludes: `.git/`, `.github/`, legacy `.claude/`, `.agents/`, `.codex/`, `.venv/`, `.verification/`, Python/tool caches, Python tooling files (`pyproject.toml`, `uv.lock`, `tests/`), `.gitignore`, `AGENTS.md`, `CONTRIBUTING.md`, `doc/`, `scripts/`, `Poligony/OTWORY.SRV.j2`, `logs/`, `*/_RAW/*`, `.DS_Store`, local Survex build directories, validation scratch outputs, previous `JKTZ-*.zip` files, and compiled Walls outputs. Users who need `_RAW/` or `doc/` should clone the repository.
 
-Pull requests build a temporary test release package after validation succeeds.
-The package is uploaded as a GitHub Actions artifact with short retention and
+Pull requests build both temporary test packages after validation succeeds.
+Both are uploaded as separate GitHub Actions artifacts with short retention and
 linked from the `pr-release-package` check summary. For branches in this
 repository, the workflow also tries to update a PR comment with the same link;
 that comment is best-effort so token permission issues do not fail the build.
@@ -488,5 +491,7 @@ Use the `$add-cave` skill (see above) or follow these steps manually:
 5. **Close Walls if it has this project open** before editing `KATASTER.wpj` — Walls overwrites the file on save, discarding any manually added entries
 6. Add `.BOOK`/`.SURVEY` entries to `KATASTER.wpj` referencing the new files
 7. Render OTWORY and run full validation with the same GPS snapshot as above.
-8. Update `LISTA_JASKIN.md` and add a concise entry under `Unreleased` in `CHANGELOG.md`.
+8. Add the SHP display label and any multi-sector decision as described in
+   [doc/EKSPORT_SEKTOROW.md](doc/EKSPORT_SEKTOROW.md). Validate with `--sectors`.
+   Update `LISTA_JASKIN.md` and add a concise entry under `Unreleased` in `CHANGELOG.md`.
 9. All new data should be coordinated through the project coordinator (darek.lubomski@gmail.com)

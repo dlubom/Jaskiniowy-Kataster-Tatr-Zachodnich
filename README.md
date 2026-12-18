@@ -12,6 +12,13 @@
 
 [Model 3D online](https://dlubom.github.io/Jaskiniowy-Kataster-Tatr-Zachodnich/)
 
+### Paczki do pobrania
+
+- `JKTZ-vX.Y.Z.zip` zawiera projekt Walls, model Survex, DXF i ciągi SHP w `exports/caves/`.
+- `JKTZ-sektory-vX.Y.Z.zip` zawiera te same ciągi XYZ w EPSG:32634, pogrupowane w folderach sektorów GPS KOT. Każdy folder zawiera `files.json` z nazwami do wyświetlenia w GIS i Potree.
+
+[Zasady przypisania i generowanie paczek](https://github.com/dlubom/Jaskiniowy-Kataster-Tatr-Zachodnich/blob/master/doc/EKSPORT_SEKTOROW.md)
+
 ### Opis projektu
 Projekt ma na celu zgromadzenie w jednym miejscu wszystkich danych kartograficznych dotyczących tatrzańskich jaskiń. Wykorzystując oprogramowanie Walls, głównym celem jest stworzenie zestawienia przestrzennego ciągów pomiarowych, współrzędnych wejść do jaskiń oraz modelu terenu. Projekt jest otwarty dla wszystkich zainteresowanych, by ułatwić działania eksploracyjne, edukacyjne oraz wspierać badania naukowe. Zebranie kompleksowych i dokładnych danych stanowi wyzwanie ze względu na różnorodność metod i czasu ich wykonania.
 

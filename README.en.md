@@ -12,6 +12,11 @@
 
 [3D Model online](https://dlubom.github.io/Jaskiniowy-Kataster-Tatr-Zachodnich/)
 
+### Downloads
+
+- `JKTZ-vX.Y.Z.zip` includes the Walls project, Survex model, DXF and SHP surveys in `exports/caves/`.
+- `JKTZ-sektory-vX.Y.Z.zip` groups the same XYZ shapefiles (EPSG:32634) by GPS catalogue sector. Each folder includes a `files.json` list with display names for GIS and Potree.
+
 ### Project Description
 The project aims to compile all cartographic data related to the caves of the Tatra Mountains in one place. Utilizing the Walls software, the primary goal is to create a spatial compilation of measurement sequences, cave entrance coordinates, and terrain models. The project is open to all who are interested, to facilitate exploratory and educational activities, and to support scientific research. Gathering comprehensive and accurate data presents a challenge due to the diversity of methods and times of their execution.
 

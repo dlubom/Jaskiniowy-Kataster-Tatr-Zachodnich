@@ -29,12 +29,12 @@ def catalogue():
         Cave("C-0588", "Lodowa Małołącka", None),
     )
     objects = (
-        CatalogueObject("KSZ-0112", None, "C-0078", "jaskinia_otwor"),
-        CatalogueObject("LEJ-0002", None, "C-0078", "jaskinia_otwor"),
-        CatalogueObject("MLZ-0068", None, "C-0648", "jaskinia_otwor"),
-        CatalogueObject("MLW-0011", None, "C-0332", "jaskinia_otwor"),
-        CatalogueObject("MLW-0024", None, "C-0588", "jaskinia_otwor"),
-        CatalogueObject("KSZ-9999", None, None, "punkt_terenowy"),
+        CatalogueObject("O-0593", None, "C-0078", "jaskinia_otwor"),
+        CatalogueObject("O-0600", None, "C-0078", "jaskinia_otwor"),
+        CatalogueObject("O-0745", None, "C-0648", "jaskinia_otwor"),
+        CatalogueObject("O-0635", None, "C-0332", "jaskinia_otwor"),
+        CatalogueObject("O-0648", None, "C-0588", "jaskinia_otwor"),
+        CatalogueObject("O-9999", None, None, "punkt_terenowy"),
     )
     return Catalogue(
         {cave.cave_id: cave for cave in caves}, {obj.object_id: obj for obj in objects}
@@ -54,37 +54,37 @@ def _surface(*refs):
 
 def test_bandzioch_uses_one_cave_id_for_both_openings(catalogue):
     identities = {
-        Path("BK_DOL.SRV"): _underground("C-0078", "BandziochKom:000=KSZ-0112"),
-        Path("BK_GORA.SRV"): _underground("C-0078", "BandziochKom:136=LEJ-0002"),
+        Path("BK_DOL.SRV"): _underground("C-0078", "BandziochKom:000=O-0593"),
+        Path("BK_GORA.SRV"): _underground("C-0078", "BandziochKom:136=O-0600"),
         Path("BK_CIAG.SRV"): _underground("C-0078"),
     }
-    fixes = {"BandziochKom:000": "KSZ-0112", "BandziochKom:136": "LEJ-0002"}
+    fixes = {"BandziochKom:000": "O-0593", "BandziochKom:136": "O-0600"}
 
     assert validate_identities(identities, catalogue, fixes) == []
 
 
 def test_wielka_sniezna_system_uses_component_opening(catalogue):
     identities = {
-        Path("SNI_CIAG.SRV"): _underground("C-0295", "WielkaSniezna:Ciag:s68=MLZ-0068"),
+        Path("SNI_CIAG.SRV"): _underground("C-0295", "WielkaSniezna:Ciag:s68=O-0745"),
         Path("SNI_JAS.SRV"): _underground("C-0295"),
     }
 
     assert validate_identities(identities, catalogue, {}) == []
-    assert catalogue.objects["MLZ-0068"].cave_id == "C-0648"
+    assert catalogue.objects["O-0745"].cave_id == "C-0648"
     assert all(obj.cave_id != "C-0295" for obj in catalogue.objects.values())
 
 
 @pytest.mark.parametrize(
-    "other_ref", ["LodowaMalolacka:31=MLW-0024", "WielkaSniezna:Ciag:s68=MLZ-0068"]
+    "other_ref", ["LodowaMalolacka:31=O-0648", "WielkaSniezna:Ciag:s68=O-0745"]
 )
 def test_surface_links_same_or_different_caves(catalogue, other_ref):
-    identity = _surface("LodowaMalolacka:0=MLW-0011", other_ref)
+    identity = _surface("LodowaMalolacka:0=O-0635", other_ref)
 
     assert validate_identities({Path("POW.SRV"): identity}, catalogue, {}) == []
 
 
 def test_wrong_existing_cave_is_rejected(catalogue):
-    identity = _underground("C-0078", "WielkaSniezna:Ciag:s68=MLZ-0068")
+    identity = _underground("C-0078", "WielkaSniezna:Ciag:s68=O-0745")
 
     errors = validate_identities({Path("SNI_CIAG.SRV"): identity}, catalogue, {})
 
@@ -94,7 +94,7 @@ def test_wrong_existing_cave_is_rejected(catalogue):
         for value in (
             "SNI_CIAG.SRV",
             "OBJECT_REF",
-            "MLZ-0068",
+            "O-0745",
             "C-0648",
             "C-0295",
             "C-0078",
@@ -113,18 +113,18 @@ def test_underground_requires_terminal_system_even_without_refs(catalogue):
 
 def test_underground_accepts_object_at_end_of_transitive_system_chain(catalogue):
     catalogue.caves["C-1234"] = Cave("C-1234", "Część Śnieżnej", "C-0648")
-    catalogue.objects["MLZ-1234"] = CatalogueObject("MLZ-1234", None, "C-1234", "jaskinia_otwor")
-    identity = _underground("C-0295", "WielkaSniezna:Ciag:0=MLZ-1234")
+    catalogue.objects["O-1234"] = CatalogueObject("O-1234", None, "C-1234", "jaskinia_otwor")
+    identity = _underground("C-0295", "WielkaSniezna:Ciag:0=O-1234")
 
     assert validate_identities({Path("SNI_CIAG.SRV"): identity}, catalogue, {}) == []
 
 
 def test_conflicting_station_binding_is_rejected(catalogue):
     identities = {
-        Path("B.SRV"): _surface(":BandziochKom:000=LEJ-0002"),
-        Path("A.SRV"): _underground("C-0078", "BandziochKom:000=KSZ-0112"),
+        Path("B.SRV"): _surface(":BandziochKom:000=O-0600"),
+        Path("A.SRV"): _underground("C-0078", "BandziochKom:000=O-0593"),
     }
-    fixes = {"BandziochKom:000": "KSZ-0112"}
+    fixes = {"BandziochKom:000": "O-0593"}
 
     errors = validate_identities(identities, catalogue, fixes)
 
@@ -137,8 +137,8 @@ def test_conflicting_station_binding_is_rejected(catalogue):
             "B.SRV",
             "OBJECT_REF",
             "OTWORY.SRV.j2",
-            "KSZ-0112",
-            "LEJ-0002",
+            "O-0593",
+            "O-0600",
         )
     )
     assert validate_identities(identities, catalogue, {})  # conflicting headers alone
@@ -147,17 +147,17 @@ def test_conflicting_station_binding_is_rejected(catalogue):
 
 def test_same_station_binding_across_headers_and_fix_is_allowed(catalogue):
     identities = {
-        Path("POW.SRV"): _surface("BandziochKom:000=KSZ-0112"),
-        Path("BK_DOL.SRV"): _underground("C-0078", "BandziochKom:000=KSZ-0112"),
+        Path("POW.SRV"): _surface("BandziochKom:000=O-0593"),
+        Path("BK_DOL.SRV"): _underground("C-0078", "BandziochKom:000=O-0593"),
     }
 
-    assert validate_identities(identities, catalogue, {"BandziochKom:000": "KSZ-0112"}) == []
+    assert validate_identities(identities, catalogue, {"BandziochKom:000": "O-0593"}) == []
 
 
 def test_reports_unknown_ids_and_missing_cave_in_stable_order(catalogue):
     identities = {
-        Path("Z.SRV"): _underground("C-9999", "X:0=MLW-9999"),
-        Path("A.SRV"): _surface("X:2=KSZ-9999", "X:1=MLZ-9999"),
+        Path("Z.SRV"): _underground("C-9999", "X:0=O-9997"),
+        Path("A.SRV"): _surface("X:2=O-9999", "X:1=O-9998"),
     }
 
     errors = validate_identities(identities, catalogue, {})
@@ -166,33 +166,33 @@ def test_reports_unknown_ids_and_missing_cave_in_stable_order(catalogue):
     assert errors == sorted(errors)
     assert errors == validate_identities(dict(reversed(list(identities.items()))), catalogue, {})
     assert any("Z.SRV" in err and "CAVE_ID" in err and "C-9999" in err for err in errors)
-    assert any("Z.SRV" in err and "OBJECT_REF" in err and "MLW-9999" in err for err in errors)
-    assert any("A.SRV" in err and "OBJECT_REF" in err and "MLZ-9999" in err for err in errors)
+    assert any("Z.SRV" in err and "OBJECT_REF" in err and "O-9997" in err for err in errors)
+    assert any("A.SRV" in err and "OBJECT_REF" in err and "O-9998" in err for err in errors)
 
 
 def test_referenced_object_requires_cave(catalogue):
-    identity = _surface("Punkt:0=KSZ-9999")
+    identity = _surface("Punkt:0=O-9999")
 
     errors = validate_identities({Path("POW.SRV"): identity}, catalogue, {})
 
     assert len(errors) == 1
-    assert all(value in errors[0] for value in ("POW.SRV", "OBJECT_REF", "KSZ-9999", "cave_id"))
+    assert all(value in errors[0] for value in ("POW.SRV", "OBJECT_REF", "O-9999", "cave_id"))
 
 
 def test_surface_reports_broken_system_link(catalogue):
     catalogue.caves["C-0332"] = Cave("C-0332", "Lodowa Małołącka", "C-9999")
-    identity = _surface("LodowaMalolacka:0=MLW-0011")
+    identity = _surface("LodowaMalolacka:0=O-0635")
 
     errors = validate_identities({Path("POW.SRV"): identity}, catalogue, {})
 
     assert len(errors) == 1
-    assert all(value in errors[0] for value in ("POW.SRV", "OBJECT_REF", "MLW-0011", "C-9999"))
+    assert all(value in errors[0] for value in ("POW.SRV", "OBJECT_REF", "O-0635", "C-9999"))
 
 
 def test_missing_station_is_rejected():
     identities = {
-        Path("Z.SRV"): _surface("WielkaSniezna:Ciag:s68=MLZ-0068"),
-        Path("A.SRV"): _surface("LodowaMalolacka:31=MLW-0024", "LodowaMalolacka:0=MLW-0011"),
+        Path("Z.SRV"): _surface("WielkaSniezna:Ciag:s68=O-0745"),
+        Path("A.SRV"): _surface("LodowaMalolacka:31=O-0648", "LodowaMalolacka:0=O-0635"),
     }
     names = {
         "LodowaMalolacka:0",
@@ -207,11 +207,10 @@ def test_missing_station_is_rejected():
     assert len(errors) == 2
     assert errors == sorted(errors)
     assert all(
-        value in errors[0] for value in ("A.SRV", "OBJECT_REF", "LodowaMalolacka:31", "MLW-0024")
+        value in errors[0] for value in ("A.SRV", "OBJECT_REF", "LodowaMalolacka:31", "O-0648")
     )
     assert all(
-        value in errors[1]
-        for value in ("Z.SRV", "OBJECT_REF", "WielkaSniezna:Ciag:s68", "MLZ-0068")
+        value in errors[1] for value in ("Z.SRV", "OBJECT_REF", "WielkaSniezna:Ciag:s68", "O-0745")
     )
     assert (
         check_reference_stations(
@@ -222,7 +221,7 @@ def test_missing_station_is_rejected():
 
 
 def test_reference_stations_match_survex_empty_prefix_normalization():
-    identity = _surface(":LodowaMalolacka::31=MLW-0024")
+    identity = _surface(":LodowaMalolacka::31=O-0648")
 
     assert check_reference_stations({Path("POW.SRV"): identity}, {"LodowaMalolacka: :31"}) == []
 
@@ -232,11 +231,11 @@ def test_unfixed_entrance_must_appear_in_the_compiled_entrance_export(tmp_path):
         pytest.skip("Survex is required")
     survey = tmp_path / "CAVE.SRV"
     survey.write_text("#units meters order=DAV decl=0\n#prefix Cave\n0 11 10 0 0\n")
-    identities = {Path("CAVE.SRV"): _surface("Cave:11=MLW-0009")}
+    identities = {Path("CAVE.SRV"): _surface("Cave:11=O-0633")}
     model = tmp_path / "survey.3d"
     compile_args = ["--warnings-are-errors", "-o", str(model), str(survey)]
     tools.cavern(compile_args)
-    with pytest.raises(CheckFailed, match=r"Cave:11=MLW-0009.*ENTRANCE"):
+    with pytest.raises(CheckFailed, match=r"Cave:11=O-0633.*ENTRANCE"):
         check_compiled_references(model, identities)
 
     with survey.open("a") as stream:
@@ -257,7 +256,7 @@ def test_unfixed_reference_does_not_require_best_or_fix(tmp_path):
             CREATE TABLE objects (fid INTEGER PRIMARY KEY, object_id TEXT, name TEXT,
                                   cave_id TEXT, category TEXT);
             INSERT INTO caves VALUES (1, 'C-0588', 'Lodowa Małołącka', NULL);
-            INSERT INTO objects VALUES (1, 'MLW-0024', NULL, 'C-0588', 'jaskinia_otwor');
+            INSERT INTO objects VALUES (1, 'O-0648', NULL, 'C-0588', 'jaskinia_otwor');
             """
         )
     snapshot = GpsSnapshot(
@@ -270,7 +269,7 @@ def test_unfixed_reference_does_not_require_best_or_fix(tmp_path):
         hashlib.sha256(gpkg.read_bytes()).hexdigest(),
     )
     catalogue = read_catalogue(snapshot)
-    identities = {Path("LODMAL_POW.SRV"): _surface("LodowaMalolacka:31=MLW-0024")}
+    identities = {Path("LODMAL_POW.SRV"): _surface("LodowaMalolacka:31=O-0648")}
     fixes: dict[str, str] = {}
 
     assert validate_identities(identities, catalogue, fixes) == []

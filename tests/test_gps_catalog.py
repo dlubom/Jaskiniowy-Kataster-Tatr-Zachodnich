@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import shutil
 import sqlite3
 import urllib.error
 import urllib.request
@@ -40,8 +41,8 @@ def snapshot_directory(tmp_path):
     directory.mkdir()
     (directory / "best-measurements.csv").write_text(
         "object_id,cave_id,system_cave_id,lon,lat,elevation_m\n"
-        "MLZ-0068,C-0648,C-0295,19.9,49.2,1730\n"
-        "KSZ-0112,,,19.8,49.3,1300\n",
+        "O-0745,C-0648,C-0295,19.9,49.2,1730\n"
+        "O-0593,,,19.8,49.3,1300\n",
         encoding="utf-8",
     )
     update_database(
@@ -65,9 +66,9 @@ def snapshot_directory(tmp_path):
             (2, 'C-0648', 'Jaskinia Śnieżna', 'C-0295'),
             (3, 'C-12345', 'Część systemu', 'C-0648');
         INSERT INTO objects VALUES
-            (1, 'MLZ-0068', 'Jaskinia Śnieżna', 'C-0648', 'jaskinia_otwor'),
-            (2, 'KSZ-0112', NULL, NULL, 'punkt_terenowy'),
-            (3, 'LEJ-0002', NULL, 'C-12345', 'jaskinia_otwor');
+            (1, 'O-0745', 'Jaskinia Śnieżna', 'C-0648', 'jaskinia_otwor'),
+            (2, 'O-0593', NULL, NULL, 'punkt_terenowy'),
+            (3, 'O-0600', NULL, 'C-12345', 'jaskinia_otwor');
         """,
     )
     return directory
@@ -87,11 +88,11 @@ def test_catalogue_contains_system_without_object(snapshot_directory, monkeypatc
     assert catalogue.caves["C-0295"].name == "Jaskinia Wielka Śnieżna"
     assert catalogue.caves["C-0295"].system_cave_id is None
     assert all(obj.cave_id != "C-0295" for obj in catalogue.objects.values())
-    assert catalogue.objects["MLZ-0068"].cave_id == "C-0648"
-    assert catalogue.objects["MLZ-0068"].category == "jaskinia_otwor"
-    assert catalogue.objects["KSZ-0112"].cave_id is None
-    assert catalogue.objects["KSZ-0112"].name is None
-    assert catalogue.objects["LEJ-0002"].cave_id == "C-12345"
+    assert catalogue.objects["O-0745"].cave_id == "C-0648"
+    assert catalogue.objects["O-0745"].category == "jaskinia_otwor"
+    assert catalogue.objects["O-0593"].cave_id is None
+    assert catalogue.objects["O-0593"].name is None
+    assert catalogue.objects["O-0600"].cave_id == "C-12345"
     assert effective_cave_id("C-0295", catalogue) == "C-0295"
     assert effective_cave_id("C-0648", catalogue) == "C-0295"
     assert effective_cave_id("C-12345", catalogue) == "C-0295"
@@ -100,10 +101,27 @@ def test_catalogue_contains_system_without_object(snapshot_directory, monkeypatc
 
     template = snapshot_directory / "template"
     output = snapshot_directory / "OTWORY.SRV"
-    template.write_text("{{ gps_fix('Sniezna:0', 'MLZ-0068') }}\n", encoding="utf-8")
+    template.write_text("{{ gps_fix('Sniezna:0', 'O-0745') }}\n", encoding="utf-8")
     render_entrances(template_path=template, output_path=output, csv_path=snapshot.csv_path)
     assert output.read_text(encoding="utf-8") == "#fix\tSniezna:0\tE19.9\tN49.2\t1730m\n"
     assert load_snapshot(snapshot_directory) == snapshot
+
+
+def test_snapshot_verifies_the_private_copy(snapshot_directory, tmp_path, monkeypatch):
+    copy = shutil.copyfile
+    destination = tmp_path / "private"
+    (snapshot_directory / "extra").write_text("unrelated", encoding="utf-8")
+
+    def corrupt_copy(source, target):
+        copy(source, target)
+        if target.name == "katalog.gpkg":
+            target.write_bytes(b"damaged")
+
+    monkeypatch.setattr(shutil, "copyfile", corrupt_copy)
+    with pytest.raises(ValueError, match="katalog.gpkg: SHA-256 mismatch"):
+        load_snapshot(snapshot_directory, copy_to=destination)
+    assert not (destination / "extra").exists()
+    assert load_snapshot(snapshot_directory).gpkg_path == snapshot_directory / "katalog.gpkg"
 
 
 def test_catalogue_opens_sqlite_read_only(snapshot_directory, monkeypatch):
@@ -191,7 +209,7 @@ def test_snapshot_resolves_release_once(tmp_path, snapshot_directory, monkeypatc
     assert manifest["assets"]["katalog.gpkg"]["id"] == 2
     assert manifest["assets"]["best-measurements.csv"]["id"] == 1
     assert load_snapshot(destination) == snapshot
-    assert read_catalogue(snapshot).objects["MLZ-0068"].cave_id == "C-0648"
+    assert read_catalogue(snapshot).objects["O-0745"].cave_id == "C-0648"
 
 
 @pytest.mark.parametrize("asset", ["best-measurements.csv", "katalog.gpkg"])
@@ -249,7 +267,7 @@ def test_catalogue_rejects_missing_tables(snapshot_directory, table):
         ("UPDATE caves SET system_cave_id = 'C-9999' WHERE cave_id = 'C-0648';", "C-9999"),
         ("UPDATE caves SET system_cave_id = 'C-0648' WHERE cave_id = 'C-0295';", "cycle"),
         ("UPDATE caves SET system_cave_id = cave_id WHERE cave_id = 'C-0648';", "cycle"),
-        ("UPDATE objects SET cave_id = 'C-9999' WHERE object_id = 'MLZ-0068';", "C-9999"),
+        ("UPDATE objects SET cave_id = 'C-9999' WHERE object_id = 'O-0745';", "C-9999"),
     ],
 )
 def test_catalogue_rejects_dangling_or_cyclic_system(snapshot_directory, change, error):
@@ -266,8 +284,8 @@ def test_catalogue_rejects_dangling_or_cyclic_system(snapshot_directory, change,
         ("ALTER TABLE objects RENAME COLUMN category TO other;", "category"),
         ("UPDATE caves SET cave_id = 'T.X-00.01' WHERE cave_id = 'C-0295';", "T.X-00.01"),
         ("UPDATE caves SET system_cave_id = '' WHERE cave_id = 'C-0648';", "system_cave_id"),
-        ("UPDATE objects SET object_id = '' WHERE object_id = 'MLZ-0068';", "object_id"),
-        ("UPDATE objects SET cave_id = '' WHERE object_id = 'MLZ-0068';", "cave_id"),
+        ("UPDATE objects SET object_id = '' WHERE object_id = 'O-0745';", "object_id"),
+        ("UPDATE objects SET cave_id = '' WHERE object_id = 'O-0745';", "cave_id"),
         (
             "CREATE TABLE duplicates AS SELECT * FROM caves; "
             "INSERT INTO duplicates SELECT * FROM caves WHERE cave_id = 'C-0295'; "
@@ -276,9 +294,9 @@ def test_catalogue_rejects_dangling_or_cyclic_system(snapshot_directory, change,
         ),
         (
             "CREATE TABLE duplicates AS SELECT * FROM objects; "
-            "INSERT INTO duplicates SELECT * FROM objects WHERE object_id = 'MLZ-0068'; "
+            "INSERT INTO duplicates SELECT * FROM objects WHERE object_id = 'O-0745'; "
             "DROP TABLE objects; ALTER TABLE duplicates RENAME TO objects;",
-            "duplicate object_id MLZ-0068",
+            "duplicate object_id O-0745",
         ),
     ],
 )
@@ -292,18 +310,18 @@ def test_catalogue_rejects_invalid_columns_or_ids(snapshot_directory, change, er
 @pytest.mark.parametrize(
     ("csv_text", "error"),
     [
-        ("object_id,cave_id\nMLZ-0068,C-0648\n", "system_cave_id"),
+        ("object_id,cave_id\nO-0745,C-0648\n", "system_cave_id"),
         (
-            "object_id,cave_id,cave_id,system_cave_id\nMLZ-0068,C-9999,C-0648,C-0295\n",
+            "object_id,cave_id,cave_id,system_cave_id\nO-0745,C-9999,C-0648,C-0295\n",
             "duplicate column cave_id",
         ),
-        ("object_id,cave_id,system_cave_id\nMLZ-0068,C-0648\n", "system_cave_id"),
-        ("object_id,cave_id,system_cave_id\nMLZ-0068,C-0295,C-0295\n", "cave_id"),
-        ("object_id,cave_id,system_cave_id\nMLZ-0068,C-0648,\n", "system_cave_id"),
-        ("object_id,cave_id,system_cave_id\nMLZ-9999,C-0648,C-0295\n", "MLZ-9999"),
+        ("object_id,cave_id,system_cave_id\nO-0745,C-0648\n", "system_cave_id"),
+        ("object_id,cave_id,system_cave_id\nO-0745,C-0295,C-0295\n", "cave_id"),
+        ("object_id,cave_id,system_cave_id\nO-0745,C-0648,\n", "system_cave_id"),
+        ("object_id,cave_id,system_cave_id\nO-9998,C-0648,C-0295\n", "O-9998"),
         (
-            "object_id,cave_id,system_cave_id\nMLZ-0068,C-0648,C-0295\nMLZ-0068,C-0648,C-0295\n",
-            "duplicate object_id MLZ-0068",
+            "object_id,cave_id,system_cave_id\nO-0745,C-0648,C-0295\nO-0745,C-0648,C-0295\n",
+            "duplicate object_id O-0745",
         ),
     ],
 )

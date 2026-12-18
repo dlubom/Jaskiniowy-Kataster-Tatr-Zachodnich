@@ -240,12 +240,19 @@ Verify with: `grep -n "<CAVE_SHORT_ID>" KATASTER.wpj`
 
 ## Step 11 — Validate and document
 
-Use one published GPS snapshot for the render and full validation:
+Follow the [sector export instructions](../../../doc/EKSPORT_SEKTOROW.md).
+Add the SHP stem and display label to `LABELS` in `src/jktz/exports/sector_config.py`.
+Check Best sectors for every known entrance of the terminal cave or system,
+including those outside the survey. If several sectors occur, document the
+earliest known entrance and its source in `HISTORICAL_ENTRANCES`.
+
+Use one published GPS snapshot for the render and full validation, including
+the sector archive.
 
 ```sh
 uv run jktz-gps-snapshot logs/gps-snapshot
 uv run jktz-render-otwory --gps-snapshot logs/gps-snapshot
-uv run jktz-validate --gps-snapshot logs/gps-snapshot
+uv run jktz-validate --gps-snapshot logs/gps-snapshot --sectors
 ```
 
 Inspect the diff and include both the template and generated OTWORY. Review

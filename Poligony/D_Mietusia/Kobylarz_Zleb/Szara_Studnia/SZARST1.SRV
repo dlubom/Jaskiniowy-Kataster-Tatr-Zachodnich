@@ -2,7 +2,7 @@
 SURVEY_KIND     "underground"
 CAVE_ID         "C-0201"
 CAVE_NAME       "Szara Studnia"
-OBJECT_REF      "SzaraStudnia:0=MTW-0020"
+OBJECT_REF      "SzaraStudnia:0=O-0803"
 SURVEY_ID       "SZARST1"
 SURVEY_NAME     "Szara Studnia"
 UPDATE_DATE     "2026-11-12"

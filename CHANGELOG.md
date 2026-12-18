@@ -6,6 +6,30 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 
 ## [Unreleased]
 
+## [v3.0.0] - 2026-12-18
+
+### Zmiana formatu identyfikatorów
+
+- Odwołania do otworów w `OBJECT_REF`, `gps_fix` i konfiguracji eksportu używają
+  stałych identyfikatorów `O-…` z [KOT v3.0.0](https://github.com/dlubom/gps-kataster-obiektow-tatr/releases/tag/v3.0.0).
+  Importery korzystające z dawnych ID sektorowych wymagają aktualizacji.
+  Do powiązania starszych danych służy [tabela zmiany ID](https://github.com/dlubom/gps-kataster-obiektow-tatr/blob/v3.0.0/config/object-id-migration.csv).
+  Numery jaskiń, nazwy stacji i współrzędne otworów pozostały bez zmian.
+
+### Dodane
+
+- Osobne archiwum `JKTZ-sektory-v3.0.0.zip` zawiera 74 zestawy SHP
+  w 13 sektorach oraz listy `files.json` dla GIS i Potree. Sektor pochodzi
+  z pomiaru Best. Główne archiwum zachowuje dotychczasowy układ eksportów.
+
+### Zmienione
+
+- Walidacja używa sprawdzonej kopii lokalnej migawki GPS. Eksport sektorów
+  sprawdza zgodność pomiarów Best w CSV i GeoPackage oraz wycofuje własny
+  katalog `exports/` po błędzie zapisu paczki sektorowej.
+- Przy sprzecznych nazwach sektora walidator wskazuje plik, kod sektora,
+  oba obiekty i obie nazwy. Rozróżnia też nieznany i powtórzony identyfikator obiektu.
+
 ## [v2.0.10] - 2026-12-13
 
 ### Dodane

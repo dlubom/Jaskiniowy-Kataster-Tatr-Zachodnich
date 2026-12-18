@@ -225,7 +225,7 @@ def test_project_template_uses_w7_0_as_the_only_wysoka_anchor() -> None:
         if call[0].startswith("Wysoka7Progow:")
     }
 
-    assert active_wysoka_calls == [("Wysoka7Progow:W7-0", "KSW-0189")]
+    assert active_wysoka_calls == [("Wysoka7Progow:W7-0", "O-0407")]
     assert not commented_wysoka_calls
 
 
@@ -234,8 +234,8 @@ def test_project_template_keeps_ziobrowa_second_entrance_unconstrained() -> None
     active_calls = set(ACTIVE_GPS_FIX_CALL_RE.findall(template))
     commented_calls = set(COMMENTED_GPS_FIX_CALL_RE.findall(template))
 
-    assert ("Ziobrowa:5.24", "KSW-0177") not in active_calls
-    assert ("Ziobrowa:5.24", "KSW-0177") in commented_calls
+    assert ("Ziobrowa:5.24", "O-0395") not in active_calls
+    assert ("Ziobrowa:5.24", "O-0395") in commented_calls
     assert "Walls/Survex policzyl ten otwor z sieci pomiarowej" in template
 
 

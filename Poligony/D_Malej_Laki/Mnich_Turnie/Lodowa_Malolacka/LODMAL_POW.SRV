@@ -1,7 +1,7 @@
 #[
 SURVEY_KIND     "surface"
-OBJECT_REF      "LodowaMalolacka:0=MLW-0011"
-OBJECT_REF      "LodowaMalolacka:31=MLW-0024"
+OBJECT_REF      "LodowaMalolacka:0=O-0635"
+OBJECT_REF      "LodowaMalolacka:31=O-0648"
 SURVEY_ID       "LODMAL_POW"
 SURVEY_NAME     "Lodowa Malolacka - domiar powierzchniowy"
 UPDATE_DATE     "2026-11-12"

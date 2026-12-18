@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -21,11 +22,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate surveys and exports against GPS.")
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument(
-        "--gps-snapshot", type=Path, metavar="DIR", help="Use a local GPS snapshot."
+        "--gps-snapshot",
+        type=Path,
+        metavar="DIR",
+        default=os.environ.get("JKTZ_GPS_SNAPSHOT") or None,
+        help="Use a complete local GPS snapshot (default: JKTZ_GPS_SNAPSHOT or latest release).",
     )
     inputs.add_argument("--csv", type=Path, help=argparse.SUPPRESS)
     parser.add_argument(
         "--export-version", help="Keep validated exports in exports/ for packaging."
+    )
+    parser.add_argument(
+        "--sectors",
+        action="store_true",
+        help="Validate the sector ZIP and keep it alongside exports/ with --export-version.",
     )
     args = parser.parse_args(argv)
     if args.csv is not None:
@@ -33,13 +43,14 @@ def main(argv: list[str] | None = None) -> int:
             "--csv is for jktz-render-otwory only; validation needs a complete GPS snapshot"
         )
 
-    context = ValidationContext(gps_snapshot=args.gps_snapshot)
+    context = ValidationContext(gps_snapshot=args.gps_snapshot, sectors=args.sectors)
     if args.export_version is not None:
         context = ValidationContext(
             gps_snapshot=args.gps_snapshot,
             exports_dir=Path("exports"),
             exports_version=args.export_version,
             keep_exports=True,
+            sectors=args.sectors,
         )
     _reconfigure_streams_utf8()
     print("=== Validation Started ===")
