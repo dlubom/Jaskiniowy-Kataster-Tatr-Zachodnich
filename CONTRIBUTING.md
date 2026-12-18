@@ -56,9 +56,9 @@ aby nie mieszać bieżących eksportów ze starszymi plikami. Walidacja wymaga,
 aby `validate-exports` nie istniał; wcześniejsze wyniki przenieś przed jej
 uruchomieniem. Błędy i ostrzeżenia kompilacji blokują eksport.
 
-Pakowanie z `jktz-validate --export-version test --sectors` tworzy też
-osobny ZIP dla GIS. Przy dodawaniu jaskini uzupełnij
-[słownik etykiet i decyzje historyczne](doc/EKSPORT_SEKTOROW.md).
+Przy dodawaniu jaskini uzupełnij [etykiety i decyzje historyczne](doc/EKSPORT_SEKTOROW.md)
+i uruchom ostatnie polecenie z opcją `--sectors`. Dodatkowa opcja
+`--export-version test` zachowuje eksporty i osobny ZIP dla GIS.
 
 Domyślnym agentem projektu jest Codex. Instrukcje w `AGENTS.md` opisują kontrakty
 danych Walls/Survex, `_RAW`, metadanych i publikacji wydań. Skille znajdują się
@@ -124,6 +124,10 @@ uv run jktz-validate --gps-snapshot logs/gps-snapshot
 to avoid mixing current exports with stale files. Validation requires
 `validate-exports` not to exist; move previous results before running it.
 Compilation errors and warnings block export.
+
+When adding a cave, update the [labels and historical entrance decisions](doc/EKSPORT_SEKTOROW.md)
+and run the last command with `--sectors`. Add `--export-version test` to
+keep the exports and the separate GIS ZIP.
 
 The [CAVE_ID contract](doc/plans/cave-id/SPEC.md) defines survey identity,
 entrance references and the shared GPS snapshot. The

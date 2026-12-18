@@ -57,29 +57,51 @@ def _check_best_binding(
         )
 
 
+def _read_sector(
+    path: Path,
+    oid: str,
+    code: object,
+    name: object,
+    first_names: dict[str, tuple[str, str]],
+) -> Sector:
+    if not isinstance(code, str) or not re.fullmatch("[A-Z]{2,3}", code):
+        raise CheckFailed(f"{path}: best: invalid sector_code for {oid}: {code!r}")
+    if not isinstance(name, str) or not name.strip():
+        raise CheckFailed(
+            f"{path}: best: missing sector_name for {oid} (sector_code={code}), got {name!r}"
+        )
+    first_oid, first_name = first_names.setdefault(code, (oid, name))
+    if name != first_name:
+        raise CheckFailed(
+            f"{path}: best: conflicting sector_name for sector_code={code}: "
+            f"{first_oid}={first_name!r}, {oid}={name!r}"
+        )
+    return Sector(code, name)
+
+
 def _best(snapshot: GpsSnapshot, catalogue: Catalogue) -> dict[str, Sector]:
     uri = snapshot.gpkg_path.resolve().as_uri() + "?mode=ro&immutable=1"
     result = {}
-    names = {}
+    first_names: dict[str, tuple[str, str]] = {}
     try:
         with closing(sqlite3.connect(uri, uri=True)) as db:
             rows = db.execute(
                 "SELECT object_id, measurement_id, cave_id, system_cave_id, "
-                "sector_code, sector_name FROM best"
+                "sector_code, sector_name FROM best ORDER BY object_id"
             )
             for oid, measurement, cave, system, code, name in rows:
-                if oid not in catalogue.objects or oid in result:
-                    raise CheckFailed(f"best: unknown or duplicate object_id {oid}")
+                if oid not in catalogue.objects:
+                    raise CheckFailed(
+                        f"{snapshot.gpkg_path}: best: unknown object_id {oid!r}, "
+                        "expected a matching objects.object_id"
+                    )
+                if oid in result:
+                    raise CheckFailed(
+                        f"{snapshot.gpkg_path}: best: duplicate object_id {oid!r}, "
+                        "expected one Best row per object"
+                    )
                 _check_best_binding(snapshot, catalogue, oid, measurement, cave, system)
-                if not isinstance(code, str) or not re.fullmatch("[A-Z]{2,3}", code):
-                    raise CheckFailed(f"best: invalid sector_code for {oid}: {code!r}")
-                if (
-                    not isinstance(name, str)
-                    or not name.strip()
-                    or names.setdefault(code, name) != name
-                ):
-                    raise CheckFailed(f"best: missing or conflicting sector_name for {oid}: {code}")
-                result[oid] = Sector(code, name)
+                result[oid] = _read_sector(snapshot.gpkg_path, oid, code, name, first_names)
     except sqlite3.Error as exc:
         raise CheckFailed(
             f"{snapshot.tag}: expected {snapshot.gpkg_path} best.sector_code, "
@@ -155,7 +177,10 @@ def assignments(
     for oid, terminal in terminals.items():
         if terminal in members:
             if oid not in best:
-                raise CheckFailed(f"{terminal}: missing best sector for {oid}")
+                raise CheckFailed(
+                    f"{snapshot.gpkg_path}: missing best row for object_id {oid} "
+                    f"(terminal CAVE_ID {terminal}), also absent from {snapshot.csv_path}"
+                )
             members[terminal][oid] = best[oid]
     chosen = {c: _choose(c, objects) for c, objects in members.items()}
     return {stem: chosen[caves[stem]] for stem in sorted(stems)}

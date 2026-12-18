@@ -144,8 +144,12 @@ def test_missing_historical_measurement_fails(project, both):
         update_database(gps, "DELETE FROM best WHERE object_id='O-0745'")
     else:
         write_manifest(gps)
-    with pytest.raises(CheckFailed, match="O-0745"):
+    with pytest.raises(CheckFailed, match="O-0745") as exc:
         assignments(*inputs(project))
+    for detail in (str(gps / "katalog.gpkg"), str(csv)):
+        assert detail in str(exc.value)
+    if both:
+        assert "C-0295" in str(exc.value)
 
 
 @pytest.mark.parametrize("value", ["", "invalid"])
@@ -187,6 +191,72 @@ def test_inconsistent_best_reports_actual_and_expected_links(project):
         "C-0295",
     ):
         assert detail in str(exc.value)
+
+
+def test_sector_conflict_identifies_both_entrances_and_both_names(project):
+    gps = project[2]
+    update_database(gps, "UPDATE best SET sector_code='MTW' WHERE object_id='O-0745'")
+    with pytest.raises(CheckFailed, match="conflicting sector_name") as exc:
+        assignments(*inputs(project))
+    message = str(exc.value)
+    assert str(gps / "katalog.gpkg") in message
+    assert "MTW" in message
+    assert "O-0745='Mała Łąka'" in message
+    assert "O-0793='Miętusia'" in message
+
+
+@pytest.mark.parametrize(
+    ("statement", "reason", "oid"),
+    [
+        (
+            "UPDATE best SET object_id='O-9999' WHERE object_id='O-0220'",
+            "unknown object_id",
+            "O-9999",
+        ),
+        (
+            "INSERT INTO best SELECT * FROM best WHERE object_id='O-0220'",
+            "duplicate object_id",
+            "O-0220",
+        ),
+        (
+            "UPDATE best SET sector_name=NULL WHERE object_id='O-0220'",
+            "missing sector_name",
+            "O-0220",
+        ),
+        (
+            "UPDATE best SET sector_name='  ' WHERE object_id='O-0220'",
+            "missing sector_name",
+            "O-0220",
+        ),
+        (
+            "UPDATE best SET sector_code='!' WHERE object_id='O-0220'",
+            "invalid sector_code",
+            "O-0220",
+        ),
+    ],
+)
+def test_sector_errors_report_the_file_and_specific_cause(project, statement, reason, oid):
+    gps = project[2]
+    update_database(gps, statement)
+    with pytest.raises(CheckFailed) as exc:
+        assignments(*inputs(project))
+    message = str(exc.value)
+    for detail in (str(gps / "katalog.gpkg"), "best", oid, reason):
+        assert detail in message
+    if "sector_name" in reason:
+        assert "SK" in message and "conflicting" not in message
+
+
+def test_add_cave_instructions_validate_sector_decisions_on_the_same_snapshot():
+    root = Path(__file__).parents[1]
+    skill = (root / ".agents/skills/add-cave/SKILL.md").read_text(encoding="utf-8")
+    commands = [s.split() for s in skill.splitlines() if s.startswith("uv run jktz-validate ")]
+    assert commands
+    for command in commands:
+        assert "--sectors" in command
+        assert command[command.index("--gps-snapshot") + 1] == "logs/gps-snapshot"
+    for requirement in ("LABELS", "HISTORICAL_ENTRANCES", "doc/EKSPORT_SEKTOROW.md"):
+        assert requirement in skill
 
 
 def test_new_multi_sector_cave_needs_an_entrance_decision(project):

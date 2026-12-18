@@ -20,6 +20,8 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 - Walidacja używa sprawdzonej kopii lokalnej migawki GPS. Eksport sektorów
   sprawdza zgodność pomiarów Best w CSV i GeoPackage oraz wycofuje własny
   katalog `exports/` po błędzie zapisu paczki sektorowej.
+- Przy sprzecznych nazwach sektora walidator wskazuje plik, kod sektora,
+  oba obiekty i obie nazwy. Rozróżnia też nieznany i powtórzony ID obiektu.
 
 ## [v2.0.10] - 2026-12-13
 
