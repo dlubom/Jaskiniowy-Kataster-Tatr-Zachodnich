@@ -139,7 +139,9 @@ def test_historical_entrance_must_use_the_same_best_measurement(project):
 def test_missing_historical_measurement_fails(project, both):
     gps = project[2]
     csv = gps / "best-measurements.csv"
-    csv.write_bytes(csv.read_bytes().replace(b"O-0745,C-0648,C-0295,m-002\n", b""))
+    rows = csv.read_text(encoding="utf-8").splitlines(keepends=True)
+    rows.remove("O-0745,C-0648,C-0295,m-002\n")
+    csv.write_text("".join(rows), encoding="utf-8")
     if both:
         update_database(gps, "DELETE FROM best WHERE object_id='O-0745'")
     else:
