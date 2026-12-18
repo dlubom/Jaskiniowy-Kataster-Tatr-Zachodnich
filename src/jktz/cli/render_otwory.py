@@ -114,7 +114,7 @@ def _render(args: argparse.Namespace, in_place: bool, destination: Path) -> Rend
         )
 
     snapshot = (
-        load_snapshot(args.gps_snapshot)
+        load_snapshot(args.gps_snapshot, copy_to=destination)
         if args.gps_snapshot is not None
         else download_snapshot(args.github_repo, destination)
     )

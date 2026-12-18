@@ -29,6 +29,34 @@ class Sector:
     name: str
 
 
+def _check_best_binding(
+    snapshot: GpsSnapshot,
+    catalogue: Catalogue,
+    oid: str,
+    measurement: str | None,
+    cave: str | None,
+    system: str | None,
+) -> None:
+    obj = catalogue.objects[oid]
+    parent = catalogue.caves[obj.cave_id].system_cave_id if obj.cave_id else None
+    if (cave, system) != (obj.cave_id, parent):
+        raise CheckFailed(
+            f"{snapshot.gpkg_path}: inconsistent best for {oid}: "
+            f"cave_id={cave!r}, system_cave_id={system!r}, "
+            f"expected cave_id={obj.cave_id!r}, system_cave_id={parent!r}"
+        )
+    expected = catalogue.best_measurements.get(oid)
+    if (
+        not isinstance(measurement, str)
+        or not re.fullmatch("m-[0-9]{3,}", measurement)
+        or measurement != expected
+    ):
+        raise CheckFailed(
+            f"{oid}: expected matching measurement_id (m- followed by at least three digits), "
+            f"{snapshot.gpkg_path} best={measurement!r}, {snapshot.csv_path}={expected!r}"
+        )
+
+
 def _best(snapshot: GpsSnapshot, catalogue: Catalogue) -> dict[str, Sector]:
     uri = snapshot.gpkg_path.resolve().as_uri() + "?mode=ro&immutable=1"
     result = {}
@@ -36,15 +64,13 @@ def _best(snapshot: GpsSnapshot, catalogue: Catalogue) -> dict[str, Sector]:
     try:
         with closing(sqlite3.connect(uri, uri=True)) as db:
             rows = db.execute(
-                "SELECT object_id, cave_id, system_cave_id, sector_code, sector_name FROM best"
+                "SELECT object_id, measurement_id, cave_id, system_cave_id, "
+                "sector_code, sector_name FROM best"
             )
-            for oid, cave, system, code, name in rows:
-                obj = catalogue.objects.get(oid)
-                if obj is None or oid in result:
+            for oid, measurement, cave, system, code, name in rows:
+                if oid not in catalogue.objects or oid in result:
                     raise CheckFailed(f"best: unknown or duplicate object_id {oid}")
-                parent = catalogue.caves[obj.cave_id].system_cave_id if obj.cave_id else None
-                if (cave, system) != (obj.cave_id, parent):
-                    raise CheckFailed(f"best: inconsistent cave/system for {oid}")
+                _check_best_binding(snapshot, catalogue, oid, measurement, cave, system)
                 if not isinstance(code, str) or not re.fullmatch("[A-Z]{2,3}", code):
                     raise CheckFailed(f"best: invalid sector_code for {oid}: {code!r}")
                 if (
@@ -56,8 +82,14 @@ def _best(snapshot: GpsSnapshot, catalogue: Catalogue) -> dict[str, Sector]:
                 result[oid] = Sector(code, name)
     except sqlite3.Error as exc:
         raise CheckFailed(
-            f"{snapshot.tag}: expected katalog.gpkg best.sector_code and best.sector_name: {exc}"
+            f"{snapshot.tag}: expected {snapshot.gpkg_path} best.sector_code, "
+            f"best.sector_name and best.measurement_id: {exc}"
         ) from exc
+    if missing := catalogue.best_measurements.keys() - result.keys():
+        raise CheckFailed(
+            f"{snapshot.gpkg_path}: missing best rows for {sorted(missing)} "
+            f"from {snapshot.csv_path}"
+        )
     return result
 
 

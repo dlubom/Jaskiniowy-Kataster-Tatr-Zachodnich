@@ -17,6 +17,9 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
 - Odwołania do otworów w `OBJECT_REF`, `gps_fix` i konfiguracji eksportu używają
   stałych identyfikatorów KOT `O-…`. Sektor pochodzi z pomiaru Best. Numery
   jaskiń, nazwy stacji i współrzędne otworów pozostają bez zmian.
+- Walidacja używa sprawdzonej kopii lokalnej migawki GPS. Eksport sektorów
+  sprawdza zgodność pomiarów Best w CSV i GeoPackage oraz wycofuje własny
+  katalog `exports/` po błędzie zapisu paczki sektorowej.
 
 ## [v2.0.10] - 2026-12-13
 

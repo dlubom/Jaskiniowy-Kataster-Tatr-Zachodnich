@@ -264,9 +264,9 @@ def gps_project(tmp_path, monkeypatch):
     directory.mkdir()
     csv_path = directory / "best-measurements.csv"
     csv_path.write_text(
-        "object_id,cave_id,system_cave_id,lon,lat,elevation_m\n"
-        "O-0625,C-0001,,19.9,49.2,1730\n"
-        "O-0626,C-0001,,19.8,49.3,1300\n",
+        "object_id,cave_id,system_cave_id,measurement_id,lon,lat,elevation_m\n"
+        "O-0625,C-0001,,m-001,19.9,49.2,1730\n"
+        "O-0626,C-0001,,m-001,19.8,49.3,1300\n",
         encoding="utf-8",
     )
     update_database(
@@ -650,14 +650,10 @@ def test_j05_nested_walls_comment_does_not_claim_a_station(gps_project):
     exports.assert_called_once()
 
 
-def test_sector_zip_uses_checked_snapshot_and_is_published_only_after_success(
-    gps_project, monkeypatch, capsys
-):
-    from zipfile import ZipFile
-
+@pytest.fixture
+def sector_project(gps_project, monkeypatch):
     from test_gps_catalog import update_database
 
-    from jktz.cli import validate
     from jktz.exports.sector_config import LABELS
 
     directory, *_ = gps_project
@@ -670,21 +666,94 @@ def test_sector_zip_uses_checked_snapshot_and_is_published_only_after_success(
             (caves / ("Fixture" + extension)).write_bytes(b"checked")
 
     monkeypatch.setattr(suite, "_check_exports", export)
-    args = ["--gps-snapshot", str(directory), "--sectors"]
-    publish = [*args, "--export-version", "pr-test"]
-    target = Path("JKTZ-sektory-pr-test.zip")
-    assert validate.main(publish) == 1
-    assert "sector_code" in capsys.readouterr().out
-    assert not target.exists() and not Path("exports").exists()
     update_database(
         directory,
         """
         CREATE TABLE best AS SELECT object_id,cave_id,NULL AS system_cave_id,
+            'm-001' AS measurement_id,
             'KSW' AS sector_code,'Kościeliska' AS sector_name FROM objects;
         """,
     )
+    args = ["--gps-snapshot", str(directory), "--sectors"]
+    return [*args, "--export-version", "pr-test"], Path("JKTZ-sektory-pr-test.zip")
+
+
+def test_invalid_sectors_publish_nothing(sector_project, gps_project, capsys):
+    from test_gps_catalog import update_database
+
+    from jktz.cli import validate
+
+    publish, target = sector_project
+    update_database(gps_project[0], "DROP TABLE best")
+    assert validate.main(publish) == 1
+    assert "sector_code" in capsys.readouterr().out
+    assert not target.exists() and not Path("exports").exists()
+
+
+def test_sector_zip_uses_checked_snapshot_even_if_input_changes(
+    sector_project, gps_project, monkeypatch
+):
+    from zipfile import ZipFile
+
+    from test_gps_catalog import update_database
+
+    from jktz.cli import validate
+
+    publish, target = sector_project
+    args = publish[:-2]
     assert validate.main(args) == 0
     assert not list(Path().glob("*.zip"))
+    export = suite._check_exports
+
+    def replace_input(context):
+        export(context)
+        update_database(gps_project[0], "UPDATE best SET sector_code='KSZ'")
+
+    monkeypatch.setattr(suite, "_check_exports", replace_input)
     assert validate.main(publish) == 0
     with ZipFile(target) as z:
         assert z.read("KSW/Fixture.shp") == Path("exports/caves/Fixture.shp").read_bytes()
+
+
+def test_occupied_sector_target_fails_before_compile(sector_project, gps_project):
+    from jktz.cli import validate
+
+    publish, target = sector_project
+    target.mkdir()
+    assert validate.main(publish) == 1
+    gps_project[3].assert_not_called()
+    assert target.is_dir() and not Path("exports").exists()
+    target.rmdir()
+    assert validate.main(publish) == 0
+
+
+@pytest.mark.parametrize("concurrent", [False, True])
+def test_failed_sector_publish_preserves_prior_zip_and_other_exports(
+    sector_project, monkeypatch, concurrent
+):
+    from jktz.cli import validate
+
+    publish, target = sector_project
+    target.write_bytes(b"old")
+    exports = Path("exports")
+    replace = Path.replace
+
+    def fail(source, destination):
+        if destination == target:
+            if concurrent:
+                exports.rename("moved")
+                exports.mkdir()
+                (exports / "other").write_bytes(b"other run")
+            raise PermissionError("locked ZIP")
+        return replace(source, destination)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", fail)
+        assert validate.main(publish) == 1
+    assert target.read_bytes() == b"old"
+    if concurrent:
+        assert (exports / "other").read_bytes() == b"other run"
+    else:
+        assert not exports.exists()
+        assert validate.main(publish) == 0
+        assert (exports / "caves/Fixture.shp").is_file() and target.read_bytes() != b"old"

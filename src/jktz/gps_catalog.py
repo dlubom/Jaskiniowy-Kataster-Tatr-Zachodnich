@@ -6,10 +6,11 @@ import csv
 import hashlib
 import json
 import re
+import shutil
 import sqlite3
 import tempfile
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -60,6 +61,7 @@ class CatalogueObject:
 class Catalogue:
     caves: dict[str, Cave]
     objects: dict[str, CatalogueObject]
+    best_measurements: dict[str, str | None] = field(default_factory=dict)
 
 
 def download_snapshot(
@@ -94,15 +96,17 @@ def download_snapshot(
     return _snapshot(destination, repo, tag, release_id, manifest_assets)
 
 
-def load_snapshot(directory: Path) -> GpsSnapshot:
+def load_snapshot(directory: Path, *, copy_to: Path | None = None) -> GpsSnapshot:
     """Verify the local manifest and both files without accessing GitHub.
 
     A preview uses its pinned provenance as the tag and a null release ID.
     The files use their release asset names, independent of the manifest contents.
+    For a multi-step operation, verify and use private copies in a new directory.
     """
     path = directory / MANIFEST_NAME
     try:
-        manifest = json.loads(path.read_text(encoding="utf-8"))
+        raw = path.read_bytes()
+        manifest = json.loads(raw.decode("utf-8"))
     except (OSError, ValueError) as exc:
         raise ValueError(f"Cannot read GPS snapshot manifest {path}: {exc}") from exc
 
@@ -119,13 +123,19 @@ def load_snapshot(directory: Path) -> GpsSnapshot:
     assets = manifest["assets"]
     if not isinstance(assets, dict):
         raise ValueError(f"{path} must specify asset checksums.")
+    local = copy_to or directory
+    if copy_to is not None:
+        copy_to.mkdir()
+        (copy_to / MANIFEST_NAME).write_bytes(raw)
     for name in ASSET_NAMES:
         asset = assets.get(name)
         checksum = asset.get("sha256") if isinstance(asset, dict) else None
         if not isinstance(checksum, str) or SHA256.fullmatch(checksum) is None:
             raise ValueError(f"{path}: {name} must have a SHA-256 checksum.")
-        _check_digest(directory / name, checksum, _sha256(directory / name))
-    return _snapshot(directory, repo, tag, release_id, assets)
+        if copy_to is not None:
+            shutil.copyfile(directory / name, copy_to / name)
+        _check_digest(directory / name, checksum, _sha256(local / name))
+    return _snapshot(local, repo, tag, release_id, assets)
 
 
 def _snapshot(
@@ -282,9 +292,10 @@ def effective_cave_id(cave_id: str, catalogue: Catalogue) -> str:
 
 
 def _check_best_links(path: Path, catalogue: Catalogue, columns: set[str]) -> None:
-    seen = set()
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
+        if "measurement_id" in (reader.fieldnames or ()):
+            columns.add("measurement_id")
         require_csv_columns(path, reader.fieldnames, columns)
         for row in reader:
             location = f"{path}:{reader.line_num}"
@@ -292,9 +303,9 @@ def _check_best_links(path: Path, catalogue: Catalogue, columns: set[str]) -> No
             obj = catalogue.objects.get(object_id)
             if obj is None:
                 raise ValueError(f"{location}: unknown object_id {object_id!r}.")
-            if object_id in seen:
+            if object_id in catalogue.best_measurements:
                 raise ValueError(f"{location}: duplicate object_id {object_id}.")
-            seen.add(object_id)
+            catalogue.best_measurements[object_id] = row.get("measurement_id")
             cave = catalogue.caves[obj.cave_id] if obj.cave_id is not None else None
             expected = {
                 "cave_id": obj.cave_id,

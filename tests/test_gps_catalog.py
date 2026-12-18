@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import shutil
 import sqlite3
 import urllib.error
 import urllib.request
@@ -104,6 +105,23 @@ def test_catalogue_contains_system_without_object(snapshot_directory, monkeypatc
     render_entrances(template_path=template, output_path=output, csv_path=snapshot.csv_path)
     assert output.read_text(encoding="utf-8") == "#fix\tSniezna:0\tE19.9\tN49.2\t1730m\n"
     assert load_snapshot(snapshot_directory) == snapshot
+
+
+def test_snapshot_verifies_the_private_copy(snapshot_directory, tmp_path, monkeypatch):
+    copy = shutil.copyfile
+    destination = tmp_path / "private"
+    (snapshot_directory / "extra").write_text("unrelated", encoding="utf-8")
+
+    def corrupt_copy(source, target):
+        copy(source, target)
+        if target.name == "katalog.gpkg":
+            target.write_bytes(b"damaged")
+
+    monkeypatch.setattr(shutil, "copyfile", corrupt_copy)
+    with pytest.raises(ValueError, match="katalog.gpkg: SHA-256 mismatch"):
+        load_snapshot(snapshot_directory, copy_to=destination)
+    assert not (destination / "extra").exists()
+    assert load_snapshot(snapshot_directory).gpkg_path == snapshot_directory / "katalog.gpkg"
 
 
 def test_catalogue_opens_sqlite_read_only(snapshot_directory, monkeypatch):

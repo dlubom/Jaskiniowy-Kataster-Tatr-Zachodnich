@@ -36,8 +36,11 @@ uv run jktz-build-zip test
 
 Katalog migawki musi być nowy lub pusty, a `exports/` nie może istnieć.
 Jeśli masz już sprawdzoną migawkę, pomiń pobieranie i wskaż jej katalog.
-Walidator sprawdza sumy SHA-256 z `snapshot.json` dla `best-measurements.csv`
-i `katalog.gpkg`. Etap sektorowy wymaga `best.sector_code` i
+Walidator kopiuje lokalną migawkę do katalogu tymczasowego. Sprawdza sumy
+SHA-256 kopii `best-measurements.csv` i `katalog.gpkg` względem `snapshot.json`
+i korzysta z tych kopii aż do zakończenia eksportu. Etap sektorowy sprawdza
+zgodność par `(object_id, measurement_id)` w CSV i warstwie `best`, również
+dla otworów bez ciągu JKTZ. Wymaga pól `best.sector_code` i
 `best.sector_name` ([KOT #58](https://github.com/dlubom/gps-kataster-obiektow-tatr/pull/58)).
 Odwołania w SRV i szablonie wymagają identyfikatorów `O-…`. Starsza migawka
 z identyfikatorami sektorowymi zatrzyma walidację, a brak kolumn sektorów
@@ -47,7 +50,10 @@ sprawdzoną migawkę także lokalnemu hookowi, np.
 pobierają najnowsze wydanie.
 
 Trzecie polecenie zapisuje sprawdzone `exports/` i `JKTZ-sektory-test.zip`.
-Ostatnie tworzy główny `JKTZ-test.zip`. Aby tylko przetestować oba eksporty,
+Jeśli w miejscu ZIP-u istnieje katalog, walidacja zatrzyma się przed kompilacją.
+Jeśli zapis ZIP-u się nie powiedzie, walidator wycofa własny katalog `exports/`
+i zachowa wcześniejszy ZIP. Po usunięciu przeszkody ponów trzecie polecenie.
+Ostatnie polecenie tworzy główny `JKTZ-test.zip`. Aby tylko przetestować oba eksporty,
 pomiń `--export-version test` i ostatnie polecenie. Zwykłe `jktz-validate`
 i `jktz-exports` zachowują dotychczasowe działanie. W CI pakowanie PR
 oraz wydania zawsze włącza `--sectors` na tej samej migawce co walidacja.

@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import pytest
-from test_gps_catalog import update_database
+from test_gps_catalog import update_database, write_manifest
 
 from jktz.exports.sector_config import HISTORICAL_ENTRANCES, LABELS
 from jktz.exports.sectors import assignments, build_sector_zip
@@ -27,9 +27,9 @@ def project(tmp_path):
     gps = tmp_path / "GPS #1"
     gps.mkdir()
     (gps / "best-measurements.csv").write_text(
-        "object_id,cave_id,system_cave_id\n"
-        "O-0219,C-0001,\nO-0220,C-0002,\n"
-        "O-0745,C-0648,C-0295\nO-0793,C-0020,C-0295\n",
+        "object_id,cave_id,system_cave_id,measurement_id\n"
+        "O-0219,C-0001,,m-001\nO-0220,C-0002,,m-001\n"
+        "O-0745,C-0648,C-0295,m-002\nO-0793,C-0020,C-0295,m-001\n",
         encoding="utf-8",
     )
     update_database(
@@ -46,12 +46,14 @@ def project(tmp_path):
             (2, 'O-0220', NULL, 'C-0002', 'jaskinia_otwor'),
             (3, 'O-0745', NULL, 'C-0648', 'jaskinia_otwor'),
             (4, 'O-0793', NULL, 'C-0020', 'jaskinia_otwor');
-        CREATE TABLE best (object_id, cave_id, system_cave_id, sector_code, sector_name);
+        CREATE TABLE best (
+            object_id, cave_id, system_cave_id, measurement_id, sector_code, sector_name
+        );
         INSERT INTO best VALUES
-            ('O-0219', 'C-0001', NULL, 'PL', 'Polska poza sektorami'),
-            ('O-0220', 'C-0002', NULL, 'SK', 'Słowacja poza sektorami'),
-            ('O-0793', 'C-0020', 'C-0295', 'MTW', 'Miętusia'),
-            ('O-0745', 'C-0648', 'C-0295', 'MLZ', 'Mała Łąka');
+            ('O-0219', 'C-0001', NULL, 'm-001', 'PL', 'Polska poza sektorami'),
+            ('O-0220', 'C-0002', NULL, 'm-001', 'SK', 'Słowacja poza sektorami'),
+            ('O-0793', 'C-0020', 'C-0295', 'm-001', 'MTW', 'Miętusia'),
+            ('O-0745', 'C-0648', 'C-0295', 'm-002', 'MLZ', 'Mała Łąka');
         """,
     )
     ids = {
@@ -103,8 +105,14 @@ def test_sector_and_map_zip_are_disjoint_and_lossless(project, tmp_path, capsys)
                     members.append(path)
                     assert z.read(path) == before[stem + ext]
         assert sorted(z.namelist()) == sorted(members)
+    (tmp_path / "README.md").write_bytes((Path(__file__).parents[1] / "README.md").read_bytes())
     with ZipFile(build_release_zip("test", root=tmp_path)) as main:
         assert target.name not in main.namelist()
+        assert "doc/EKSPORT_SEKTOROW.md" not in main.namelist()
+        assert (
+            b"](https://github.com/dlubom/Jaskiniowy-Kataster-Tatr-Zachodnich/"
+            b"blob/master/doc/EKSPORT_SEKTOROW.md)" in main.read("README.md")
+        )
         # jktz-mapa scans this prefix recursively.
         assert sorted(n for n in main.namelist() if n.startswith("exports/caves/")) == sorted(
             "exports/caves/" + n for n in before
@@ -114,6 +122,85 @@ def test_sector_and_map_zip_are_disjoint_and_lossless(project, tmp_path, capsys)
 def test_representative_tracks_best_even_without_a_traverse_to_that_entrance(project):
     update_database(project[2], "UPDATE best SET sector_code='KSZ' WHERE object_id='O-0745';")
     assert assignments(*inputs(project))["WielkaSniezna"].code == "KSZ"
+
+
+def test_historical_entrance_must_use_the_same_best_measurement(project):
+    gps = project[2]
+    csv = gps / "best-measurements.csv"
+    csv.write_bytes(csv.read_bytes().replace(b"m-002", b"m-001"))
+    write_manifest(gps)
+    with pytest.raises(CheckFailed) as exc:
+        assignments(*inputs(project))
+    for detail in ("katalog.gpkg", csv.name, "O-0745", "measurement_id", "m-002", "m-001"):
+        assert detail in str(exc.value)
+
+
+@pytest.mark.parametrize("both", [True, False])
+def test_missing_historical_measurement_fails(project, both):
+    gps = project[2]
+    csv = gps / "best-measurements.csv"
+    csv.write_bytes(csv.read_bytes().replace(b"O-0745,C-0648,C-0295,m-002\n", b""))
+    if both:
+        update_database(gps, "DELETE FROM best WHERE object_id='O-0745'")
+    else:
+        write_manifest(gps)
+    with pytest.raises(CheckFailed, match="O-0745"):
+        assignments(*inputs(project))
+
+
+@pytest.mark.parametrize("value", ["", "invalid"])
+def test_even_matching_invalid_measurements_fail(project, value):
+    gps = project[2]
+    csv = gps / "best-measurements.csv"
+    csv.write_bytes(csv.read_bytes().replace(b"m-002", value.encode()))
+    update_database(gps, f"UPDATE best SET measurement_id='{value}' WHERE object_id='O-0745'")
+    with pytest.raises(CheckFailed, match="measurement_id"):
+        assignments(*inputs(project))
+
+
+@pytest.mark.parametrize("column", ["unused", "measurement_id,measurement_id"])
+def test_sector_export_requires_one_measurement_column(project, column):
+    gps = project[2]
+    csv = gps / "best-measurements.csv"
+    csv.write_bytes(csv.read_bytes().replace(b"measurement_id", column.encode()))
+    write_manifest(gps)
+    with pytest.raises((CheckFailed, ValueError), match="measurement_id"):
+        assignments(*inputs(project))
+
+
+def test_inconsistent_best_reports_actual_and_expected_links(project):
+    update_database(
+        project[2],
+        "UPDATE best SET cave_id='C-0002',system_cave_id='C-0001' WHERE object_id='O-0745'",
+    )
+    with pytest.raises(CheckFailed) as exc:
+        assignments(*inputs(project))
+    for detail in (
+        str(project[2] / "katalog.gpkg"),
+        "O-0745",
+        "cave_id",
+        "system_cave_id",
+        "C-0002",
+        "C-0001",
+        "expected",
+        "C-0648",
+        "C-0295",
+    ):
+        assert detail in str(exc.value)
+
+
+def test_new_multi_sector_cave_needs_an_entrance_decision(project):
+    gps = project[2]
+    with (gps / "best-measurements.csv").open("a", encoding="utf-8") as csv:
+        csv.write("O-9996,C-0001,,m-001\n")
+    update_database(
+        gps,
+        "UPDATE best SET sector_code='KSW',sector_name='New' WHERE object_id='O-0219';"
+        "INSERT INTO objects VALUES(5,'O-9996',NULL,'C-0001','jaskinia_otwor');"
+        "INSERT INTO best VALUES ('O-9996','C-0001',NULL,'m-001','PL','Polska');",
+    )
+    with pytest.raises(CheckFailed, match="C-0001.*HISTORICAL_ENTRANCES"):
+        assignments(*inputs(project))
 
 
 @pytest.mark.parametrize(
@@ -127,12 +214,7 @@ def test_representative_tracks_best_even_without_a_traverse_to_that_entrance(pro
         ("UPDATE best SET system_cave_id=NULL", "inconsistent"),
         ("INSERT INTO best SELECT * FROM best", "duplicate"),
         ("DELETE FROM best WHERE object_id='O-0220'", "O-0220"),
-        (
-            "UPDATE best SET sector_code='KSW',sector_name='New' WHERE object_id='O-0219';"
-            "INSERT INTO objects VALUES(5,'O-9996',NULL,'C-0001','jaskinia_otwor');"
-            "INSERT INTO best VALUES ('O-9996','C-0001',NULL,'PL','Polska');",
-            "C-0001.*HISTORICAL_ENTRANCES",
-        ),
+        ("UPDATE best SET measurement_id=NULL", "measurement_id"),
     ],
 )
 def test_bad_catalogue_fails_closed(project, sql, reason):

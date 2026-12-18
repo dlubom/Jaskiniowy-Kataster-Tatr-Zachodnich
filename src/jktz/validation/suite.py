@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import contextlib
+import os
 import sys
 import tempfile
 from collections.abc import Callable, Iterator, Sequence
@@ -229,11 +230,16 @@ def run_steps(steps: Sequence[ValidationStep]) -> None:
 def run_validation(context: ValidationContext | None = None) -> None:
     """Run the complete repository validation suite and remove temporary exports."""
     context = context or ValidationContext()
-    if context.exports_dir.exists():
+    if context.exports_dir.exists() or context.exports_dir.is_symlink():
         raise CheckFailed(
             f"ERROR: validation output already exists: {context.exports_dir}; "
             "choose an unused directory or move the existing files first"
         )
+    target = None
+    if context.keep_exports and context.sectors:
+        target = context.exports_dir.parent / f"JKTZ-sektory-{context.exports_version}.zip"
+        if target.is_dir():
+            raise CheckFailed(f"ERROR: sector ZIP destination is a directory: {target}")
     # Only publish after all checks. A discarded run only cleans its own directory.
     parent = context.exports_dir.parent if context.keep_exports else None
     with tempfile.TemporaryDirectory(prefix=".jktz-validation-", dir=parent) as directory:
@@ -241,17 +247,29 @@ def run_validation(context: ValidationContext | None = None) -> None:
         staging = Path(directory) / "checked"
         run_steps(validation_steps(replace(context, exports_dir=staging), snapshot))
         if context.keep_exports:
-            staging.rename(context.exports_dir)
-            if context.sectors:
-                target = context.exports_dir.parent / f"JKTZ-sektory-{context.exports_version}.zip"
-                (Path(directory) / "sectors.zip").replace(target)
-                print(f"Built {target}")
+            _publish_exports(staging, context.exports_dir, target)
+
+
+def _publish_exports(staging: Path, exports: Path, target: Path | None) -> None:
+    checked = staging.stat()
+    staging.rename(exports)
+    if target is None:
+        return
+    try:
+        (staging.parent / "sectors.zip").replace(target)
+    except OSError:
+        # Return only this run's directory to temporary storage for cleanup.
+        with contextlib.suppress(FileNotFoundError):
+            if os.path.samestat(checked, exports.lstat()):
+                exports.rename(staging)
+        raise
+    print(f"Built {target}")
 
 
 def _prepare_snapshot(source: Path | None, destination: Path) -> GpsSnapshot:
     try:
         snapshot = (
-            load_snapshot(source)
+            load_snapshot(source, copy_to=destination)
             if source is not None
             else download_snapshot(DEFAULT_GITHUB_REPO, destination)
         )
