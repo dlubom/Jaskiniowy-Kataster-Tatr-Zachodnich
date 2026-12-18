@@ -12,6 +12,12 @@ Format oparty jest o [Keep a Changelog](https://keepachangelog.com/), a wersjono
   z ciągami SHP według sektorów GPS KOT oraz listami `files.json` dla GIS i Potree.
   Główne archiwum zachowuje dotychczasowy układ eksportów.
 
+### Zmienione
+
+- Odwołania do otworów w `OBJECT_REF`, `gps_fix` i konfiguracji eksportu używają
+  stałych identyfikatorów KOT `O-…`. Sektor pochodzi z pomiaru Best. Numery
+  jaskiń, nazwy stacji i współrzędne otworów pozostają bez zmian.
+
 ## [v2.0.10] - 2026-12-13
 
 ### Dodane

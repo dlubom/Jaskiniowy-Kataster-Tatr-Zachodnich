@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate surveys and exports against GPS.")
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument(
-        "--gps-snapshot", type=Path, metavar="DIR", help="Use a local GPS snapshot."
+        "--gps-snapshot",
+        type=Path,
+        metavar="DIR",
+        default=os.environ.get("JKTZ_GPS_SNAPSHOT") or None,
+        help="Use a complete local GPS snapshot (default: JKTZ_GPS_SNAPSHOT or latest release).",
     )
     inputs.add_argument("--csv", type=Path, help=argparse.SUPPRESS)
     parser.add_argument(

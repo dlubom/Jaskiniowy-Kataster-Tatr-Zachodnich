@@ -1,7 +1,7 @@
 #[
 SURVEY_KIND     "surface"
-OBJECT_REF      "KoprowaStudnia:ks0=MLW-0020"
-OBJECT_REF      "Swistacza:24=MLW-0028"
+OBJECT_REF      "KoprowaStudnia:ks0=O-0644"
+OBJECT_REF      "Swistacza:24=O-0652"
 SURVEY_ID       "KOPR_POW"
 SURVEY_NAME     "Koprowa Studnia - domiar powierzchniowy"
 UPDATE_DATE     "2026-11-12"

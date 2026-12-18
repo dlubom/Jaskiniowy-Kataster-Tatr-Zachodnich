@@ -28,8 +28,8 @@ def project(tmp_path):
     gps.mkdir()
     (gps / "best-measurements.csv").write_text(
         "object_id,cave_id,system_cave_id\n"
-        "KSW-0001,C-0001,\nKSW-0002,C-0002,\n"
-        "MLZ-0068,C-0648,C-0295\nMTW-0010,C-0020,C-0295\n",
+        "O-0219,C-0001,\nO-0220,C-0002,\n"
+        "O-0745,C-0648,C-0295\nO-0793,C-0020,C-0295\n",
         encoding="utf-8",
     )
     update_database(
@@ -42,24 +42,24 @@ def project(tmp_path):
             (5, 'C-0020', 'Second', 'C-0295');
         CREATE TABLE objects (fid INTEGER PRIMARY KEY, object_id, name, cave_id, category);
         INSERT INTO objects VALUES
-            (1, 'KSW-0001', NULL, 'C-0001', 'jaskinia_otwor'),
-            (2, 'KSW-0002', NULL, 'C-0002', 'jaskinia_otwor'),
-            (3, 'MLZ-0068', NULL, 'C-0648', 'jaskinia_otwor'),
-            (4, 'MTW-0010', NULL, 'C-0020', 'jaskinia_otwor');
+            (1, 'O-0219', NULL, 'C-0001', 'jaskinia_otwor'),
+            (2, 'O-0220', NULL, 'C-0002', 'jaskinia_otwor'),
+            (3, 'O-0745', NULL, 'C-0648', 'jaskinia_otwor'),
+            (4, 'O-0793', NULL, 'C-0020', 'jaskinia_otwor');
         CREATE TABLE best (object_id, cave_id, system_cave_id, sector_code, sector_name);
         INSERT INTO best VALUES
-            ('KSW-0001', 'C-0001', NULL, 'PL', 'Polska poza sektorami'),
-            ('KSW-0002', 'C-0002', NULL, 'SK', 'Słowacja poza sektorami'),
-            ('MTW-0010', 'C-0020', 'C-0295', 'MTW', 'Miętusia'),
-            ('MLZ-0068', 'C-0648', 'C-0295', 'MLZ', 'Mała Łąka');
+            ('O-0219', 'C-0001', NULL, 'PL', 'Polska poza sektorami'),
+            ('O-0220', 'C-0002', NULL, 'SK', 'Słowacja poza sektorami'),
+            ('O-0793', 'C-0020', 'C-0295', 'MTW', 'Miętusia'),
+            ('O-0745', 'C-0648', 'C-0295', 'MLZ', 'Mała Łąka');
         """,
     )
     ids = {
-        Path("A.SRV"): survey("ZbojnickaTurnia", "C-0001", "KSW-0001"),
-        Path("B.SRV"): survey("Biala", "C-0001", "KSW-0001"),
-        Path("C.SRV"): survey("Psia", "C-0002", "KSW-0002"),
-        Path("D.SRV"): survey("WielkaSniezna", "C-0295", "MTW-0010"),
-        Path("E.SRV"): SurveyIdentity("surface", None, (ObjectRef("Psia:2", "KSW-0001"),)),
+        Path("A.SRV"): survey("ZbojnickaTurnia", "C-0001", "O-0219"),
+        Path("B.SRV"): survey("Biala", "C-0001", "O-0219"),
+        Path("C.SRV"): survey("Psia", "C-0002", "O-0220"),
+        Path("D.SRV"): survey("WielkaSniezna", "C-0295", "O-0793"),
+        Path("E.SRV"): SurveyIdentity("surface", None, (ObjectRef("Psia:2", "O-0219"),)),
     }
     directory = tmp_path / "exports/caves"
     directory.mkdir(parents=True)
@@ -112,7 +112,7 @@ def test_sector_and_map_zip_are_disjoint_and_lossless(project, tmp_path, capsys)
 
 
 def test_representative_tracks_best_even_without_a_traverse_to_that_entrance(project):
-    update_database(project[2], "UPDATE best SET sector_code='KSZ' WHERE object_id='MLZ-0068';")
+    update_database(project[2], "UPDATE best SET sector_code='KSZ' WHERE object_id='O-0745';")
     assert assignments(*inputs(project))["WielkaSniezna"].code == "KSZ"
 
 
@@ -126,11 +126,11 @@ def test_representative_tracks_best_even_without_a_traverse_to_that_entrance(pro
         ("UPDATE best SET cave_id='C-0002'", "inconsistent"),
         ("UPDATE best SET system_cave_id=NULL", "inconsistent"),
         ("INSERT INTO best SELECT * FROM best", "duplicate"),
-        ("DELETE FROM best WHERE object_id='KSW-0002'", "KSW-0002"),
+        ("DELETE FROM best WHERE object_id='O-0220'", "O-0220"),
         (
-            "UPDATE best SET sector_code='KSW',sector_name='New' WHERE object_id='KSW-0001';"
-            "INSERT INTO objects VALUES(5,'PL-0010',NULL,'C-0001','jaskinia_otwor');"
-            "INSERT INTO best VALUES ('PL-0010','C-0001',NULL,'PL','Polska');",
+            "UPDATE best SET sector_code='KSW',sector_name='New' WHERE object_id='O-0219';"
+            "INSERT INTO objects VALUES(5,'O-9996',NULL,'C-0001','jaskinia_otwor');"
+            "INSERT INTO best VALUES ('O-9996','C-0001',NULL,'PL','Polska');",
             "C-0001.*HISTORICAL_ENTRANCES",
         ),
     ],
@@ -142,8 +142,8 @@ def test_bad_catalogue_fails_closed(project, sql, reason):
 
 
 def test_wrong_historical_member(project, monkeypatch):
-    monkeypatch.setitem(HISTORICAL_ENTRANCES, "C-0295", "KSW-0002")
-    with pytest.raises(CheckFailed, match="KSW-0002"):
+    monkeypatch.setitem(HISTORICAL_ENTRANCES, "C-0295", "O-0220")
+    with pytest.raises(CheckFailed, match="O-0220"):
         assignments(*inputs(project))
 
 
@@ -152,10 +152,10 @@ def test_missing_or_conflicting_binding(project, monkeypatch):
     monkeypatch.delitem(LABELS, "Psia")
     with pytest.raises(CheckFailed, match="LABELS.*Psia"):
         assignments(*inputs(project))
-    ids[Path("F.SRV")] = survey("Psia", "C-0001", "KSW-0001")
+    ids[Path("F.SRV")] = survey("Psia", "C-0001", "O-0219")
     with pytest.raises(CheckFailed, match="conflicting"):
         assignments(*inputs(project))
-    ids[Path("F.SRV")] = survey("Psia", "C-0001", "KSW-0002")
+    ids[Path("F.SRV")] = survey("Psia", "C-0001", "O-0220")
     with pytest.raises(CheckFailed, match="does not match"):
         assignments(*inputs(project))
     del ids[Path("F.SRV")]
@@ -183,9 +183,9 @@ def test_labels_cover_current_underground_entrances():
     assert LABELS["LodowaWCiemniaku"] == "Lodowa w Ciemniaku"
     assert LABELS["Wysoka7Progow"] == "Wysoka"
     assert HISTORICAL_ENTRANCES.items() >= {
-        ("C-0078", "KSZ-0112"),
-        ("C-0295", "MLZ-0068"),
-        ("C-1049", "MTZ-0015"),
+        ("C-0078", "O-0593"),
+        ("C-0295", "O-0745"),
+        ("C-1049", "O-0870"),
     }
 
 

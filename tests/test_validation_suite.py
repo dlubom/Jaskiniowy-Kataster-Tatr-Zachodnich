@@ -265,8 +265,8 @@ def gps_project(tmp_path, monkeypatch):
     csv_path = directory / "best-measurements.csv"
     csv_path.write_text(
         "object_id,cave_id,system_cave_id,lon,lat,elevation_m\n"
-        "MLW-0001,C-0001,,19.9,49.2,1730\n"
-        "MLW-0002,C-0001,,19.8,49.3,1300\n",
+        "O-0625,C-0001,,19.9,49.2,1730\n"
+        "O-0626,C-0001,,19.8,49.3,1300\n",
         encoding="utf-8",
     )
     update_database(
@@ -277,15 +277,15 @@ def gps_project(tmp_path, monkeypatch):
             fid INTEGER PRIMARY KEY, object_id TEXT, name TEXT, cave_id TEXT, category TEXT
         );
         INSERT INTO caves VALUES (1, 'C-0001', 'Cave', NULL);
-        INSERT INTO objects VALUES (1, 'MLW-0001', NULL, 'C-0001', 'jaskinia_otwor'),
-                                   (2, 'MLW-0002', NULL, 'C-0001', 'jaskinia_otwor');
+        INSERT INTO objects VALUES (1, 'O-0625', NULL, 'C-0001', 'jaskinia_otwor'),
+                                   (2, 'O-0626', NULL, 'C-0001', 'jaskinia_otwor');
         """,
     )
     from jktz.entrances.render import DEFAULT_OUTPUT, DEFAULT_TEMPLATE
 
     DEFAULT_TEMPLATE.parent.mkdir()
     DEFAULT_TEMPLATE.write_text(
-        "{{ gps_fix('Fixture:0', 'MLW-0001') }}\n; {{ gps_fix('Fixture:0', 'MLW-0002') }}\n",
+        "{{ gps_fix('Fixture:0', 'O-0625') }}\n; {{ gps_fix('Fixture:0', 'O-0626') }}\n",
         encoding="utf-8",
     )
     render_entrances(csv_path=csv_path)
@@ -304,7 +304,7 @@ def gps_project(tmp_path, monkeypatch):
                 survey_id="FIXTURE",
                 survey_name="Fixture",
                 source_refs=["_RAW/01"],
-                object_refs=["Fixture:0=MLW-0001", "Fixture:1=MLW-0002"],
+                object_refs=["Fixture:0=O-0625", "Fixture:1=O-0626"],
             ),
         ),
         encoding="utf-8",
@@ -381,7 +381,7 @@ def test_j05_validation_resolves_latest_once_for_catalogue_and_render(
         ("tables", "objects", False),
         ("id", r"FIXTURE.SRV: CAVE_ID C-9999", False),
         ("binding", r"Fixture:0.*conflicting object_ids", False),
-        ("station", r"Fixture:missing=MLW-0002.*missing from compiler output", True),
+        ("station", r"Fixture:missing=O-0626.*missing from compiler output", True),
         ("station_csv", "Station Name", True),
         ("stale_entrances", "entrance snapshot check failed", False),
     ],
@@ -644,7 +644,7 @@ def test_j05_nested_walls_comment_does_not_claim_a_station(gps_project):
 
     directory, _, _, _, exports = gps_project
     with DEFAULT_TEMPLATE.open("a", encoding="utf-8") as template:
-        template.write("#[\n#[\n#]\n{{ gps_fix('Fixture:0', 'MLW-0002') }}\n#]\n")
+        template.write("#[\n#[\n#]\n{{ gps_fix('Fixture:0', 'O-0626') }}\n#]\n")
     render_entrances(csv_path=directory / "best-measurements.csv")
     run_validation(ValidationContext(gps_snapshot=directory))
     exports.assert_called_once()

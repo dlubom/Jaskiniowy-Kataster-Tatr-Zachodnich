@@ -286,7 +286,7 @@ def test_identity_roundtrip_with_unfixed_references(kind):
         survey_kind=kind,
         cave_id="C-1001" if kind == "underground" else None,
         cave_name="Cave" if kind == "underground" else None,
-        object_refs=["Cave:0=MLW-0011", "Cave:31=MLW-0024"],
+        object_refs=["Cave:0=O-0635", "Cave:31=O-0648"],
         survey_id="CAVE",
         survey_name="Survey",
         source_refs=["_RAW/01"],
@@ -295,7 +295,7 @@ def test_identity_roundtrip_with_unfixed_references(kind):
     rendered = format_srv_metadata(metadata)
     parsed = parse_srv_metadata(Path("CAVE.SRV"), rendered)
     assert parsed.single["SURVEY_KIND"] == kind
-    assert parsed.repeated["OBJECT_REF"] == ["Cave:0=MLW-0011", "Cave:31=MLW-0024"]
+    assert parsed.repeated["OBJECT_REF"] == ["Cave:0=O-0635", "Cave:31=O-0648"]
     assert ("CAVE_ID" in parsed.single) == (kind == "underground")
     assert ("CAVE_NAME" in parsed.single) == (kind == "underground")
     assert "#fix" not in rendered
@@ -332,7 +332,7 @@ def test_parser_and_formatter_reject_invalid_identity(old, new, field):
         format_srv_metadata(SrvMetadata(single, valid.repeated, ""))
 
 
-@pytest.mark.parametrize("refs", [[], ["Cave:0=MLW-0011"] * 2, ["Cave:0"]])
+@pytest.mark.parametrize("refs", [[], ["Cave:0=O-0635"] * 2, ["Cave:0"]])
 def test_surface_formatter_rejects_missing_or_invalid_references(refs):
     parsed = parse_srv_metadata(Path("CAVE.SRV"), VALID_BLOCK)
     single = {k: v for k, v in parsed.single.items() if k not in {"CAVE_ID", "CAVE_NAME"}}

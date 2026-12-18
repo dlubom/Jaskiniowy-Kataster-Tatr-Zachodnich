@@ -84,13 +84,13 @@ LABELS = {
 HISTORICAL_ENTRANCES = {
     # Bańdzioch Kominiarski, T.E-07.07. Dolny 11.07.1968, górny 23.09.1976.
     # https://jaskiniepolski.pgi.gov.pl/Details/Information/1299
-    "C-0078": "KSZ-0112",
+    "C-0078": "O-0593",
     # T-Wielka Śnieżna. Śnieżna 07.07.1959, Wielka Litworowa 1962.
     # Dla Jasnego Awenu znany jest tylko rok 1959. Patrz doc/EKSPORT_SEKTOROW.md.
     # https://jaskiniepolski.pgi.gov.pl/Details/Information/490
-    "C-0295": "MLZ-0068",
+    "C-0295": "O-0745",
     # T.E-11.06. Ptasia Studnia 10.07.1960, Lodowa Litworowa 11.07.1960,
     # nad Dachem w listopadzie 1962.
     # https://jaskiniepolski.pgi.gov.pl/Details/Information/1473
-    "C-1049": "MTZ-0015",
+    "C-1049": "O-0870",
 }

@@ -39,7 +39,12 @@ Jeśli masz już sprawdzoną migawkę, pomiń pobieranie i wskaż jej katalog.
 Walidator sprawdza sumy SHA-256 z `snapshot.json` dla `best-measurements.csv`
 i `katalog.gpkg`. Etap sektorowy wymaga `best.sector_code` i
 `best.sector_name` ([KOT #58](https://github.com/dlubom/gps-kataster-obiektow-tatr/pull/58)).
-Starsza migawka bez tych kolumn zatrzyma pakowanie.
+Odwołania w SRV i szablonie wymagają identyfikatorów `O-…`. Starsza migawka
+z identyfikatorami sektorowymi zatrzyma walidację, a brak kolumn sektorów
+zatrzyma pakowanie. Dla uzgodnionego testu przed wydaniem KOT można podać
+sprawdzoną migawkę także lokalnemu hookowi, np.
+`JKTZ_GPS_SNAPSHOT="$PWD/logs/gps-snapshot" git push`. Domyślnie hook i CI
+pobierają najnowsze wydanie.
 
 Trzecie polecenie zapisuje sprawdzone `exports/` i `JKTZ-sektory-test.zip`.
 Ostatnie tworzy główny `JKTZ-test.zip`. Aby tylko przetestować oba eksporty,
@@ -75,6 +80,6 @@ Podstawą decyzji jest pole `exploration_history` w
 
 | System | Otwór | Uzasadnienie |
 | --- | --- | --- |
-| [Bańdzioch Kominiarski](https://jaskiniepolski.pgi.gov.pl/Details/Information/1299) | KSZ-0112 | Wejście dolne odkryto 11.07.1968. Dzisiejszy górny otwór poznano 23.09.1976. |
-| [Wielka Śnieżna](https://jaskiniepolski.pgi.gov.pl/Details/Information/490) | MLZ-0068 | Śnieżną odnaleziono 07.07.1959, Wielką Litworową w 1962 r. Dla Jasnego Awenu PIG podaje tylko 1959 r. Kolejność odkryć w tym roku pozostaje niepewna. Oba otwory leżą w MLZ w sprawdzonej migawce. |
-| [Ptasia Studnia](https://jaskiniepolski.pgi.gov.pl/Details/Information/1473) | MTZ-0015 | Janusz Flach odkrył Ptasią Studnię 10.07.1960. Lodową Litworową poznano następnego dnia, a Jaskinię nad Dachem w listopadzie 1962 r. |
+| [Bańdzioch Kominiarski](https://jaskiniepolski.pgi.gov.pl/Details/Information/1299) | O-0593 | Wejście dolne odkryto 11.07.1968. Dzisiejszy górny otwór poznano 23.09.1976. |
+| [Wielka Śnieżna](https://jaskiniepolski.pgi.gov.pl/Details/Information/490) | O-0745 | Śnieżną odnaleziono 07.07.1959, Wielką Litworową w 1962 r. Dla Jasnego Awenu PIG podaje tylko 1959 r. Kolejność odkryć w tym roku pozostaje niepewna. Oba otwory leżą w MLZ w sprawdzonej migawce. |
+| [Ptasia Studnia](https://jaskiniepolski.pgi.gov.pl/Details/Information/1473) | O-0870 | Janusz Flach odkrył Ptasią Studnię 10.07.1960. Lodową Litworową poznano następnego dnia, a Jaskinię nad Dachem w listopadzie 1962 r. |

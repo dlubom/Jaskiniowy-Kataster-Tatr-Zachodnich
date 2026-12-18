@@ -1,7 +1,7 @@
 #[
 SURVEY_KIND     "surface"
-OBJECT_REF      "MnichStudniaWyz:0=MLW-0054"
-OBJECT_REF      "MnichStudniaWyz:11=MLW-0009"
+OBJECT_REF      "MnichStudniaWyz:0=O-0678"
+OBJECT_REF      "MnichStudniaWyz:11=O-0633"
 SURVEY_ID       "MSW1_POW"
 SURVEY_NAME     "Mnichowa Studnia Wyznia - domiar powierzchniowy"
 UPDATE_DATE     "2026-11-18"

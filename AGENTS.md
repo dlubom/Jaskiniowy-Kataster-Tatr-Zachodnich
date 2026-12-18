@@ -142,8 +142,11 @@ Use `--check` to compare without writing. The renderer also accepts
 `--csv FILE` for previews to a separate output; it cannot be combined with
 `--gps-snapshot` or used for full validation.
 
-Without a snapshot argument, full validation downloads one release for all
-checks. It compares OTWORY without modifying it, checks every active SRV
+`jktz-validate` uses `--gps-snapshot` first, then `JKTZ_GPS_SNAPSHOT`, and
+otherwise downloads one release for all checks. For a coordinated GPS change,
+scope this variable to a single push to validate against a verified candidate
+snapshot. CI still downloads the latest release.
+Full validation compares OTWORY without modifying it, checks every active SRV
 against the catalogue, and checks OBJECT_REF stations after compilation.
 Each PR and release workflow downloads once and passes the same snapshot
 to the jobs that use GPS. Packaging uses `jktz-validate --export-version VERSION --sectors`
@@ -235,7 +238,7 @@ PROCESSING      "utworzono aktywny plik SRV z materialow zrodlowych"
 
 - **CAVE_ID** is the existing GPS `C-NNNN` identifier of the terminal cave/system. PIG inventory numbers (`T.B-14.01`) are lookup keys, not CAVE_ID. Confirm source identity and explicit GPS system membership before assigning the ID.
 - **SURVEY_KIND** is required: `underground` requires `CAVE_ID` and ASCII `CAVE_NAME`; `surface` forbids both and requires at least one `OBJECT_REF "Prefix:station=OBJECT-ID"`. Split mixed surveys, preserving measurements, source references, effective directives and geometry.
-- **OBJECT_REF** records every identified entrance in the survey, including unfixed entrances. Repeat the field/CLI `--object-ref` for multiple entrances. It does not create a fix or equate. A surface connection does not merge caves into a system.
+- **OBJECT_REF** records every identified entrance in the survey, including unfixed entrances. Use the permanent GPS `O-0001` style identifier, independent of sector. Repeat the field/CLI `--object-ref` for multiple entrances. It does not create a fix or equate. A surface connection does not merge caves into a system.
 - **Station naming**: preserve source station identifiers; qualify them with the cave/section prefixes below. Do not infer station identity from matching measurements or geometry.
 - **`#prefix` / `#prefix2` convention**: see the **Prefix Convention** subsection below
 - **Directory hierarchy**: Valley → Mountain/Region → Cave → Survey files

@@ -18,7 +18,7 @@ identyfikator otworu i `SURVEY_ID` mają odrębne znaczenie.
 - Każdy SRV obejmuje jeden rodzaj pomiarów: `underground` albo `surface`.
   Typ `mixed` nie istnieje. Powierzchniowe części plików mieszanych wydzielamy.
 - `katalog.gpkg` zawiera dwie pełne tabele bez geometrii: `caves`, `objects`.
-  Warstwy `best`, `measurements` zachowują dotychczasowy kontrakt.
+  Warstwy `best` i `measurements` podają sektor wyznaczony ze współrzędnych pomiaru.
 - JKTZ sprawdza tożsamość i współrzędne na jednym pobranym wydaniu GPS.
   Nieznane ID, sprzeczne relacje i niekompletny eksport powodują błąd.
 - `_RAW` pozostaje archiwum. Rozdzielenie SRV zachowuje pomiary, stacje,
@@ -26,11 +26,15 @@ identyfikator otworu i `SURVEY_ID` mają odrębne znaczenie.
 
 ## Identyfikatory
 
-Potwierdzony przykład relacji GPS:
+`object_id` ma postać `O-0001` (dodatni numer, dopełniony do co najmniej czterech
+cyfr). Zmiana sektora nie zmienia ID. Dawne identyfikatory w dokumentacji
+historycznej można odszukać w tabeli `config/object-id-migration.csv` w KOT.
+
+Potwierdzone przykłady relacji GPS
 
 ```text
-MLZ-0068 (otwór) → C-0648 (Śnieżna) → C-0295 (Wielka Śnieżna)
-KSZ-0112, LEJ-0002 (otwory) → C-0078 (Bańdzioch Kominiarski)
+O-0745 (otwór) → C-0648 (Śnieżna) → C-0295 (Wielka Śnieżna)
+O-0593, O-0600 (otwory) → C-0078 (Bańdzioch Kominiarski)
 ```
 
 Istnienie ID nie dowodzi poprawnego przypisania konkretnego SRV. Mapowanie
@@ -83,8 +87,8 @@ odczytu dumpa/Excela przez JKTZ (dodatkowe wymagania dla konsumenta).
 
 ```text
 SURVEY_KIND     "surface"
-OBJECT_REF      "LodowaMalolacka:0=MLW-0011"
-OBJECT_REF      "LodowaMalolacka:31=MLW-0024"
+OBJECT_REF      "LodowaMalolacka:0=O-0635"
+OBJECT_REF      "LodowaMalolacka:31=O-0648"
 ```
 
 Wartość ma dokładnie jeden separator `=` i dwa niepuste człony. Lewy człon

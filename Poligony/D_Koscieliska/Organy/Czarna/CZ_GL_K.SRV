@@ -2,7 +2,7 @@
 SURVEY_KIND     "underground"
 CAVE_ID         "C-0699"
 CAVE_NAME       "Jaskinia Czarna"
-OBJECT_REF      "Czarna:KujatGlowny:0=KSW-0201"
+OBJECT_REF      "Czarna:KujatGlowny:0=O-0419"
 SURVEY_ID       "GL_K1"
 SURVEY_NAME     "Ciag glowny Ryszarda Kujata i Partie Tehuby"
 UPDATE_DATE     "2026-11-18"

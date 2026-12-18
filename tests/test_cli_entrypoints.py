@@ -22,6 +22,7 @@ from jktz.reporting import CheckFailed
 def test_validation_cli_status_and_error_channel(
     monkeypatch, capsys, failure, result, message, stream
 ):
+    monkeypatch.delenv("JKTZ_GPS_SNAPSHOT", raising=False)
     run = Mock(side_effect=failure)
     monkeypatch.setattr(validate, "run_validation", run)
 
@@ -31,6 +32,17 @@ def test_validation_cli_status_and_error_channel(
     output = capsys.readouterr()
     assert message in getattr(output, stream)
     assert ("Validation Passed" in output.out) == (failure is None)
+
+
+def test_validate_hook_snapshot_can_be_overridden_by_cli(monkeypatch, tmp_path):
+    run = Mock()
+    monkeypatch.setattr(validate, "run_validation", run)
+    monkeypatch.setenv("JKTZ_GPS_SNAPSHOT", str(tmp_path))
+
+    assert validate.main([]) == 0
+    run.assert_called_once_with(validate.ValidationContext(gps_snapshot=tmp_path))
+    assert validate.main(["--gps-snapshot", "explicit"]) == 0
+    run.assert_called_with(validate.ValidationContext(gps_snapshot=Path("explicit")))
 
 
 def test_validate_configures_supported_streams_and_accepts_stringio(monkeypatch):

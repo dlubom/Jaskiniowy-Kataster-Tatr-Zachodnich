@@ -263,13 +263,13 @@ def test_identity_cli_preserves_body_and_supports_update(tmp_path, capsysbinary,
         for flag in ("--cave-id", "--cave-name"):
             index = args.index(flag)
             del args[index : index + 2]
-    args += ["--object-ref", "Cave:0=MLW-0011", "--object-ref", "Cave:31=MLW-0024"]
+    args += ["--object-ref", "Cave:0=O-0635", "--object-ref", "Cave:31=O-0648"]
     assert main(args + (["--dry-run"] if dry_run else [])) == 0
     data = capsysbinary.readouterr().out if dry_run else path.read_bytes()
     assert data.endswith(body)
     parsed = parse_srv_metadata(path, data.decode("latin-1"))
     assert parsed.single["SURVEY_KIND"] == kind
-    assert parsed.repeated["OBJECT_REF"] == ["Cave:0=MLW-0011", "Cave:31=MLW-0024"]
+    assert parsed.repeated["OBJECT_REF"] == ["Cave:0=O-0635", "Cave:31=O-0648"]
     if dry_run:
         assert path.read_bytes() == body
     else:
@@ -315,7 +315,7 @@ def test_identity_cli_rejects_invalid_input_atomically(tmp_path, case):
                 index = args.index(flag)
                 del args[index : index + 2]
     else:
-        args += ["--object-ref", "Cave:0=MLW-0011"] * 2
+        args += ["--object-ref", "Cave:0=O-0635"] * 2
     if case == "missing-kind":
         with pytest.raises(SystemExit) as error:
             main(args)

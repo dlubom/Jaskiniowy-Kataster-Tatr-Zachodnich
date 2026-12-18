@@ -26,7 +26,7 @@ CATALOGUE_ASSET = "katalog.gpkg"
 ASSET_NAMES = (BEST_MEASUREMENTS_ASSET, CATALOGUE_ASSET)
 MANIFEST_NAME = "snapshot.json"
 CAVE_ID = re.compile(r"C-[0-9]{4,}")
-OBJECT_ID = re.compile(r"[A-Z]{2,3}-[0-9]{4,}")
+OBJECT_ID = re.compile(r"O-(?!0000)(?:[0-9]{4}|[1-9][0-9]{4,})")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
